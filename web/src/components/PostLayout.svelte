@@ -5,8 +5,6 @@
 </script>
 
 <script>
-	import { t } from '$lib/translations';
-
 	import { onMount } from 'svelte';
 	import Seo from './Seo.svelte';
 	import RelativeDateFormat from './RelativeDateFormat.svelte';
@@ -28,7 +26,6 @@
 
 	export let likes = data?.likes || [];
 	export let retweet = data?.retweet || [];
-	export let lang = 'es';
 
 	export let toc;
 
@@ -39,7 +36,6 @@
 		currentUrl = window.location.href;
 	});
 
-	// const newsletterId = lang === 'es' ? 'c4r8t8' : 'h7k7g0';
 </script>
 <Seo {title} {description} {keywords} isBlogPost={true} {canonical} {banner} />
 <header
@@ -87,51 +83,12 @@
 					alt="This is me :D"
 				/>
 				<figcaption class="text-sm lg:text-md dark:text-gray-300 text-ebony-800">
-					{$t('common.writtenBy')} Matías Hernández
+					written by Matías Hernández
 				</figcaption>
 			</figure>
 			<div class="w-full border-t dark:border-ebony-clay-400 border-gray-500 inset-1" />
-			<!-- <p class="text-xs lg:text-md"> -->
-			<!-- 	{#if lang === 'es'} -->
-			<!-- 		Hola!. Comparto este tipo de posts de forma regular y puedes manterte al día si te unes a -->
-			<!-- 		mi newsletter. <strong class="text-xs lg:text-md" -->
-			<!-- 			>Únete para recibir lo mejor de mi contenido directamente en tu inbox.</strong -->
-			<!-- 		> -->
-			<!-- 	{/if} -->
-			<!-- </p> -->
-			<!-- {#if lang === 'es'} -->
-			<!-- 	<form -->
-			<!-- 		class="flex flex-col justify-between mx-auto mt-4 items-center w-full" -->
-			<!-- 		action="https://app.convertkit.com/forms/4010991/subscriptions" -->
-			<!-- 		data-code={newsletterId} -->
-			<!-- 		method="post" -->
-			<!-- 		data-sv-form="4010991" -->
-			<!-- 		data-uid="83d83664cf" -->
-			<!-- 		data-format="inline" -->
-			<!-- 		data-version="5" -->
-			<!-- 		target="_blank" -->
-			<!-- 	> -->
-			<!-- 		<input type="hidden" name="anticsrf" value="true" /> -->
-			<!-- 		<input -->
-			<!-- 			type="email" -->
-			<!-- 			name="email_address" -->
-			<!-- 			required -->
-			<!-- 			placeholder="Email" -->
-			<!-- 			class="px-4 font-medium text-sm rounded-md w-full " -->
-			<!-- 			autocomplete="email" -->
-			<!-- 		/> -->
-			<!-- 		<button -->
-			<!-- 			type="submit" -->
-			<!-- 			class="rounded-md text-sm font-bold text-[#6366F1] dark:text-yellow-300 py-1 border boder-[#6366F1] dark:border-yellow-300 text-center mt-4 w-full " -->
-			<!-- 			>{#if lang == 'es'} -->
-			<!-- 				Me encantaría -->
-			<!-- 			{/if} -->
-			<!-- 		</button> -->
-			<!-- 	</form> -->
-			<!-- {/if} -->
-			<!---->
 			<details class="w-full sm:mt-2 mt-10 text-sm" open={false}>
-				<summary class="text-bold py-2">{$t('common.tableOfContent')}</summary>
+				<summary class="text-bold py-2">Table of Contents</summary>
 				<ul class="w-full opacity-75">
 					{#each tocData as item}
 						<li>
@@ -157,10 +114,7 @@
 
 			<div class="flex flex-col mt-20 pb-10 border-b border-t border-gray-500 border-collapse">
 				<div>
-					<h3>{$t('common.post.footer_title')}</h3>
-					<p>
-						{@html $t('common.post.footer_body')}
-					</p>
+					<h3>😃  Thanks for reading! </h3>
 				</div>
 				<div class="flex flex-row justify-between items-center">
 					<a href="https://www.buymeacoffee.com/matiasfha"
@@ -174,7 +128,7 @@
 					<a
 						class="underlined "
 						href={`https://github.com/matiasfha/matias-sveltekit/edit/main/web/${filepath}`}
-						>⚙️ {$t('common.post.footer_edit')}</a
+						>⚙️ Edit this on github</a
 					>
 				</div>
 			</div>
@@ -182,7 +136,7 @@
 				<section
 					class="md:mt-10 py-6 px-4 mx-auto mb-20 rounded-xl w-full border border-gray-400 flex flex-col gap-4"
 				>
-					<span class="text-lg dark:text-gray-100">{$t('common.post.webmentions.title')}</span>
+					<span class="text-lg dark:text-gray-100">Follow the conversation on Twitter</span>
 
 					<a
 						href={`https://twitter.com/intent/tweet/?text=Te%20invito%20a%20leer%20este%20buen%20artículo&url=${currentUrl}/&via=matiafsha`}
@@ -205,14 +159,14 @@
 								d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"
 							/>
 						</svg>
-						{$t('common.post.webmentions.share')}
+						Share on Twitter
 					</a>
 
 					{#if likes.length > 0}
 						<div class="flex -space-x-4">
 							<span
 								class="px-2 rounded-full text-gray-700 flex items-center h-8 text-xs mr-6 bg-gray-300"
-								>{$t('common.post.webmentions.likes')} ❤️
+								>have liked ❤️
 							</span>
 							{#each likes as entry}
 								<a href={entry.author.url}>
@@ -236,7 +190,7 @@
 						<div class="flex -space-x-4">
 							<span
 								class="px-2 rounded-full text-gray-700 flex items-center h-8 text-xs mr-6 bg-gray-300"
-								>{$t('common.post.webmentions.retweet')}</span
+								>they have RT</span
 							>
 							{#each retweet as entry}
 								<a href={entry.author.url}>
@@ -261,7 +215,7 @@
 
 			{#if similarPosts.length > 0}
 				<section class="prose prose-lg dark:prose-dark mx-auto mt-20">
-					<h3>📖 {$t('common.post.keep_reading')}</h3>
+					<h3>📖 keep reading</h3>
 					<div class={`grid gap-2 grid-cols-1 md:grid-cols-${similarPosts.length}`}>
 						{#each similarPosts as post}
 							<div class="flex flex-col">

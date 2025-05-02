@@ -1,10 +1,9 @@
 <script lang="ts">
-    import { locale } from '$lib/translations';
     export let date: string
     const diffDate = new Date().getTime() - new Date(date).getTime()
     const diff = Math.floor(diffDate / (1000*60*60*24))
-    $: rdf = new Intl.RelativeTimeFormat(locale.get())
-    let unit: Intl.RelativeTimeFormatUnit = 'day' 
+    $: rdf = new Intl.RelativeTimeFormat('en')
+    let unit: Intl.RelativeTimeFormatUnit = 'day'
     let value = diff
     if(diff > 30){
         unit = 'month'

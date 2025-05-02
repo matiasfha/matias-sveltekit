@@ -1,6 +1,5 @@
 <script lang="ts">
 	import type { ContentElement } from '$lib/types';
-	import { t } from '$lib/translations';
 	export let favorites: ContentElement[];
 </script>
 
@@ -8,7 +7,7 @@
 	<h2
 		class="text-3xl md:text-4xl sm:font-semibold font-bold mb-3 dark:text-white text-ebony-clay-800s"
 	>
-		{$t('home.selected')}
+	Selected & Favorites
 	</h2>
 	<div class="grid md:grid-cols-2 grid-cols-1 gap-4">
 		{#each favorites as item}
@@ -28,9 +27,9 @@
 							src={`https://res.cloudinary.com/matiasfha/image/fetch/f_auto,q_auto,w_580,c_scale/${item.image}`}
 							loading="lazy"
 							decoding="async"
-							
+
 						/>
-						
+
 					</div>
 				</a>
 				<div>

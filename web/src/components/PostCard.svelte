@@ -3,7 +3,6 @@
 	import RelativeDateFormat from './RelativeDateFormat.svelte';
 	export let post: Post;
 
-	import { t } from '$lib/translations';
 
 </script>
 
@@ -19,10 +18,10 @@
 			</div>
 
 			<div class="mt-8 dark:text-gray-300 text-gray-500 text-md font-medium lowercase text-body">
-				{$t('blog.around')} <time datetime={post.date}><RelativeDateFormat date={post.date} /></time>
+				around <time datetime={post.date}><RelativeDateFormat date={post.date} /></time>
 			</div>
 			<span class="mt-8 dark:text-gray-300 text-gray-500 text-sm italic lowercase text-body">
-				{$t('blog.reading')} {post.readingTime.text}
+				reading time {post.readingTime.text}
 			</span>
 			<h2 class="md:text-2xl text-xl font-bold leading-tighter text-black dark:text-white ">
 				{post.title}

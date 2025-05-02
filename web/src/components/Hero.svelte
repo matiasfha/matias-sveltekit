@@ -1,7 +1,6 @@
 <script>
 	import CtaButton from '$components/CtaButton.svelte';
 	import { fly } from 'svelte/transition';
-	import { t } from '$lib/translations';
 </script>
 
 <div
@@ -14,13 +13,13 @@
 		<div class="flex flex-auto flex-col" style="opacity: 1;">
 			<div style="opacity: 1; transform: none;">
 				<h1 class="text-3xl md:text-4xl text-black dark:text-white text-center md:text-left p-note">
-					{$t('home.presentation')}
+					Hi!, I'm Matías Hernández. I'm a Chilean developer and I create content and help other devs to rise up in the world of web development!
 				</h1>
 			</div>
 
 			<div class="flex flex-col gap-6 md:flex-row items-start mt-8 justify-between">
-				<CtaButton href="/blog" text={$t('home.read_the_blog')} variant="primary" />
-				<CtaButton href="https://www.cafecon.tech" text={$t('home.listen_the_podcast')} />
+				<CtaButton href="/blog" text={"Read the Blog"} variant="primary" />
+				<CtaButton href="https://www.cafecon.tech" text={"Listen the Podcast"} />
 			</div>
 			<div
 				class="flex flex-row md:flex-col mt-14 gap-4 md:gap-0 lg:flex-row lg:space-x-4 lg:space-y-0 justify-between"
