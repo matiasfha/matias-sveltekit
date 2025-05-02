@@ -47,7 +47,7 @@ const MetaData = z.lazy(() =>
 
 export const Posts = z.array(Post);
 
-export default async function getPosts(lang?: string, limitDate?: Date | null) {
+export default async function getPosts(limitDate?: Date | null) {
 	const modules = import.meta.glob(`../../routes/blog/post/**/+page.svx`);
 
 	const postPromises = [];
@@ -84,14 +84,11 @@ export default async function getPosts(lang?: string, limitDate?: Date | null) {
 			const bDate = new Date(b.date).getTime();
 			return aDate < bDate ? 1 : -1;
 		});
-	if (lang) {
-		return posts.filter((item) => item.lang === lang);
-	}
 	return posts;
 }
 
-export async function getLatestPost(lang?: string): Promise<z.infer<typeof Post>> {
-	const posts = await getPosts(lang);
+export async function getLatestPost(): Promise<z.infer<typeof Post>> {
+	const posts = await getPosts();
 
 	return posts[0];
 }

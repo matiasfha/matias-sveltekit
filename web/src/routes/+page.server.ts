@@ -4,24 +4,18 @@ import getCourses, { getLatestCourse } from '$lib/api/getEggheadCourses';
 import { getLatest } from '$lib/api/getPodcast';
 import { getLatestPost } from '$lib/api/getPosts';
 import getFavorites from '$lib/api/getFavorites';
-import { locale } from '$lib/translations';
-import { redirect } from '@sveltejs/kit';
-import { getVideos } from '$lib/api/getYoutubeChannel';
 
-async function getLatestContent(lang?: string) {
+async function getLatestContent() {
 	try {
-		const postP = getLatestPost(lang);
+		const postP = getLatestPost();
 
-		const courseP = getLatestCourse(lang);
-		const articleP = getLatestArticle(lang);
+		const courseP = getLatestCourse();
+		const articleP = getLatestArticle();
 		const cafeConTechP = getLatest('https://anchor.fm/s/a1ac9eb8/podcast/rss');
-		// const youtubeP = getVideos();
-		const promises = [postP, courseP, articleP, cafeConTechP];
-		// if (lang === 'es') {
-		// 	const controlRemotoP = getLatest('https://anchor.fm/s/5cfb84c8/podcast/rss');
-		// }
-		const [post, course, article, cafeConTech] = await Promise.all(promises);
-		let latest = [
+		const controlRemotoP = await getLatest('https://anchor.fm/s/5cfb84c8/podcast/rss');
+		const promises = [postP, courseP, articleP, cafeConTechP, controlRemotoP];
+		const [post, course, article, cafeConTech, controlRemoto] = await Promise.all(promises);
+		return [
 			{
 				/* post */ href: post.slug,
 				image: post.banner,
@@ -42,34 +36,21 @@ async function getLatestContent(lang?: string) {
 				title: cafeConTech.title,
 				tag: 'Podcast: Café con Tech'
 			},
-			// {
-			// 	href: 'https://youtube.com/watch?v=' + youtube[0].id,
-			// 	image: youtube[0].thumb.url,
-			// 	title: youtube[0].title,
-			// 	tag: `Youtube`
-			// },
 			{
 				/* egghead */ href: course.url + '?af=4cexzz',
 				image: course.image,
 				title: course.title,
 				tag: 'Egghead Course'
+			},
+			{
+				/* Control Remoto*/
+				href: controlRemoto.url,
+				image: controlRemoto.image,
+				title: controlRemoto.title,
+				tag: 'Podcast: Control Remoto'
 			}
 		];
-		if (lang === 'es') {
-			const controlRemoto = await getLatest('https://anchor.fm/s/5cfb84c8/podcast/rss');
-			latest = [
-				...latest,
-				{
-					/* Control Remoto*/
-					href: controlRemoto.url,
-					image: controlRemoto.image,
-					title: controlRemoto.title,
-					tag: 'Podcast: Control Remoto'
-				}
-			];
-		}
 
-		return latest;
 	} catch (e) {
 		console.error(e);
 		// @TODO Should it Throw?
@@ -77,20 +58,18 @@ async function getLatestContent(lang?: string) {
 	}
 }
 
-export const load: PageServerLoad = async ({ cookies }) => {
+export const load: PageServerLoad = async () => {
 	try {
-		const lang = cookies.get('lang');
 
-		const latestP = getLatestContent(lang);
-		const favoritesP = getFavorites(lang);
-		const featuredP = getCourses(lang);
+		const latestP = getLatestContent();
+		const favoritesP = getFavorites();
+		const featuredP = getCourses();
 		const [latest, favorites, courses] = await Promise.all([latestP, favoritesP, featuredP]);
 		const featured = courses.find((item) => item.featured);
 		return {
 			latest,
 			favorites,
 			featured,
-			lang
 		};
 	} catch (e) {
 		console.error(e);
@@ -99,22 +78,6 @@ export const load: PageServerLoad = async ({ cookies }) => {
 			errors: {
 				error: new Error(e.message)
 			}
-		};
-	}
-};
-
-export const actions = {
-	setLang: async ({ cookies, request }) => {
-		const data = await request.formData();
-		const lang = data.get('lang');
-		const location = data.get('location');
-		locale.set(lang);
-		cookies.set('lang', lang, { path: '/' });
-		if (location) {
-			throw redirect(303, location);
-		}
-		return {
-			success: true
 		};
 	}
 };

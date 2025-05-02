@@ -1,8 +1,8 @@
 import getPosts from './getPosts';
 import { StringUtils } from 'turbocommons-ts';
 
-export default async function getSimilarPosts(filepath: string, lang = 'en') {
-	const posts = await getPosts(lang);
+export default async function getSimilarPosts(filepath: string) {
+	const posts = await getPosts();
 	const post = posts.find((p) => p.filepath.includes(filepath));
 
 	const similarPosts = posts
@@ -20,7 +20,7 @@ export default async function getSimilarPosts(filepath: string, lang = 'en') {
 			)
 			return {
 				...p,
-				similarity: similarity + similarityTags 
+				similarity: similarity + similarityTags
 			};
 		})
 		.sort((a, b) => b.similarity - a.similarity);

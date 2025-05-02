@@ -21,10 +21,7 @@ const Course = z.object({
 
 export const Courses = z.array(Course);
 
-function getQuery(lang?: string) {
-	if (lang) {
-		return `*[_type == "egghead-courses" && language match "${lang}"] | order(updated_at desc)`;
-	}
+function getQuery() {
 	return `*[_type == "egghead-courses"] | order(updated_at desc)`;
 }
 
@@ -32,8 +29,8 @@ const projection = `{
 	image, title, category, language, updated_at, type, featured, url, description
   }`;
 
-export default async function getCourses(lang?: string) {
-	const courses = await client.fetch(`${getQuery(lang)}${projection}`).then((result) => {
+export default async function getCourses() {
+	const courses = await client.fetch(`${getQuery()}${projection}`).then((result) => {
 		return Courses.parse(result);
 	});
 	return courses.map((item) => {
@@ -44,8 +41,8 @@ export default async function getCourses(lang?: string) {
 	});
 }
 
-export async function getLatestCourse(lang?: string) {
-	const course = await client.fetch(`${getQuery(lang)}[0]${projection}`).then((result) => {
+export async function getLatestCourse() {
+	const course = await client.fetch(`${getQuery()}[0]${projection}`).then((result) => {
 		return Course.parse(result);
 	});
 	return {

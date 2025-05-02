@@ -1,11 +1,6 @@
 <script lang="ts">
 	import { blur } from 'svelte/transition';
-	import { theme } from '$lib/stores';
 	import { afterNavigate } from '$app/navigation';
-	import { isEn } from '$lib/utils/isEn';
-	import { locale } from '$lib/translations';
-	import { enhance } from '$app/forms';
-	let selectedLang = locale.get();
 
 	$: currentRoute = '/';
 	afterNavigate(() => {
@@ -16,63 +11,32 @@
 	// @TODO this can go in sanity
 	$: menuLinks = [
 		{
+			title: 'Blog',
+			href: '/blog'
+		},
+		{
 			title: 'Podcast',
 			href: 'https://www.cafecon.tech'
 		},
 		{
-			title: 'Blog',
-			href: '/blog'
-		},
-    // {
-    //   title: 'Video',
-    //   href: '/youtube'
-    // },
-		{
-			title: isEn() ? 'Guest Articles' : 'Artículos Externos',
+			title: 'Guest Articles' ,
 			href: '/articles'
 		},
 		{
-			title: isEn() ? 'Courses' : 'Cursos',
+			title:'Courses' ,
 			href: '/courses'
 		},
 		{
-			title: 'Newsletter',
-			href: '/newsletter',
-			hide: isEn()
-		},
-		{
-			title: isEn() ? 'About' : 'Sobre mí',
+			title: 'About' ,
 			href: '/about'
 		},
 		{
-			title: isEn() ? 'Sponsorships' : 'Auspicios',
-			href: '/sponsorships'
-		},
-		{
-			title: isEn() ? 'Uses' : 'Usos',
+			title: 'Uses' ,
 			href: '/uses'
 		}
 	];
-	// Theme switcher
-
-	const toggleTheme = () => {
-		const current = theme.get().theme;
-		if (current === 'light') {
-			document.documentElement.classList.add('dark');
-			theme.set({ theme: 'dark' });
-		} else {
-			document.documentElement.classList.remove('dark');
-			theme.set({ theme: 'light' });
-		}
-		theme.subscribe((currentTheme) => {
-			localStorage.setItem('theme', JSON.stringify(currentTheme));
-		});
-	};
 	let menu = false;
 
-	function handleLangChange(event) {
-		event.target.parentElement.submit();
-	}
 </script>
 
 <div class={`px-6 md:px-12 pt-9 pb-4 lg:px-10 lg:pt-12   dark:text-gray-200 text-gray-700`}>
@@ -112,55 +76,6 @@
 				{/if}
 			{/each}
 
-			<li>
-				<button
-					id="dark-mode-toggler"
-					aria-label="Switch to dark mode"
-					class="px-2 bg-ebony-clay-600 dark:bg-gray-100 rounded-full w-8 h-8 text-gray-100 dark:text-ebony-clay-800 mt-1"
-					on:click={toggleTheme}
-					><svg
-						stroke="currentColor"
-						fill="none"
-						stroke-width="2"
-						viewBox="0 0 24 24"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						height="1em"
-						width="1em"
-						><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line
-							x1="12"
-							y1="21"
-							x2="12"
-							y2="23"
-						/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line
-							x1="18.36"
-							y1="18.36"
-							x2="19.78"
-							y2="19.78"
-						/><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line
-							x1="4.22"
-							y1="19.78"
-							x2="5.64"
-							y2="18.36"
-						/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg
-					></button
-				>
-			</li>
-			<li>
-				<form method="POST" action="/?/setLang" use:enhance>
-					<select
-						class="px-2 bg-ebony-clay-600 dark:bg-gray-100 rounded-full h-8 text-gray-100 dark:text-ebony-clay-800 mt-1 pl-[0.4rem]  ml-2"
-						id="menu-button"
-						name="lang"
-						bind:value={selectedLang}
-						on:change={handleLangChange}
-					>
-						<option value="es">ES</option>
-						<option value="en">EN</option>
-					</select>
-					<input type="hidden" name="location" bind:value={currentRoute} />
-				</form>
-			</li>
 		</ul>
 
 		<button
@@ -209,56 +124,6 @@
 						>
 					</li>
 				{/each}
-				<li class="text-left px-5 py-6 border-b-2 dark:border-ebony-clay-100 border-ebony-clay-600">
-					<button
-						id="dark-mode-toggler"
-						aria-label="Switch to dark mode"
-						class="px-2 bg-ebony-clay-100 dark:bg-gray-100 rounded-full w-8 h-8 text-gray-100 dark:text-ebony-clay-800 mt-1"
-						on:click={toggleTheme}
-						><svg
-							stroke="currentColor"
-							fill="none"
-							stroke-width="2"
-							viewBox="0 0 24 24"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							height="1em"
-							width="1em"
-							><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line
-								x1="12"
-								y1="21"
-								x2="12"
-								y2="23"
-							/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line
-								x1="18.36"
-								y1="18.36"
-								x2="19.78"
-								y2="19.78"
-							/><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line
-								x1="4.22"
-								y1="19.78"
-								x2="5.64"
-								y2="18.36"
-							/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg
-						></button
-					>
-				</li>
-          <li class="text-left px-5 py-6">
-
-				<form method="POST" action="/?/setLang" use:enhance class="self-start">
-					<select
-						class="px-2 bg-ebony-clay-600 dark:bg-gray-100 rounded-full h-8 text-gray-100 dark:text-ebony-clay-800 mt-1 pl-[0.4rem]  ml-2"
-						id="menu-button"
-						name="lang"
-						bind:value={selectedLang}
-						on:change={handleLangChange}
-					>
-						<option value="es">ES</option>
-						<option value="en">EN</option>
-					</select>
-					<input type="hidden" name="location" bind:value={currentRoute} />
-				</form>
-        </li>
 			</ul>
 		{/if}
 	</nav>

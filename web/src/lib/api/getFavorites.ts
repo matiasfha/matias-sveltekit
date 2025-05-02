@@ -1,4 +1,5 @@
 import { z } from 'zod';
+
 const Favorite = z.object({
 	image: z.object({
 		_type: z.string(),
@@ -17,15 +18,12 @@ export const Favorites = z.array(Favorite);
 
 import { client, builder } from '$lib/utils/sanityClient';
 
-const getQuery = (lang?: string) => {
-	if (lang) {
-		return `*[_type == "favorites" && language match "${lang}"]`;
-	}
+const getQuery = () => {
 	return `*[_type == "favorites"]`;
 };
 
-export default async function getFavorites(lang?: string) {
-	const favorites = await client.fetch(getQuery(lang)).then((res) => Favorites.parse(res));
+export default async function getFavorites() {
+	const favorites = await client.fetch(getQuery()).then((res) => res);
 
 	const sorted = favorites.map((item) => {
 		return {
