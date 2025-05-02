@@ -44,7 +44,7 @@ export const load: PageServerLoad = async ({ params, cookies }) => {
 		};
 	}
 	const posts = (await getPosts(lang)).slice(0, 3);
-	throw error(404, {
-		message: JSON.stringify(posts)
-	});
+	error(404, {
+    		message: JSON.stringify(posts)
+    	});
 };

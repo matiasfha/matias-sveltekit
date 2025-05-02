@@ -8,7 +8,7 @@
 >
 	<div
 		class="pt-6 lg:flex lg:flex-col lg:h-full md:w-1/3 "
-		in:fly={{ y: 100, duration: 700, delay: 200 }}
+		in:fly|global={{ y: 100, duration: 700, delay: 200 }}
 	>
 		<div class="flex flex-auto flex-col" style="opacity: 1;">
 			<div style="opacity: 1; transform: none;">

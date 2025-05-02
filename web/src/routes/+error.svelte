@@ -1,8 +1,6 @@
 <script>
 	import { page } from '$app/stores';
 	import PostCard from '$components/PostCard.svelte';
-	import { t } from '$lib/translations';
-	import NewsletterForm from '$components/NewsletterForm.svelte';
 	import Seo from '$components/Seo.svelte';
 
 	const posts = JSON.parse($page.error.message);
@@ -18,7 +16,7 @@
 	<h2
 		class="leading-tight sm:font-semibold font-bold text-3xl md:text-4xl mb-3 dark:text-white text-ebony-clay-600"
 	>
-		{$t('common.404.title')}
+	Not Found
 	</h2>
 	<img
 		alt="Last page of the internet"
@@ -32,7 +30,7 @@
 	<h3
 		class="leading-tight font-semibold text-3xl md:text-2xl py-20 dark:text-white text-ebony-clay-600"
 	>
-		{$t('common.404.read_more')}
+	 Read more
 	</h3>
 	<div class="grid md:grid-cols-3 grid-cols-1 md:gap-16 gap-8 transition duration-150 ease-in-out">
 		{#each posts as post}
@@ -41,4 +39,3 @@
 	</div>
 </section>
 
-<NewsletterForm />

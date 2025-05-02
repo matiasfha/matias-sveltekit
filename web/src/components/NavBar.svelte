@@ -109,7 +109,7 @@
 
 		{#if menu}
 			<ul
-				transition:blur={{ duration: 500 }}
+				transition:blur|global={{ duration: 500 }}
 				class="flex flex-col w-full h-full dark:bg-ebony-clay-600 bg-gray-500 dark:text-gray-200 text-ebony-clay-600 text-center z-20 fixed top-0 left-0 py-10 overflow-y-auto backdrop-filter backdrop-blur-lg bg-opacity-30"
 			>
 				{#each menuLinks as item}
