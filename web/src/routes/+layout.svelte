@@ -7,7 +7,8 @@
 
 	// Pages that already have their own signup, or are private, skip the shared box.
 	const hideNewsletter = $derived(
-		['/newsletter', '/escaner-ley-21719'].includes(page.url.pathname) ||
+		!page.data.newsletterEnabled ||
+			['/newsletter', '/escaner-ley-21719'].includes(page.url.pathname) ||
 			page.url.pathname.startsWith('/admin')
 	);
 

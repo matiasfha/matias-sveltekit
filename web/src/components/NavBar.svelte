@@ -1,16 +1,20 @@
 <script lang="ts">
 	import ThemeToggle from './ThemeToggle.svelte';
 	import { Menu, X } from 'lucide-svelte';
+	import { page } from '$app/state';
 
 	let mobileOpen = $state(false);
 
-	const links = [
+	const allLinks = [
 		{ label: 'Blog', href: '/blog' },
 		{ label: 'Escáner', href: '/escaner-ley-21719' },
 		{ label: 'Cursos', href: '/courses' },
 		{ label: 'Newsletter', href: '/newsletter' },
 		{ label: 'Sobre mí', href: '/about' }
 	];
+	const links = $derived(
+		allLinks.filter((l) => l.href !== '/newsletter' || page.data.newsletterEnabled)
+	);
 </script>
 
 <header class="sticky top-0 z-50 w-full backdrop-blur-md bg-white/80 dark:bg-zinc-950/80 border-b border-zinc-200/60 dark:border-zinc-800/40 transition-colors">

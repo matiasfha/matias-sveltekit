@@ -1,10 +1,11 @@
 import type { RequestHandler } from './$types';
 import { desc } from 'drizzle-orm';
 import { db, articles, isPublic } from '$lib/server/db/index.js';
+import { newsletterEnabled } from '$lib/server/kit';
 
 const SITE = 'https://matiashernandez.dev';
 
-const pages = ['', 'blog', 'trabaja-conmigo', 'escaner-ley-21719', 'newsletter', 'courses', 'about', 'uses'];
+const basePages = ['', 'blog', 'trabaja-conmigo', 'escaner-ley-21719', 'courses', 'about', 'uses'];
 
 const escape = (s: string) =>
 	s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -23,6 +24,8 @@ export const GET: RequestHandler = async () => {
 
 	// Posts whose canonical URL lives on another site (cross-posts) are left to that site.
 	const own = posts.filter((p) => !p.canonical || p.canonical.includes('matiashernandez.dev'));
+
+	const pages = newsletterEnabled() ? [...basePages, 'newsletter'] : basePages;
 
 	const urls = [
 		...pages.map((page) => `<url><loc>${SITE}/${page}</loc></url>`),

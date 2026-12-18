@@ -2,6 +2,7 @@
 	import { ArrowRight } from 'lucide-svelte';
 	import NewsletterForm from './NewsletterForm.svelte';
 	import { CREDENTIALS } from '$lib/site';
+	import { page } from '$app/state';
 </script>
 
 <section class="pt-6 pb-16 md:pt-12 md:pb-20">
@@ -19,17 +20,24 @@
 			</p>
 
 			<div class="max-w-xl space-y-3 pt-2">
-				<p class="text-sm font-medium text-zinc-800 dark:text-zinc-200">
-					Recibe cada semana lo que aprendo trabajando con agentes en código real.
-				</p>
-				<NewsletterForm source="/home-hero" />
-				<a
+				{#if page.data.newsletterEnabled}
+					<p class="text-sm font-medium text-zinc-800 dark:text-zinc-200">
+						Recibe cada semana lo que aprendo trabajando con agentes en código real.
+					</p>
+					<NewsletterForm source="/home-hero" />
+				{:else}
+					<div class="flex flex-wrap gap-3">
+						<a href="/trabaja-conmigo" class="btn-primary">Trabaja conmigo</a>
+						<a href="/blog" class="btn-secondary">Lee el blog</a>
+					</div>
+				{/if}
+				{#if page.data.newsletterEnabled}<a
 					href="/trabaja-conmigo"
 					class="inline-flex items-center gap-1.5 pt-1 text-sm font-semibold text-cyan-700 transition hover:text-cyan-500 dark:text-cyan-400"
 				>
 					¿Buscas ayuda para tu equipo? Trabaja conmigo
 					<ArrowRight class="h-4 w-4" />
-				</a>
+				</a>{/if}
 			</div>
 		</div>
 

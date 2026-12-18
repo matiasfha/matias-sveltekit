@@ -1,7 +1,8 @@
 <script lang="ts">
 	import Seo from '$components/Seo.svelte';
 	import NewsletterForm from '$components/NewsletterForm.svelte';
-	import { SCANNER_REPO_URL } from '$lib/site';
+	import { SCANNER_REPO_URL, SOCIAL } from '$lib/site';
+	import { page } from '$app/state';
 
 	const finds = [
 		{
@@ -39,10 +40,17 @@
 			<a href={SCANNER_REPO_URL} class="btn-primary">Ver en GitHub</a>
 		{:else}
 			<div class="max-w-xl space-y-2">
-				<p class="text-sm font-medium text-zinc-800 dark:text-zinc-200">
-					Se lanza en marzo. Suscríbete y te aviso el día del lanzamiento.
-				</p>
-				<NewsletterForm source="/escaner-ley-21719" buttonLabel="Avísame" />
+				{#if page.data.newsletterEnabled}
+					<p class="text-sm font-medium text-zinc-800 dark:text-zinc-200">
+						Se lanza en marzo. Suscríbete y te aviso el día del lanzamiento.
+					</p>
+					<NewsletterForm source="/escaner-ley-21719" buttonLabel="Avísame" />
+				{:else}
+					<p class="text-sm font-medium text-zinc-800 dark:text-zinc-200">
+						Se lanza en marzo. Sígueme en LinkedIn para enterarte del lanzamiento.
+					</p>
+					<a href={SOCIAL.linkedin} target="_blank" rel="noopener noreferrer" class="btn-secondary">Seguir en LinkedIn</a>
+				{/if}
 			</div>
 		{/if}
 	</div>

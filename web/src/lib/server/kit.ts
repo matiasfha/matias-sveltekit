@@ -2,6 +2,11 @@ import { env } from '$env/dynamic/private';
 
 const KIT_API = 'https://api.kit.com/v4';
 
+/** The newsletter UI stays hidden until Kit is configured, so the site can launch without it. */
+export function newsletterEnabled() {
+	return !!(env.KIT_API_KEY && env.KIT_FORM_ID);
+}
+
 export type SubscribeResult = { ok: true } | { ok: false; reason: 'config' | 'kit' };
 
 /**

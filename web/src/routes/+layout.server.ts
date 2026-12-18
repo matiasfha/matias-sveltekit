@@ -1,4 +1,5 @@
 import type { LayoutServerLoad } from './$types';
+import { newsletterEnabled } from '$lib/server/kit';
 
 type Lang = 'es' | 'en';
 
@@ -17,6 +18,7 @@ export const load: LayoutServerLoad = async ({ cookies, url, request }) => {
 
 	return {
 		lang,
-		pathname: url.pathname
+		pathname: url.pathname,
+		newsletterEnabled: newsletterEnabled()
 	};
 };

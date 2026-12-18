@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { CONTACT_EMAIL, SOCIAL } from '$lib/site';
+	import { page } from '$app/state';
 
 	const currentYear = new Date().getFullYear();
 
-	const columns = [
+	const allColumns = [
 		{
 			title: 'Explora',
 			links: [
@@ -33,6 +34,12 @@
 			]
 		}
 	];
+	const columns = $derived(
+		allColumns.map((c) => ({
+			...c,
+			links: c.links.filter((l) => l.href !== '/newsletter' || page.data.newsletterEnabled)
+		}))
+	);
 </script>
 
 <footer class="mt-24 border-t border-zinc-200/60 dark:border-zinc-800/40">

@@ -1,11 +1,16 @@
-import { fail } from '@sveltejs/kit';
-import type { Actions } from './$types';
-import { subscribe } from '$lib/server/kit';
+import { error, fail } from '@sveltejs/kit';
+import type { Actions, PageServerLoad } from './$types';
+import { subscribe, newsletterEnabled } from '$lib/server/kit';
+
+export const load: PageServerLoad = () => {
+	if (!newsletterEnabled()) error(404, 'Not found');
+};
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const actions: Actions = {
 	subscribe: async ({ request }) => {
+		if (!newsletterEnabled()) error(404, 'Not found');
 		const form = await request.formData();
 		const email = String(form.get('email') ?? '').trim().toLowerCase();
 		const source = String(form.get('source') ?? '/newsletter');

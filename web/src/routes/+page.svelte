@@ -23,7 +23,7 @@
 		'React',
 		'Ley 21.719'
 	]}
-	description="Ayudo a equipos de software en LatAm a trabajar con agentes de IA con procesos, evals y métricas. Newsletter semanal, artículos y consultoría."
+	description="Ayudo a equipos de software en LatAm a trabajar con agentes de IA con procesos, evals y métricas. Artículos, videos y consultoría."
 	canonical="https://matiashernandez.dev"
 />
 
