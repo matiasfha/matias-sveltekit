@@ -1,16 +1,20 @@
 ---
-date: 2022-07-25T00:37:26Z
+title: ¿Cómo ordernar un Arreglo de arreglos con Javascript?
+date: '2022-07-25T00:37:26.000Z'
+description: Un arreglo puede contener cualquier tipo de elemento, incluso otro arreglo. ¿Cómo ordenas un arreglo de arreglos basado en algún valor del arreglo interno?
 banner: https://cdn.sanity.io/images/cyypawp1/production/c1dc566e4e0a878e0f6c5ef13747567a754b429d-1280x710.png
-keywords: 
-- Array sort
-- ordernar arreglo
-- ordernar array
-- Javascript order arreglo
-- Javascript Array sort
-title: "¿Cómo ordernar un Arreglo de arreglos con Javascript?"
-description: "Un arreglo puede contener cualquier tipo de elemento, incluso otro arreglo. ¿Cómo ordenas un arreglo de arreglos basado en algún valor del arreglo interno?"
-bannerCredit: undefined
-tag: Javascript
+keywords:
+  - Array sort
+  - ordernar arreglo
+  - ordernar array
+  - Javascript order arreglo
+  - Javascript Array sort
+  - Javascript
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/como-ordernar-un-arreglo-de-arreglos-con-javascript
+translationId: null
+featured: false
 ---
 
 El método `sort()` te permite ordenar los elementos de cualquier arreglo, retornando el arreglo ordenado, pero también cambiando la posición de los elementos del arreglo original.

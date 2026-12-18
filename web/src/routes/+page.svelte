@@ -1,53 +1,37 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	export let data: PageData;
-	$: ({ latest, favorites, featured, lang } = data);
-
 	import Seo from '$components/Seo.svelte';
-	import Hero from '$components/Hero.svelte';
-	import Featured from '$components/Featured.svelte';
-	import LatestSection from '$components/Latest.svelte';
-	import FavoritesSection from '$components/Favorites.svelte';
-	import { CldImage } from 'svelte-cloudinary';
+	import ModernHero from '$components/ModernHero.svelte';
+	import ThemesSection from '$components/ThemesSection.svelte';
+	import ScannerTeaser from '$components/ScannerTeaser.svelte';
+	import LatestArticlesSection from '$components/LatestArticlesSection.svelte';
+	import WorkWithMeTeaser from '$components/WorkWithMeTeaser.svelte';
+	import LatestVideoSection from '$components/LatestVideoSection.svelte';
+
+	let { data }: { data: PageData } = $props();
 </script>
 
-<!--INFOLINKS_OFF-->
 <Seo
-	title="Matias Hernández Website"
+	title="Matías Hernández — Ingeniería AI-native para equipos de software"
 	keywords={[
+		'Matías Hernández',
+		'AI-native',
+		'Claude Code',
+		'agentes',
+		'ingeniería de software',
+		'TypeScript',
 		'React',
-		'Javascript',
-		'Svelte',
-		'SvelteKit',
-		'Typescript',
-		'Mentoría',
-		'Aprende React',
-		'Learn React',
-		'React Workshops',
-		'React Training',
-		'Learn JavaScript',
-		'Learn TypeScript',
-		'Consultoría',
-		'hooks react',
-		'useeffect',
-		'hook react',
-		'react tutorial'
+		'Ley 21.719'
 	]}
-	description="Personal site of Matias Hernandez, dev, instructor and podcaster. Helping devs to level up their careers as software Developers"
+	description="Ayudo a equipos de software en LatAm a trabajar con agentes de IA con procesos, evals y métricas. Newsletter semanal, artículos y consultoría."
+	canonical="https://matiashernandez.dev"
 />
 
-<Hero />
-
-<Featured
-	image={featured.image}
-	title={featured.title}
-	meta="Free"
-	description={featured.description}
-	url={featured.url}
-	type="course"
-/>
-<LatestSection {latest} />
-
-<FavoritesSection {favorites} />
-
-<!-- <Microbytes /> -->
+<ModernHero />
+{#if data.latestVideo?.youtubeUrl}
+	<LatestVideoSection video={data.latestVideo} />
+{/if}
+<ThemesSection />
+<LatestArticlesSection articles={data.articles} />
+<ScannerTeaser />
+<WorkWithMeTeaser />

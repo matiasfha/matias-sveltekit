@@ -1,19 +1,11 @@
 import type { PageServerLoad } from './$types';
 import getCourses from '$lib/api/getEggheadCourses';
 
-export const load: PageServerLoad = async ({ cookies }) => {
-	const lang = cookies.get('lang');
+export const load: PageServerLoad = async () => {
 	try {
-		const courses = await getCourses(lang);
-		return {
-			courses
-		};
+		return { courses: await getCourses() };
 	} catch (e) {
-		return {
-			status: 500,
-			errors: {
-				error: e
-			}
-		};
+		console.error('Could not load courses:', e);
+		return { courses: [] };
 	}
 };

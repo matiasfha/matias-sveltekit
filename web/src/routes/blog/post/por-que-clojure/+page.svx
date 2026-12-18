@@ -1,17 +1,18 @@
 ---
-date: 2020-10-12T23:35:45-03:00
+title: ¿Por qué Clojure?
+date: '2020-10-13T02:35:45.000Z'
+description: Clojure es un lenguaje variante de Lips, flexible, funcional, dinámico y entretenido.
 banner: https://res.cloudinary.com/matiasfha/image/upload/v1602556838/Clojure_logo.svg_idu5pq.png
 keywords:
-- Clojure
-- Listp
-
-title: "¿Por qué Clojure?"
-description: Clojure es un lenguaje variante de Lips, flexible, funcional, dinámico
-  y entretenido.
-bannerCredit: ''
-tag: Clojure
-
+  - Clojure
+  - Listp
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/por-que-clojure
+translationId: null
+featured: false
 ---
+
 Desde hace ya un tiempo que comence mi viaje de aprendizaje con Clojure, incialmente más por curiosidad que nada, me gusta aprender nuevos lenguajes y obtener de cada uno de ellos algo que mejore mi trabajo diario.
 Inicie con Clojure con el proyecto [ClojureFam](https://github.com/athensresearch/ClojureFam) y en este momento puedo decir: Me encanta Clojure.
 

@@ -1,22 +1,26 @@
-
 ---
-date: 2022-09-13T13:56:48Z
+title: Consigue fechas relativas en Javascript
+date: '2022-09-13T13:56:48.000Z'
+description: Hace X días. Es una forma diferente de desplegar la fechas del contenido de tu aplicación web. ¿Cómo puedes mostrar fechas relativas? Usando Intl.RelativeTimeFormat
 banner: https://cdn.sanity.io/images/cyypawp1/production/603c8cd24f17e427d1cc7c068c3ec86baf63dade-1280x710.png
-keywords: 
-- Intl
-- Intl Javascript
-- Intl JS
-- Internacionalizacion
-- Internacionalizacion JS
-- Internacionalizacion Javascript
-- Fechas Relativas
-- Fechas Relativas JS
-- Fechas Relativas Javascript
-title: "Consigue fechas relativas en Javascript"
-description: "Hace X días. Es una forma diferente de desplegar la fechas del contenido de tu aplicación web. ¿Cómo puedes mostrar fechas relativas? Usando Intl.RelativeTimeFormat"
-bannerCredit: undefined
-tag: Javascript
+keywords:
+  - Intl
+  - Intl Javascript
+  - Intl JS
+  - Internacionalizacion
+  - Internacionalizacion JS
+  - Internacionalizacion Javascript
+  - Fechas Relativas
+  - Fechas Relativas JS
+  - Fechas Relativas Javascript
+  - Javascript
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/consigue-fechas-relativas-en-javascript
+translationId: null
+featured: false
 ---
+
 Las fechas pueden ser algo bastante engorroso de trabajar, una de esas complicaciones nace cuando el requerimiento es el de mostrar la fecha de algún contenido de la aplicación en formato relativo a la fecha actual: `Hace 2 semanas`. 
 
 

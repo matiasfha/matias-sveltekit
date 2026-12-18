@@ -1,21 +1,24 @@
 ---
-date: 2022-10-11T19:26:35Z
+title: Entendiendo async y await en Javascript
+date: '2022-10-11T19:26:35.000Z'
+description: async/await es parte de ese azucar sintáctico que javascript a ido incorporando para dar entregar una mejor experiencia de desarrollo, pero que es realmente async/await y como ocupar sus características?
 banner: https://cdn.sanity.io/images/cyypawp1/production/5c3a4f158548e32701414d254f2e4a4287e8c034-1280x710.png
-keywords: 
-- Javascript async
-- Javascript await
-- async/await
-- async/await Javascript
-- Javascript
-- Promesas
-- como async/await
-- como usar async/await
-- como async y await
-- como usar async await
-title: "Entendiendo async y await en Javascript"
-description: "async/await es parte de ese azucar sintáctico que javascript a ido incorporando para dar entregar una mejor experiencia de desarrollo, pero que es realmente async/await y como ocupar sus características?"
-bannerCredit: undefined
-tag: Javascript
+keywords:
+  - Javascript async
+  - Javascript await
+  - async/await
+  - async/await Javascript
+  - Javascript
+  - Promesas
+  - como async/await
+  - como usar async/await
+  - como async y await
+  - como usar async await
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/entendiendo-async-y-await-en-javascript
+translationId: null
+featured: false
 ---
 
 ## Async/Await
@@ -221,4 +224,3 @@ Y por lo que este código muestra, las llamadas no son dependientes entre si.
 ¿Cómo puedes escribir este código pero ejecutando las 3 llamadas en paralelo?
 
 Pista: El objeto `Promise` tiene un método que te permitirá resolver este problema.
-

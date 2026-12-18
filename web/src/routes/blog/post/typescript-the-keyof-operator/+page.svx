@@ -1,20 +1,23 @@
 ---
-date: 2022-11-24T12:30:48Z
+title: 'Typescript: The keyof operator'
+date: '2022-11-24T12:30:48.000Z'
+description: A few primary concepts around Typescript help you build complex data shapes. One of that building blocks is the keyof operator.
 banner: https://cdn.sanity.io/images/cyypawp1/production/8e16d097ccead459adae5545681fe7d8859b49a5-1280x710.png
-keywords: 
-- Typescript
-- keyof
-- keyof operator
-- Typescript keyof
-- Typescript mapped types
-- mapped types
-- keyof constraint
-title: "Typescript: The keyof operator"
-description: "A few primary concepts around Typescript help you build complex data shapes. One of that building blocks is the keyof operator."
-bannerCredit: undefined
+keywords:
+  - Typescript
+  - keyof
+  - keyof operator
+  - Typescript keyof
+  - Typescript mapped types
+  - mapped types
+  - keyof constraint
 lang: en
-tag: Typescript
+status: published
+canonical: https://matiashernandez.dev/blog/typescript-the-keyof-operator
+translationId: null
+featured: false
 ---
+
 A few primary concepts around Typescript help you build complex data shapes. One of that building blocks is the keyof operator.
 
   

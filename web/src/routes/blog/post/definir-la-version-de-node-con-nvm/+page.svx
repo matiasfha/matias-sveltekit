@@ -1,18 +1,20 @@
 ---
-date: 2020-10-09T16:27:23-03:00
+title: Como definir la version de Node utilizando NVM en tu proyecto
+date: '2020-10-09T19:27:23.000Z'
+description: NVM es la herramienta que te ayudara a controlar versiones de Node y También a definir cual es la versión en uso para tu proyecto
 banner: https://res.cloudinary.com/matiasfha/image/upload/v1602271677/timj-6BVinN0Y7Xk-unsplash_ge392o.jpg
 keywords:
-- node
-- nvm
-- version
-tag: Node
-title: Como definir la version de Node utilizando NVM en tu proyecto
-description: NVM es la herramienta que te ayudara a controlar versiones de Node y
-  También a definir cual es la versión en uso para tu proyecto
-bannerCredit: <span>Photo by <a href="https://unsplash.com/@the_roaming_platypus?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">timJ</a>
-  on <a href="https://unsplash.com/s/photos/version?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></span>
-
+  - node
+  - nvm
+  - version
+  - Node
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/definir-la-version-de-node-con-nvm
+translationId: null
+featured: false
 ---
+
 Cuando trabajas con Node hay muchas cosas que puede variar de un ambiente a otro, una de ellas es la versión de Node instalada en cada máquina, esto, en algunos casos puede traer problemas. Pero, es posible definir o &ldquo;lock down&rdquo; una versión específica de node.
 
 Una forma de lograr este proceso de manera sencilla es utilizando [\*nvm\*](<https://github.com/nvm-sh/nvm>) (Node Version Manager).

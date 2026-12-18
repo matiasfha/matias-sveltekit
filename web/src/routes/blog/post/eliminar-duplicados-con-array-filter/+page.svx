@@ -1,35 +1,38 @@
 ---
-date: 2023-04-04T23:13:59.000-04:00
+title: Elimina elementos duplicados con Arra.filter
+date: '2023-04-05T03:13:59.000Z'
+description: Eliminar elementos duplicados de un arreglo es una tarea común y Javascript ofrece varias formas de lograrlo, una de ellas es utilizar Array.filter
 banner: https://res.cloudinary.com/matiasfha/image/upload/v1680605669/Javascript_uhasvy.png
 keywords:
-- Arreglos
-- Array
-- Array.reduce
-- Array.filter
-- Remove duplicates
-- Remover duplicados
-- eliminar duplicados
-- Delete duplicates
-- eliminar duplicados array de objetos
-- Delete duplicate object array
-- Delete duplicate array of objects
-- eliminar repetidos array js
-- Delete repetitive array js
-- Delete repeated array js
-- eliminar duplicados de array javascript
-- Remove duplicate array
-- quitar duplicados
-- Remove duplicate
-- eliminar repetidos js
-- quitar duplicados javascript
-- Remove duplicate javascript
-- Array.indexOf
-tag: Javascript
-title: Elimina elementos duplicados con Arra.filter 
-description: Eliminar elementos duplicados de un arreglo es una tarea común y Javascript ofrece varias formas de lograrlo, una de ellas es utilizar Array.filter
+  - Arreglos
+  - Array
+  - Array.reduce
+  - Array.filter
+  - Remove duplicates
+  - Remover duplicados
+  - eliminar duplicados
+  - Delete duplicates
+  - eliminar duplicados array de objetos
+  - Delete duplicate object array
+  - Delete duplicate array of objects
+  - eliminar repetidos array js
+  - Delete repetitive array js
+  - Delete repeated array js
+  - eliminar duplicados de array javascript
+  - Remove duplicate array
+  - quitar duplicados
+  - Remove duplicate
+  - eliminar repetidos js
+  - quitar duplicados javascript
+  - Remove duplicate javascript
+  - Array.indexOf
+  - Javascript
 lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/eliminar-duplicados-con-array-filter
+translationId: 6aa81e85-5055-4a6d-8553-6205f181a133
+featured: false
 ---
-
 
 Eliminar elementos duplicados de un arreglo es una tarea que ocurre frecuentemente cuando estás desarrollando una aplicación. En Javascript, hay varias formas de hacerlo, como utilizando Set, reduce, forEach y Array.filter. En este artículo, nos enfocaremos en cómo usar el método Array.filter para remover elementos duplicados de un arreglo en Javascript.
 

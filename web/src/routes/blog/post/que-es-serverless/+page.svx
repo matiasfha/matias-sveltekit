@@ -1,14 +1,17 @@
 ---
-date: 2022-08-15T10:14:06Z
+title: ¿Qué es serverless?
+date: '2022-08-15T10:14:06.000Z'
+description: Funciones lambda, funciones serverless, funciones como servicio o serverless frameworks ¿Qué significa todo esto? en este artículo encontrarás un breve análisis sobre estos conceptos.
 banner: https://cdn.sanity.io/images/cyypawp1/production/c916e9d5946503a8db5b5818d0b2e606f6cfeb63-1280x710.png
-keywords: 
-- Serverless
-- que es serverless
-- funciones serverless
-title: "¿Qué es serverless?"
-description: "Funciones lambda, funciones serverless, funciones como servicio o serverless frameworks ¿Qué significa todo esto? en este artículo encontrarás un breve análisis sobre estos conceptos."
-bannerCredit: undefined
-
+keywords:
+  - Serverless
+  - que es serverless
+  - funciones serverless
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/que-es-serverless
+translationId: null
+featured: false
 ---
 
 Una de las tecnologías que ha revolucionado la forma en que creamos la arquitectura de un nuevo proyecto de software ha sido sin lugar a dudas "The Cloud", pero más directamente el concepto de "Serverless", incluso, el uso de estas plataformas y servicios han dado rápido crecimiento a una forma particular de diseñar aplicaciones: JamStack. Pero, ¿qué es exactamente serverless?

@@ -1,21 +1,25 @@
-
 ---
-date: 2022-10-12T08:45:03Z
+title: Como renombrar múltiples archivos usando Node
+date: '2022-10-12T08:45:03.000Z'
+description: Renombrar archivos es una operación común  con node. Y para esto Node.js ofrece varias opciones, desde el uso de Stream hasta un método específicamente creado con el objetivo de renombrar `fs.rename`
 banner: https://cdn.sanity.io/images/cyypawp1/production/6ff1ffec4dac12aeeee97778b19454c59270874d-1280x710.png
-keywords: 
-- node fs
-- Nodejs fs
-- Node rename file
-- how to rename file
-- nodejs renombrar 
-- nodejs rename
-- node renombrar archivo
-- nodejs streams
-title: "Como renombrar múltiples archivos usando Node"
-description: "Renombrar archivos es una operación común  con node. Y para esto Node.js ofrece varias opciones, desde el uso de Stream hasta un método específicamente creado con el objetivo de renombrar `fs.rename`"
-bannerCredit: undefined
-tag: Node
+keywords:
+  - node fs
+  - Nodejs fs
+  - Node rename file
+  - how to rename file
+  - nodejs renombrar
+  - nodejs rename
+  - node renombrar archivo
+  - nodejs streams
+  - Node
+lang: en
+status: published
+canonical: https://matiashernandez.dev/blog/como-renombrar-multiples-archivos-usando-node
+translationId: null
+featured: false
 ---
+
 Nodejs permite acceso al sistema de archivos y una de las operaciones que se realizan con archivos es cambiar su nombre o moverlos de un lugar a otro.
 
 

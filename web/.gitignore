@@ -29,3 +29,7 @@ artifacts
 /playwright-report/
 /playwright/.cache/
 .vercel
+
+.pglite/
+.env*
+local.db

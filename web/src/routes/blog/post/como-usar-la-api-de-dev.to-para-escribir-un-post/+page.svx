@@ -1,15 +1,18 @@
 ---
-date: 2022-07-25T12:23:09Z
+title: ¿Cómo usar la api de Dev.to para escribir un post?
+date: '2022-07-25T12:23:09.000Z'
+description: La republicación de contenido puede ayudar a llegar a más lectores, pero puede ser tedioso, ¿como mejoras el proceso? Automatizando los pasos, y para ello puedes usar las API de los servicios como dev.to
 banner: https://cdn.sanity.io/images/cyypawp1/production/547eea5e9a48f28957adbad0eb3345eb453d55d5-1280x710.png
-keywords: 
-- javascript api
-- dev.to api
-- sveltekit api
-- serverless function
-title: "¿Cómo usar la api de Dev.to para escribir un post?"
-description: "La republicación de contenido puede ayudar a llegar a más lectores, pero puede ser tedioso, ¿como mejoras el proceso? Automatizando los pasos, y para ello puedes usar las API de los servicios como dev.to"
-bannerCredit: undefined
-
+keywords:
+  - javascript api
+  - dev.to api
+  - sveltekit api
+  - serverless function
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/como-usar-la-api-de-dev.to-para-escribir-un-post
+translationId: null
+featured: false
 ---
 
 Uno de los proceso que realizo cuando escribo un post o artículo es la republicación de ellos en distintas comunidades como por ejemplo [dev.to](https://dev.to). Esto ayuda a llegar a más lectores (siempre y cuando mantengas la url canonica apuntando al sitio original).

@@ -1,130 +1,91 @@
 <script lang="ts">
-	import { blur } from 'svelte/transition';
-	import { afterNavigate } from '$app/navigation';
+	import ThemeToggle from './ThemeToggle.svelte';
+	import { Menu, X } from 'lucide-svelte';
 
-	$: currentRoute = '/';
-	afterNavigate(() => {
-		const { pathname } = window.location;
-		currentRoute = pathname;
-	});
+	let mobileOpen = $state(false);
 
-	// @TODO this can go in sanity
-	$: menuLinks = [
-		{
-			title: 'Blog',
-			href: '/blog'
-		},
-		{
-			title: 'Podcast',
-			href: 'https://www.cafecon.tech'
-		},
-		{
-			title: 'Guest Articles' ,
-			href: '/articles'
-		},
-		{
-			title:'Courses' ,
-			href: '/courses'
-		},
-		{
-			title: 'About' ,
-			href: '/about'
-		},
-		{
-			title: 'Uses' ,
-			href: '/uses'
-		}
+	const links = [
+		{ label: 'Blog', href: '/blog' },
+		{ label: 'Escáner', href: '/escaner-ley-21719' },
+		{ label: 'Cursos', href: '/courses' },
+		{ label: 'Newsletter', href: '/newsletter' },
+		{ label: 'Sobre mí', href: '/about' }
 	];
-	let menu = false;
-
 </script>
 
-<div class={`px-6 md:px-12 pt-9 pb-4 lg:px-10 lg:pt-12   dark:text-gray-200 text-gray-700`}>
-	<nav class="flex items-center justify-between mx-auto">
-		<div class="flex flex-row items-center gap-4 md:gap-8 justify-between h-card">
-			<a href="https://matiashernandez.dev" rel="me"  class="u-url u-uid">
-				<figure class="w-10 ">
-					<picture
-						><source
-							srcset="https://res.cloudinary.com/matiasfha/image/fetch/f_webp,q_auto,c_scale,w_40/https://matiashernandez.dev/logo.png"
-							type="image/webp"
-						/>
-						<img
-							width="40"
-							height="40"
-							src="https://res.cloudinary.com/matiasfha/image/fetch/f_auto,q_auto,c_scale,w_40/https://matiashernandez.dev/logo.png"
-							alt="Matias Hernández Logo"
-						/></picture
-					>
-				</figure>
-			</a>
-			<a
-				class="underlined whitespace-nowrap text-2xl font-medium focus:outline-none transition hidden md:block p-name"
-				href="/"><h2>Matias Hernández</h2></a
-			>
-		</div>
-		<ul class="hidden xl:flex">
-			{#each menuLinks as item}
-				{#if !item.hide}
-					<li class="px-5 py-2">
-						<a
-							data-sveltekit-prefetch
-							class="hover:text-primary underlined focus:text-primary block whitespace-nowrap text-lg font-medium focus:outline-none text-secondary"
-							href={item.href}>{item.title}</a
-						>
-					</li>
-				{/if}
+<header class="sticky top-0 z-50 w-full backdrop-blur-md bg-white/80 dark:bg-zinc-950/80 border-b border-zinc-200/60 dark:border-zinc-800/40 transition-colors">
+	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+		<!-- Brand -->
+		<a href="/" class="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-cyan-500 rounded-lg p-1">
+			<img
+				src="https://res.cloudinary.com/matiasfha/image/fetch/f_auto,q_auto,c_scale,w_80/https://matiashernandez.dev/logo.png"
+				alt="Matías Hernández"
+				width="36"
+				height="36"
+				class="w-9 h-9 rounded-full ring-2 ring-cyan-500/30 group-hover:ring-cyan-400 transition"
+			/>
+			<span class="font-bold text-lg text-zinc-900 dark:text-zinc-100 tracking-tight group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+				Matías Hernández
+			</span>
+		</a>
+
+		<!-- Desktop Nav -->
+		<nav class="hidden md:flex items-center gap-1 sm:gap-2">
+			{#each links as link}
+				<a
+					href={link.href}
+					class="px-3.5 py-1.5 text-sm font-medium rounded-lg text-zinc-600 dark:text-zinc-300 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-zinc-100 dark:hover:bg-zinc-900/80 transition-colors"
+				>
+					{link.label}
+				</a>
 			{/each}
 
-		</ul>
+			<a href="/trabaja-conmigo" class="ml-2 rounded-lg bg-cyan-400 px-3.5 py-1.5 text-sm font-bold text-zinc-950 transition hover:bg-cyan-300">
+				Trabaja conmigo
+			</a>
 
-		<button
-			on:click={() => (menu = !menu)}
-			class="xl:hidden self-end z-30 transform duration-500 ease-in-out hover:scale-110 motion-reduce:transform-none  dark:text-white text-ebony-clay-500 m-2 focus:outline-none"
-		>
-			<svg
-				class="h-8 w-8"
-				xmlns="http://www.w3.org/2000/svg"
-				fill="none"
-				viewBox="0 0 24 24"
-				stroke="currentColor"
+			<div class="ml-2 pl-2 border-l border-zinc-200 dark:border-zinc-800/60 flex items-center">
+				<ThemeToggle />
+			</div>
+		</nav>
+
+		<!-- Mobile Menu Button & Toggle -->
+		<div class="flex items-center gap-2 md:hidden">
+			<ThemeToggle />
+			<button
+				type="button"
+				onclick={() => (mobileOpen = !mobileOpen)}
+				aria-label="Abrir menú" aria-expanded={mobileOpen}
+				class="p-2 rounded-lg text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 focus:outline-none"
 			>
-				{#if menu}
-					<path
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						stroke-width="2"
-						d="M6 18L18 6M6 6l12 12"
-					/>
+				{#if mobileOpen}
+					<X class="w-6 h-6" />
 				{:else}
-					<path
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						stroke-width="2"
-						d="M4 6h16M4 12h16M4 18h7"
-					/>
+					<Menu class="w-6 h-6" />
 				{/if}
-			</svg>
-		</button>
+			</button>
+		</div>
+	</div>
 
-		{#if menu}
-			<ul
-				transition:blur|global={{ duration: 500 }}
-				class="flex flex-col w-full h-full dark:bg-ebony-clay-600 bg-gray-500 dark:text-gray-200 text-ebony-clay-600 text-center z-20 fixed top-0 left-0 py-10 overflow-y-auto backdrop-filter backdrop-blur-lg bg-opacity-30"
+	<!-- Mobile Dropdown -->
+	{#if mobileOpen}
+		<nav class="md:hidden border-b border-zinc-200/60 dark:border-zinc-800/60 bg-white/95 dark:bg-zinc-950/95 px-4 pt-2 pb-6 space-y-1">
+			{#each links as link}
+				<a
+					href={link.href}
+					onclick={() => (mobileOpen = false)}
+					class="block px-3 py-2 text-base font-medium rounded-md text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:text-cyan-600 dark:hover:text-cyan-400 transition"
+				>
+					{link.label}
+				</a>
+			{/each}
+			<a
+				href="/trabaja-conmigo"
+				onclick={() => (mobileOpen = false)}
+				class="mt-2 block rounded-md bg-cyan-400 px-3 py-2 text-base font-bold text-zinc-950"
 			>
-				{#each menuLinks as item}
-					<li
-						class="px-5 py-6 text-lg text-left border-b-2 dark:border-ebony-clay-100 border-ebony-clay-600"
-					>
-						<a
-							on:click={() => (menu = !menu)}
-							data-sveltekit-prefetch
-							class="hover:text-primary underlined focus:text-primary block whitespace-nowrap text-lg font-medium focus:outline-none text-secondary"
-							href={item.href}>{item.title}</a
-						>
-					</li>
-				{/each}
-			</ul>
-		{/if}
-	</nav>
-</div>
+				Trabaja conmigo
+			</a>
+		</nav>
+	{/if}
+</header>

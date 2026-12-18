@@ -1,22 +1,26 @@
-
 ---
-date: 2023-03-23T13:51:15Z
+title: ¿Qué es Promise.allSettled y como usarlo?
+date: '2023-03-23T13:51:15.000Z'
+description: Promise.allSettled es un método agregado el 2021 que permite ejecutar promesas de forma concurrente pero a diferencia de Promise.all,. espera por todas las promesas sin importar si estas fallan o se resuelven.
 banner: https://cdn.sanity.io/images/cyypawp1/production/a95581c3631012517930e5bf3de3d86282964551-1280x710.png
-keywords: 
-- Promise.allSettled
-- allSettled
-- Javascript
-- Typescript
-- Beginner Javascript
-- Comenzando con Javascript
-- Javascript asincrono
-- asincronismo
-- concurrente
-- async/await
-title: "¿Qué es Promise.allSettled y como usarlo?"
-description: "Promise.allSettled es un método agregado el 2021 que permite ejecutar promesas de forma concurrente pero a diferencia de Promise.all,. espera por todas las promesas sin importar si estas fallan o se resuelven."
+keywords:
+  - Promise.allSettled
+  - allSettled
+  - Javascript
+  - Typescript
+  - Beginner Javascript
+  - Comenzando con Javascript
+  - Javascript asincrono
+  - asincronismo
+  - concurrente
+  - async/await
 lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/que-es-promise.allsettled-y-como-usarlo
+translationId: null
+featured: false
 ---
+
 En la versión ECMAScript 2021, el estándar agregó un nuevo método estático al objeto `Promise`. Este método te permite manejar múltiples promesas de forma concurrente, pero a diferencia de `Promise.all` este método 
 espera a que todas las promesas hayan sido establecidas sin importar si estas fueron resueltas o rechazadas.
 
@@ -72,4 +76,4 @@ const fulfilled = results.filter(
 
 - `Promise.allSettled` es tu opción si lo que buscas es ejecutar múltiples operaciones asíncronas de forma concurrente cuando estas no dependen entre sí y **tampoco** dependen de si una u otra fue exitosa en su operación. 
 - También te será útil si lo que buscas es conocer el resultado de cada operación asíncrona.
-- `Promise.all` es completamente rechazado si una o más promesas utilizadas como argumentos también lo fueron. 
+- `Promise.all` es completamente rechazado si una o más promesas utilizadas como argumentos también lo fueron.

@@ -1,0 +1,42 @@
+import { auth, isAdmin, adminEmails } from '$lib/server/auth.js';
+import { svelteKitHandler } from 'better-auth/svelte-kit';
+import { error, redirect, type Handle } from '@sveltejs/kit';
+import { building, dev } from '$app/environment';
+import { env } from '$env/dynamic/private';
+
+export const handle: Handle = async ({ event, resolve }) => {
+	const session = await auth.api.getSession({
+		headers: event.request.headers
+	});
+
+	event.locals.session = session?.session ?? null;
+	event.locals.user = session?.user ?? null;
+
+	// Local only: DEV_BYPASS_AUTH=true signs you in as the first ADMIN_EMAILS address.
+	if (dev && !event.locals.user && env.DEV_BYPASS_AUTH === 'true' && adminEmails[0]) {
+		const now = new Date();
+		event.locals.user = {
+			id: 'dev-admin',
+			name: 'Matías Hernández (dev)',
+			email: adminEmails[0],
+			emailVerified: true,
+			image: null,
+			createdAt: now,
+			updatedAt: now
+		} as NonNullable<App.Locals['user']>;
+	}
+
+	// Guard the whole backoffice here (layout loads don't run for form actions or endpoints).
+	const path = event.url.pathname;
+	if (path === '/admin' || path.startsWith('/admin/')) {
+		const isLogin = path === '/admin/login';
+		if (!isLogin && !isAdmin(event.locals.user)) {
+			if (event.request.method === 'GET') {
+				redirect(303, `/admin/login?redirectTo=${encodeURIComponent(path)}`);
+			}
+			error(403, 'Forbidden');
+		}
+	}
+
+	return svelteKitHandler({ event, resolve, auth, building });
+};

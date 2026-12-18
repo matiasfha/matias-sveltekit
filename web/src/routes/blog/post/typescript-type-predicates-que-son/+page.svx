@@ -1,18 +1,22 @@
 ---
-date: 2023-02-24
-banner: https://cdn.sanity.io/images/cyypawp1/production/9590986164039cb59dfbd03b616568dc2d63759e-1280x710.png 
-keywords: 
-- Typescript
-- Typescript Predicates
-- Type Narrowing
-- Javascript
-- Typescript Beginners
-- Typescript Advanced
-- Typescript Course
-- Funciones Predicado
-title: "¿Que són los Type Predicates en Typescript?"
-description: "Aprende sobre los predicados de tipo en TypeScript, una herramienta poderosa para reducir tipos. Descubre los beneficios, riesgos y cómo usarlos en tu código."
+title: ¿Que són los Type Predicates en Typescript?
+date: '2023-02-24T00:00:00.000Z'
+description: Aprende sobre los predicados de tipo en TypeScript, una herramienta poderosa para reducir tipos. Descubre los beneficios, riesgos y cómo usarlos en tu código.
+banner: https://cdn.sanity.io/images/cyypawp1/production/9590986164039cb59dfbd03b616568dc2d63759e-1280x710.png
+keywords:
+  - Typescript
+  - Typescript Predicates
+  - Type Narrowing
+  - Javascript
+  - Typescript Beginners
+  - Typescript Advanced
+  - Typescript Course
+  - Funciones Predicado
 lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/typescript-type-predicates-que-son
+translationId: null
+featured: false
 ---
 
 Una pieza importante de trabajar con tipos en Typescript es el proceso conocido como el estrechamiento de tipos (type narrowing). ¿Qué es? Es el proceso de afirmar qué tipo de variable está en una parte particular del flujo de datos.
@@ -92,4 +96,3 @@ Esta no es de ninguna manera una lista exhaustiva de "buenas ideas" para aplicar
 ## Conclusión
 
 En resumen, las Funciones de Predicado de Tipo son utiles para reducir tipos en TypeScript, lo que puede mejorar la legibilidad del código, la mantenibilidad y reducir errores. Sin embargo, debes tener precaución y comprender los posibles inconvenientes de su uso. Al adherirse a las prácticas y pautas recomendadas, se puede evitar comprometer la integridad del sistema de tipos y crear aplicaciones más confiables y resistentes con TypeScript. En general, las Funciones de Predicado de Tipo pueden ser una excelente adición a su caja de herramientas de TypeScript si se utilizan de manera juiciosa y responsable.
-

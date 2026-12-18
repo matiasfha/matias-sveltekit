@@ -1,3 +1,4 @@
+import path from "node:path";
 
 
 import urls from 'rehype-urls'
@@ -6,7 +7,6 @@ import { highlighterFn } from './highlighterFn.js';
 import { cloudinaryImages } from './cloudinaryImages.js';
 import { remarkReadingTime } from './remarkReadingTime.js';
 import { remmarkPath } from './remmarkPath.js';
-import { remarkSponsor } from './remarkSponsor.js';
 import { processUrl } from './processUrl.js';
 import { setDefaultLang } from './setDefaultLang.js';
 import { visit } from 'unist-util-visit';
@@ -42,9 +42,8 @@ export function fmToc() {
 const config = {
 	"extensions": [".svx"],
 	"layout": {
-		blog: "./src/components/PostLayout.svelte",
-		pages: "./src/components/PageLayout.svelte",
-		sponsor: "./src/components/SponsorLayout.svelte",
+		blog: path.resolve("./src/components/PostLayout.svelte"),
+		pages: path.resolve("./src/components/PageLayout.svelte"),
 	},
 	// "smartypants": {
 	// 	"dashes": "oldschool"
@@ -53,7 +52,7 @@ const config = {
 		highlighter: highlighterFn
 	},
 
-	"remarkPlugins": [remarkReadingTime, remarkSponsor, remmarkPath, cloudinaryImages, setDefaultLang, fmToc],
+	"remarkPlugins": [remarkReadingTime, remmarkPath, cloudinaryImages, setDefaultLang, fmToc],
 	"rehypePlugins": [[urls, processUrl],  [slug, {
 		reset() {
 			slugger.reset()

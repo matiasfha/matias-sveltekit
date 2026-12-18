@@ -1,22 +1,23 @@
 ---
-date: 2022-12-08T12:13:59.000-04:00
+title: Learn the Key Concepts of Typescript's Powerful Generics and Mapped Types
+date: '2022-12-08T16:13:59.000Z'
+description: Unlock the full potential of TypeScript with the keyof operator, the extends and never keywords, and generics.
 banner: https://res.cloudinary.com/dg3gyk0gu/image/upload/v1670534048/egghead-next-ebombs/learn-the-key-concepts-of-typescript-s-powerful-generic-and-mapped-types/ogImage_2.png
-title: "Learn the Key Concepts of Typescript's Powerful Generics and Mapped Types"
-description: "Unlock the full potential of TypeScript with the keyof operator, the extends and never keywords, and generics."
 keywords:
-- Typescript
-- keyof
-- extends
-- never 
-- generics
-- typescript keyof
-- typescript never 
-- typescript extends 
-- typescript generics
-canonical: https://egghead.io/blog/learn-the-key-concepts-of-typescript-s-powerful-generic-and-mapped-types
-tag: Typescript
-featured: true
+  - Typescript
+  - keyof
+  - extends
+  - never
+  - generics
+  - typescript keyof
+  - typescript never
+  - typescript extends
+  - typescript generics
 lang: en
+status: published
+canonical: https://egghead.io/blog/learn-the-key-concepts-of-typescript-s-powerful-generic-and-mapped-types
+translationId: null
+featured: true
 ---
 
 <Disclaimer title="Repost">

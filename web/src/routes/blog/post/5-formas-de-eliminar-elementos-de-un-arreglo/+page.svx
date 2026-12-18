@@ -1,29 +1,31 @@
 ---
-date: 2022-02-16T09:13:59.000-03:00
+title: 5 formas de eliminar elementos de un arreglo con Javascript
+date: '2022-02-16T12:13:59.000Z'
+description: Manipular arreglos es una tarea escencial y diaria en el desarrollo de software, una de esas manipulaciones es remover elementos de un arreglo. Javascript ofrece varias formas de hacerlo y su elección depende del caso de uso.
 banner: https://res.cloudinary.com/matiasfha/image/upload/v1645021246/devin-avery--Ds7O9Y1_80-unsplash_om4abm.jpg
 keywords:
-- Arreglos
-- Array
-- ES6
-- Array.filter
-- Eliminar 
-- remover 
-- Array.pop 
-- Array.shift 
-- Array.slice
-- egghead
-- lesson
-- tutorial
-- eliminar elementos
-tag: Javascript
-title: 5 formas de eliminar elementos de un arreglo con Javascript
-description: Manipular arreglos es una tarea escencial y diaria en el desarrollo de software, una de esas manipulaciones es remover elementos de un arreglo. Javascript ofrece varias formas de hacerlo y su elección depende del caso de uso.
-bannerCredit: Photo by <a href="https://unsplash.com/@devintavery?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Devin Avery</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
-favorite: true
+  - Arreglos
+  - Array
+  - ES6
+  - Array.filter
+  - Eliminar
+  - remover
+  - Array.pop
+  - Array.shift
+  - Array.slice
+  - egghead
+  - lesson
+  - tutorial
+  - eliminar elementos
+  - Javascript
+lang: es
+status: published
 canonical: https://matiashernandez.dev/blog/post/5-formas-de-eliminar-elementos-de-un-arreglo
+translationId: b35a7b06-3313-43be-b555-386c59a5c125
+featured: false
 ---
 
- > El contenido de este artículo puede ser visto como una lección en video en [egghead](https://egghead.io/lessons/javascript-como-eliminar-elementos-dentro-de-un-arreglo?af=4cexzz)
+> El contenido de este artículo puede ser visto como una lección en video en [egghead](https://egghead.io/lessons/javascript-como-eliminar-elementos-dentro-de-un-arreglo?af=4cexzz)
 
 
 
@@ -171,4 +173,4 @@ En este caso, usas la condición `item.name === 'Matias'` para definir que se qu
 
 ## Conclusión
 
-En resumen las opciones para eliminar elementos de un arreglo son variadas y dependen siempre del caso de uso, tienes opciones que modifican el arreglo original como `pop` y `shift` y opciones que crean un nuevo arreglo como `slice` y `filter`. 
+En resumen las opciones para eliminar elementos de un arreglo son variadas y dependen siempre del caso de uso, tienes opciones que modifican el arreglo original como `pop` y `shift` y opciones que crean un nuevo arreglo como `slice` y `filter`.

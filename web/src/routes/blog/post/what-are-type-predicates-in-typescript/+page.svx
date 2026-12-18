@@ -1,19 +1,23 @@
 ---
-date: 2023-02-21T14:22:35Z
+title: What are Type Predicates in Typescript?
+date: '2023-02-21T14:22:35.000Z'
+description: Learn about type predicates in TypeScript, a powerful tool for narrowing types. Discover the benefits, risks, and how to use them in your code.
 banner: https://cdn.sanity.io/images/cyypawp1/production/9590986164039cb59dfbd03b616568dc2d63759e-1280x710.png
 keywords:
-- Typescript
-- Typescript Predicates
-- Type Narrowing
-- Javascript
-- Typescript Beginners
-- Typescript Advanced
-- Typescript Course
-title: "What are Type Predicates in Typescript?"
-description: "Learn about type predicates in TypeScript, a powerful tool for narrowing types. Discover the benefits, risks, and how to use them in your code."
+  - Typescript
+  - Typescript Predicates
+  - Type Narrowing
+  - Javascript
+  - Typescript Beginners
+  - Typescript Advanced
+  - Typescript Course
 lang: en
+status: published
 canonical: https://builtin.com/articles/typescript-type-predicates
+translationId: null
+featured: false
 ---
+
 An important piece of working with types in Typescript is the process known as type narrowing. What it is? Is the process of assert what type a variable is in a particular part of the data flow.
 In this article we will review one way to narrow types: Type Predicates Functions.
 

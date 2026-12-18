@@ -1,21 +1,24 @@
 ---
-date: 2022-11-09T15:52:43Z
+title: 'Typescript: Create a Union from a Type'
+date: '2022-11-09T15:52:43.000Z'
+description: |-
+  There are times when you need to create a union type based on a previously created type or interface.
+  How can you achieve this? By creating a utility type that takes advantage of generics and mapped types
 banner: https://cdn.sanity.io/images/cyypawp1/production/428ac20e8abb465a4b0109f52c52e876127c9eb6-1280x710.png
-keywords: 
-- Typescript
-- Union
-- Utility Type
-- Type
-- Union to Type
-- Mapped Types
-title: "Typescript: Create a Union from a Type"
-description: "There are times when you need to create a union type based on a previously created type or interface.
-
-How can you achieve this? By creating a utility type that takes advantage of generics and mapped types"
-bannerCredit: undefined
+keywords:
+  - Typescript
+  - Union
+  - Utility Type
+  - Type
+  - Union to Type
+  - Mapped Types
 lang: en
-tag: Typescript
+status: published
+canonical: https://matiashernandez.dev/blog/typescript-create-a-union-from-a-type
+translationId: null
+featured: false
 ---
+
 How can you transform a Typescript Type into a Union Type? And most important, Why would you want to do that?
 
 A few days ago, I encountered myself refactoring a code from using multiple `useState` that handled related states into a `useReducer`.
@@ -168,4 +171,3 @@ function reducer(state: State, action: Actions) {
 ```
 
 Check it out [in the typescript playground](https://tsplay.dev/wOA4lm)
-

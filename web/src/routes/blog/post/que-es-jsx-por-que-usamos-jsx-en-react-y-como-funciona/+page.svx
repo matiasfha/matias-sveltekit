@@ -1,23 +1,25 @@
-
 ---
-date: 2022-11-04T18:14:14Z
+title: ¿Qué es JSX? ¿Por qué usamos JSX en React y como funciona?
+date: '2022-11-04T18:14:14.000Z'
+description: |-
+  ¿Qué es lo primero que te sorprende al ver un componente React cuando recién estás comenzando? WTF!! es ese código como HTML dentro de Javascript!!!
+  Sip, eso es JSX, pero, ¿por que existe?,¿Para qué es? ¿Y cómo funciona?
 banner: https://cdn.sanity.io/images/cyypawp1/production/aa3d66aff6a811d464a4693f4042306a22870ecd-1280x710.png
-keywords: 
-- JSX
-- React
-- jsx react
-- react jsx
-- jsx vs js
-- javascript vs jsx
-- javascript jsx
-title: "¿Qué es JSX? ¿Por qué usamos JSX en React y como funciona?"
-description: "¿Qué es lo primero que te sorprende al ver un componente React cuando recién estás comenzando? WTF!! es ese código como HTML dentro de Javascript!!!
-
-Sip, eso es JSX, pero, ¿por que existe?,¿Para qué es? ¿Y cómo funciona?"
-bannerCredit: undefined
-tag: React
-
+keywords:
+  - JSX
+  - React
+  - jsx react
+  - react jsx
+  - jsx vs js
+  - javascript vs jsx
+  - javascript jsx
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/que-es-jsx-por-que-usamos-jsx-en-react-y-como-funciona
+translationId: null
+featured: false
 ---
+
 Una de las primeras cosas que saltan a la vista la primera vez que comienzas a trabajar o aprender React es esa extraña sintaxis, muy similar a HTML pero dentro de Javascript.
 
 Esa sintaxis que utiliza `<>` es JSX, pero: ¿Qué es JSX y por qué es utilizado en React?

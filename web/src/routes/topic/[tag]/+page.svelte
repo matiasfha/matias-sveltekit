@@ -5,7 +5,6 @@
 	import PostCard from '$components/PostCard.svelte';
 	import Seo from '$components/Seo.svelte';
 	import ContentCard from '$components/ContentCard.svelte';
-	import NewsletterForm from '$components/NewsletterForm.svelte';
 	import { t } from '$lib/translations';
 	import { page } from '$app/stores';
 
@@ -91,8 +90,6 @@
 		</h4>
 	</div>
 </header>
-
-<NewsletterForm />
 
 <div class="flex flex-row mt-12">
 	<input

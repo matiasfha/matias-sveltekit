@@ -1,25 +1,26 @@
 ---
-
-date: 2022-09-23T12:13:59.000-04:00
-banner: https://res.cloudinary.com/dg3gyk0gu/image/upload/v1663952773/egghead-next-ebombs/knowing-the-intl-javascript-api/ogImage.png
-title: "Understanding the Intl Javascript API"
-keywords: 
-- Intl
-- Intl Javascript
-- Internationalization
-- Javascript Internationalization
-- JS Internationalization
-- i18n
-- Javascript i18n
-- JS i18n
-- Intl Date formatting
-- Intl currency
-- Pluralization
+title: Understanding the Intl Javascript API
+date: '2022-09-23T16:13:59.000Z'
 description: As your app grows you may want to display your content in different formats and even different languages. Javascript offers an API for this purpose, the **Intl** object.
-canonical: https://egghead.io/blog/understanding-the-intl-javascript-api?af=4cexzz
-featured: true
-tag: Javascript
+banner: https://res.cloudinary.com/dg3gyk0gu/image/upload/v1663952773/egghead-next-ebombs/knowing-the-intl-javascript-api/ogImage.png
+keywords:
+  - Intl
+  - Intl Javascript
+  - Internationalization
+  - Javascript Internationalization
+  - JS Internationalization
+  - i18n
+  - Javascript i18n
+  - JS i18n
+  - Intl Date formatting
+  - Intl currency
+  - Pluralization
+  - Javascript
 lang: en
+status: published
+canonical: https://egghead.io/blog/understanding-the-intl-javascript-api?af=4cexzz
+translationId: null
+featured: true
 ---
 
 <Disclaimer title="Repost">

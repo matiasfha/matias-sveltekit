@@ -1,19 +1,19 @@
-
 ---
-date: 2023-01-03T13:11:51Z
+title: ¿Cuáles son los tipos básicos en Typescript?
+date: '2023-01-03T13:11:51.000Z'
+description: En el lenguaje de tipos los datos con los que trabajaras son los tipos en si mismo. Typescript ofrece varios tipos básicos que te permitirán dar forma a tus requerimientos. ¿Que tipos básicos hay disponibles?
 banner: https://cdn.sanity.io/images/cyypawp1/production/7ee2a838dd8e7093db97b6b79e9201fce9ff7427-1280x710.png
-keywords: 
-- Typescript
-- Types
-- Primitives types
-title: "¿Cuáles son los tipos básicos en Typescript?"
-description: "En el lenguaje de tipos los datos con los que trabajaras son los tipos en si mismo.
-Typescript ofrece varios tipos básicos que te permitirán dar forma a tus requerimientos.
-¿Que tipos básicos hay disponibles?"
-bannerCredit: undefined
-tag: Typescript
-
+keywords:
+  - Typescript
+  - Types
+  - Primitives types
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/cuales-son-los-tipos-basicos-en-typescript
+translationId: da264ce5-741a-4fda-a460-3527fb7ae9fb
+featured: false
 ---
+
 El verdadero poder de Typescript están en la programación en el nivel de los tipos, es decir, en la manipulación de tipos mediante el uso de algoritmos usando el lenguaje de tipos.
 
 Este lenguaje de tipos es diferente al de los valores (aquellos que son ejecutados en producción - Javascript - ), ya que sólo existe en tiempo de desarrollo y tiene una sintaxis diferente.

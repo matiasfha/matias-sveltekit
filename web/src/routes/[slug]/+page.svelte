@@ -2,7 +2,6 @@
 	import type { PageData } from './$types';
 	export let data: PageData;
 	import { PortableText, DefaultListItem } from '@portabletext/svelte';
-	import Pricing from '$components/mdx/Pricing.svelte';
 	import BuymeaCoffee from '$components/mdx/BuymeaCoffee.svelte';
 	import H1 from '$components/typography/H1.svelte';
 	import Quote from '$components/typography/Quote.svelte';
@@ -43,7 +42,6 @@
 		value={data.text}
 		components={{
 			types: {
-				pricing: Pricing,
 				buymeacoffee: BuymeaCoffee
 			},
 			block: {

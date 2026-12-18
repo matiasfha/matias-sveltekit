@@ -1,21 +1,20 @@
 ---
-date: 2020-07-16T23:41:45.000-04:00
-title: "Manipular Arreglos de objetos en Javascript"
-hero_image: "/content/images/pierre-bamin-p2pogrtgpra-unsplash.jpg"
-description:
-  En Javascript existen diversas formas de crear un arreglo de objetos
-  y varias formas de manipular su contenido.
+title: Manipular Arreglos de objetos en Javascript
+date: '2020-07-17T03:41:45.000Z'
+description: En Javascript existen diversas formas de crear un arreglo de objetos y varias formas de manipular su contenido.
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1595045136/pierre-bamin-P2POGRtGprA-unsplash_gx6ozd.jpg
 keywords:
   - javascript
   - array
   - arreglos
   - es6
-banner: https://res.cloudinary.com/matiasfha/image/upload/v1595045136/pierre-bamin-P2POGRtGprA-unsplash_gx6ozd.jpg
-bannerCredit: ""
-tag: Javascript
+  - Javascript
+lang: es
+status: published
 canonical: https://matiashernandez.dev/blog/post/arreglos-de-objetos-en-javascript-como-crear-y-actualizar-su-contenido
+translationId: null
+featured: false
 ---
-
 
 Javascript es un lenguaje flexible que otorga diversas formas de efectuar una tarea determinada dejando libertad de decisión al desarrollador para elejir la que considere como mejor opción.
 

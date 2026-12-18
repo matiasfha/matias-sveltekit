@@ -1,22 +1,27 @@
 ---
-date: 2022-09-18T22:37:42Z
+title: ¿Cómo pluralizar un string basado en el lenguaje en Javascript?
+date: '2022-09-18T22:37:42.000Z'
+description: La pluralización de textos es otra tarea que se puede complejizar cuando tu aplicación soporta más y diferentes lenguajes, pero Javascript ofrece una solución. Intl.PluralRules.
 banner: https://cdn.sanity.io/images/cyypawp1/production/0454dba88957b4b63d8e49ddb774288404ec172c-1280x710.png
-keywords: 
-- Intl
-- Intl Javascript
-- Intl JS
-- Internacionalización
-- Internacionalización Javascript
-- Internacionalización JS
-- Pluralización
-- Pluralización JS
-- Pluralizacion
-- Pluralizacion Javascript
-title: "¿Cómo pluralizar un string basado en el lenguaje en Javascript?"
-description: "La pluralización de textos es otra tarea que se puede complejizar cuando tu aplicación soporta más y diferentes lenguajes, pero Javascript ofrece una solución. Intl.PluralRules."
-bannerCredit: undefined
-tag: Javascript
+keywords:
+  - Intl
+  - Intl Javascript
+  - Intl JS
+  - Internacionalización
+  - Internacionalización Javascript
+  - Internacionalización JS
+  - Pluralización
+  - Pluralización JS
+  - Pluralizacion
+  - Pluralizacion Javascript
+  - Javascript
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/como-pluralizar-un-string-basado-en-el-lenguaje-en-javascript
+translationId: null
+featured: false
 ---
+
 El objeto **Intl** también admite una forma de definir cómo formatear contenido "pluralizado" sensible al lenguaje, este es el constructor *PluralRules*.
 
 Un caso de uso para esta función es mostrar la cantidad de elementos que existen en una colección; idealmente, esto debería respetar la numeración gramatical en cada idioma que elijas usar.

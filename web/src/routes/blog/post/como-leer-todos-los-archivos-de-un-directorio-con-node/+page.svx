@@ -1,18 +1,22 @@
 ---
-date: 2022-07-26T14:09:28Z
+title: ¿Cómo leer todos los archivos de un directorio con Node?
+date: '2022-07-26T14:09:28.000Z'
+description: Un directorio puede contener no solo archivos, si no, también múltiples directorios anidados. ¿Cómo puedes obtener un listado de todos los archivos existentes en un directorio dado utilizando Nodejs?
 banner: https://cdn.sanity.io/images/cyypawp1/production/4c0c29d5aa0868caf2cadb45378eb974c56042bd-1280x710.png
-keywords: 
-- leer directorio
-- read folder
-- node leer directorio
-- como leer archivos
-- como leer archivos node
-- nodejs
-- nodejs leer archivos
-title: "¿Cómo leer todos los archivos de un directorio con Node?"
-description: "Un directorio puede contener no solo archivos, si no, también múltiples directorios anidados. ¿Cómo puedes obtener un listado de todos los archivos existentes en un directorio dado utilizando Nodejs?"
-bannerCredit: undefined
-tag: Node
+keywords:
+  - leer directorio
+  - read folder
+  - node leer directorio
+  - como leer archivos
+  - como leer archivos node
+  - nodejs
+  - nodejs leer archivos
+  - Node
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/como-leer-todos-los-archivos-de-un-directorio-con-node
+translationId: null
+featured: false
 ---
 
 Una tarea común en una aplicación en un servidor es obtener un listado de archivos que existen dentro de algún directorio para después realizar alguna tarea con ellos. 

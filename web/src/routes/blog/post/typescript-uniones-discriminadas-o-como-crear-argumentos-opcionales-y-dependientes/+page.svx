@@ -1,22 +1,25 @@
 ---
-date: 2022-10-03T14:23:09Z
+title: 'Typescript: ¿Que son las Uniones discriminadas?'
+date: '2022-10-03T14:23:09.000Z'
+description: |-
+  ¿Qué son las Uniones Discriminadas o como crear argumentos opcionales y dependientes?. Es común tener componentes o funciones que aceptan argumentos que dependen entre sí, dónde una puede estar presente y la otra no.
+  ¿Sabías que con Typescript puedes asegurarte de que este comportamiento se cumpla correctamente?
 banner: https://cdn.sanity.io/images/cyypawp1/production/b5c0c63a6a2cfb57d1cb1a6d5a6665565cb04fd3-1280x710.png
-keywords: 
-- Typescript
-- Typescript Unions
-- Typescript discriminated Unions
-- Typescript Uniones
-- Typescript Uniones Discriminadas
-- React props opciones
-- React props
-title: "Typescript: ¿Que son las Uniones discriminadas?"
-description: "¿Qué son las Uniones Discriminadas o como crear argumentos opcionales y dependientes?. Es común tener componentes o funciones que aceptan argumentos que dependen entre sí, dónde una puede estar presente y la otra no.
-
-¿Sabías que con Typescript puedes asegurarte de que este comportamiento se cumpla correctamente?"
-bannerCredit: undefined
-tag: Typescript
+keywords:
+  - Typescript
+  - Typescript Unions
+  - Typescript discriminated Unions
+  - Typescript Uniones
+  - Typescript Uniones Discriminadas
+  - React props opciones
+  - React props
 lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/typescript-uniones-discriminadas-o-como-crear-argumentos-opcionales-y-dependientes
+translationId: null
+featured: false
 ---
+
 Es común tener componentes o funciones que aceptan argumentos que dependen entre sí, dónde una puede estar presente y la otra no.
 
 ¿Sabías que con Typescript puedes asegurarte de que este comportamiento se cumpla correctamente?

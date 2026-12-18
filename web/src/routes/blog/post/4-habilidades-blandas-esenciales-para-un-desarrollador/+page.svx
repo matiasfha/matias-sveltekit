@@ -1,16 +1,18 @@
 ---
-date: 2021-03-05T10:30:00.000-03:00
+title: 4 Habilidades Blandas Esenciales Para Un Desarrollador.
+date: '2021-03-05T13:30:00.000Z'
+description: Un desarrollador ya no es sólo alguien con grandes capacidades técnicas, si no, que debe ser capaz de comunicar ideas e intenciones.
 banner: https://res.cloudinary.com/matiasfha/image/upload/v1620052013/debby-hudson-EjCS2TsPjh8-unsplash_n9amcf.jpg
 keywords:
-- Soft Skills
-- Habilidades Bladnas
-- Comunicación
-- Aprendizaje
-
-title: 4 Habilidades Blandas Esenciales Para Un Desarrollador.
-description: Un desarrollador ya no es sólo alguien con grandes capacidades técnicas, si no, que debe ser capaz de comunicar ideas e intenciones.
-favorite: true
+  - Soft Skills
+  - Habilidades Bladnas
+  - Comunicación
+  - Aprendizaje
+lang: es
+status: published
 canonical: https://matiashernandez.dev/blog/post/4-habilidades-blandas-esenciales-para-un-desarrollador
+translationId: null
+featured: false
 ---
 
 <TLDR>

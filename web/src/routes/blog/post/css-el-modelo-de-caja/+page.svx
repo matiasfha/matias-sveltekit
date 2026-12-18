@@ -1,26 +1,30 @@
 ---
-date: 2022-09-07T12:13:59.000-04:00
+title: 'CSS: El Modelo de Caja y Cómo Implementarlo'
+date: '2022-09-07T16:13:59.000Z'
+description: Es importante conocer &quot;los fundamentos&quot; de las tecnologías con las que trabajamos día a día, incluso si podemos llevar a cabo nuestro trabajo sin ese conocimiento, el saber nos permitirá ser más efectivos, en este caso, implementando diseños de manera correcta.
 banner: https://res.cloudinary.com/matiasfha/image/upload/v1662567782/css_gii0iq.png
 keywords:
-- css
-- css box model
-- box model
-- modelo de caja
-- css modelo de caja
-- que es box model
-- que es modelo de caja
-- que es css box model
-- escuela frontend
-- escuelafrontend
-- margin
-- padding
-- box-sizing
-- border-box
-- css box sizing
-title: "CSS: El Modelo de Caja y Cómo Implementarlo"
-description: Es importante conocer &quot;los fundamentos&quot; de las tecnologías con las que trabajamos día a día, incluso si podemos llevar a cabo nuestro trabajo sin ese conocimiento, el saber nos permitirá ser más efectivos, en este caso, implementando diseños de manera correcta.
+  - css
+  - css box model
+  - box model
+  - modelo de caja
+  - css modelo de caja
+  - que es box model
+  - que es modelo de caja
+  - que es css box model
+  - escuela frontend
+  - escuelafrontend
+  - margin
+  - padding
+  - box-sizing
+  - border-box
+  - css box sizing
+  - CSS
+lang: es
+status: published
 canonical: https://www.escuelafrontend.com/articulos/css-el-modelo-de-caja
-tag: CSS
+translationId: null
+featured: false
 ---
 
 <Disclaimer title="Repost">

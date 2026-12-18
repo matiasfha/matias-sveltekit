@@ -7,17 +7,30 @@ module.exports = {
 	theme: {
 		fontFamily: {
 			'sans': ['Poppins', 'sans-serif'],
-			'body': ['Anonymous Pro', 'monospace']
+			'body': ['Anonymous Pro', 'monospace'],
+			'mono': ['"Fira Code"', '"Anonymous Pro"', 'monospace']
 		},
 		extend: {
 			colors: {
-				'ebony-clay': { DEFAULT: '#242F42', '50': '#8BA0C1', '100': '#7A92B8', '200': '#5977A6', '300': '#475F85', '400': '#364763', '500': '#242F42', '600': '#121821', '700': '#000000', '800': '#000000', '900': '#000000' },
-				'purple': { DEFAULT: '#6366F1' },
-				'blueGray': '#9591D6',
-				'blueGray-600':'#9B90D4',
-				'blueGray-400':'#AC90D1',
-				
-				
+				// Tailwind 3.1 predates zinc-950; DESIGN.md's Obsidian Ink canvas needs it.
+				zinc: { 950: '#09090b' },
+				'primary': {
+					DEFAULT: '#06b6d4',
+					50: '#ecfeff',
+					100: '#cffafe',
+					200: '#a5f3fc',
+					300: '#67e8f9',
+					400: '#22d3ee',
+					500: '#06b6d4',
+					600: '#0891b2',
+					700: '#0e7490',
+					800: '#155e75',
+					900: '#164e63',
+					950: '#083344'
+				},
+				'ebony-clay': { DEFAULT: '#18181b', '50': '#f4f4f5', '100': '#e4e4e7', '200': '#d4d4d8', '300': '#a1a1aa', '400': '#71717a', '500': '#52525b', '600': '#3f3f46', '700': '#27272a', '800': '#18181b', '900': '#09090b' },
+				'purple': { DEFAULT: '#06b6d4' },
+				'blueGray': '#94a3b8'
 			},
 			typography: theme => {
 				const fontSize = size => {
@@ -30,11 +43,12 @@ module.exports = {
 							{
 								a: {
 									textDecoration: 'none',
-									whiteSpace: 'pre-wrap'
+									whiteSpace: 'pre-wrap',
+									color: '#06b6d4'
 								},
-								hr: { borderColor: theme('colors.gray.200') },
-								'strong, a, h1, h2, h3, h4, h5, h6': {
-									color: '#6366F1'
+								hr: { borderColor: theme('colors.zinc.200') },
+								'strong, h1, h2, h3, h4, h5, h6': {
+									color: theme('colors.zinc.900')
 								},
 								'h1, h2, h3, h4, h5, h6': {
 									margin: '0 auto',
@@ -45,7 +59,7 @@ module.exports = {
 									fontSize: fontSize('lg'),
 								},
 								pre: {
-									backgroundColor: theme('colors.ebony-clay.700')
+									backgroundColor: theme('colors.zinc.900')
 								},
 								code: {
 									fontSize: '0.9em',
@@ -53,11 +67,11 @@ module.exports = {
 									padding: '4.5px 6px',
 									margin: '1px -1px',
 									borderRadius: '3px',
-									color: theme('colors.ebony-clay.700'),
-									fontStyle: 'italic'
+									color: '#06b6d4',
+									fontStyle: 'normal'
 								},
 								th: {
-									color: '#fde68a'
+									color: theme('colors.zinc.900')
 								}
 							}
 						]
@@ -65,31 +79,37 @@ module.exports = {
 					dark: {
 						css: [
 							{
-								'strong, a, h1, h2, h3, h4, h5, h6': {
-									color: '#fde68a'
+								'strong, h1, h2, h3, h4, h5, h6': {
+									color: theme('colors.white')
+								},
+								a: {
+									color: '#22d3ee'
 								},
 								code: {
-									color: theme('colors.gray.200'),
+									color: '#22d3ee'
 								},
-								
-
+								th: {
+									color: theme('colors.white')
+								}
 							}
 						]
 					},
 					light: {
 						css: [
 							{
-								hr: { borderColor: theme('colors.gray.200') },
-								'strong, a, h1, h2, h3, h4, h5, h6': {
-									color: '#6366F1'
+								hr: { borderColor: theme('colors.zinc.200') },
+								'strong, h1, h2, h3, h4, h5, h6': {
+									color: theme('colors.zinc.900')
 								},
+								a: {
+									color: '#0891b2'
+								}
 							}
 						]
-					},
-
+					}
 				}
 			}
-		},
+		}
 	},
 	plugins: [
 		require('@tailwindcss/aspect-ratio'),

@@ -1,22 +1,22 @@
 ---
-date: 2022-12-28T16:13:59.000-04:00
+title: Basic Type Transformations with Typescript
+date: '2022-12-28T20:13:59.000Z'
+description: This article focuses on **type level programming**, so we will review how to use the type system language to transform the data.
 banner: https://res.cloudinary.com/practicaldev/image/fetch/s--WBwJ4HS2--/c_imagga_scale,f_auto,fl_progressive,h_420,q_auto,w_1000/https://dev-to-uploads.s3.amazonaws.com/uploads/articles/9iilix62ici62y7b871i.png
 keywords:
-- Transformation
-- Type Transformation
-- Typescript
-- Pick
-- Omit
-- Extract
-- Exclude
-- Unwrap
-tag: Typescript
-title: Basic Type Transformations with Typescript
-description: This article focuses on **type level programming**, so we will review how to use the type system language to transform the data.
-favorite: false
+  - Transformation
+  - Type Transformation
+  - Typescript
+  - Pick
+  - Omit
+  - Extract
+  - Exclude
+  - Unwrap
 lang: en
-bannerCredit:
+status: published
 canonical: https://dev.to/documatic/basic-type-transformations-with-typescript-2nbl
+translationId: null
+featured: false
 ---
 
 <Disclaimer title="Repost">

@@ -1,70 +1,61 @@
 <script lang="ts">
-	import { t, locale } from '$lib/translations';
+	import { enhance } from '$app/forms';
+	import { page } from '$app/state';
 
-	const lang = locale.get();
-	const id = lang === 'es' ? 'c4r8t8' : 'h7k7g0';
+	let {
+		source = page.url.pathname,
+		buttonLabel = 'Suscribirme',
+		compact = false
+	}: { source?: string; buttonLabel?: string; compact?: boolean } = $props();
+
+	let status = $state<'idle' | 'sending' | 'done' | 'error'>('idle');
+	let message = $state('');
+	const id = $props.id();
 </script>
 
-<section class="font-body pt-8  dark:text-white text-center">
-	<p>
-		{$t('common.newsletter_text')}
+{#if status === 'done'}
+	<p class="rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-3 text-sm text-zinc-800 dark:text-zinc-200" role="status">
+		Listo. Revisa tu correo y confirma la suscripción.
 	</p>
+{:else}
 	<form
-		class="flex flex-col md:flex-row gap-4 justify-between mx-auto mt-4 p-8 prose prose-lg items-center"
-		action={`https://static.mailerlite.com/webforms/submit/${id}`}
-		data-code={id}
-		method="post"
-		target="_blank"
+		method="POST"
+		action="/newsletter?/subscribe"
+		class="flex w-full flex-col gap-3 {compact ? '' : 'sm:flex-row'}"
+		use:enhance={() => {
+			status = 'sending';
+			return async ({ result }) => {
+				if (result.type === 'success') {
+					status = 'done';
+				} else {
+					status = 'error';
+					message =
+						result.type === 'failure' && typeof result.data?.error === 'string'
+							? result.data.error
+							: 'No pudimos registrarte ahora. Intenta de nuevo en unos minutos.';
+				}
+			};
+		}}
 	>
-		<input type="hidden" name="ml-submit" value="1" />
-		<input type="hidden" name="anticsrf" value="true" />
+		<input type="hidden" name="source" value={source} />
+		<div class="hidden" aria-hidden="true">
+			<label>No llenar <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+		</div>
+		<label for="{id}-email" class="sr-only">Tu correo</label>
 		<input
-			type="text"
-			name="fields[email]"
-			placeholder="Tu email"
-			class="px-4 font-medium rounded-md show-md w-full md:w-80 shadow-md"
+			id="{id}-email"
+			type="email"
+			name="email"
+			required
 			autocomplete="email"
+			placeholder="tu@correo.com"
+			class="min-w-0 flex-1 rounded-xl border border-zinc-300 bg-white px-4 py-3 text-zinc-900 placeholder:text-zinc-400 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/40 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white"
 		/>
-		<button
-			type="submit"
-			class={`h-8 w-full md:w-52 
-bg-ebony-clay-600 
-dark:bg-gray-200 
-border-ebony-clay-600 
-dark:border-gray-200 
-text-gray-300 dark:text-ebony-clay-600
-relative inline-flex items-center justify-center py-3 overflow-hidden font-medium
-transition duration-300 ease-out border-2 
-rounded-full shadow-md group`}
-		>
-			<span
-				class={`absolute inset-0 flex items-center justify-center w-full h-full
-  duration-300 -translate-x-full
-   group-hover:translate-x-0 ease
-   dark:text-white text-ebony-clay-600
-  dark:bg-ebony-clay-600 bg-gray-200`}
-			>
-				<svg
-					class="w-8 h-6"
-					fill="none"
-					stroke="currentColor"
-					viewBox="0 0 24 24"
-					xmlns="http://www.w3.org/2000/svg"
-					><path
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						stroke-width="2"
-						d="M14 5l7 7m0 0l-7 7m7-7H3"
-					/></svg
-				>
-			</span>
-			<span
-				class={`absolute flex items-center justify-center w-full h-full
- text-gray-100 dark:text-ebony-clay-600  
- transition-all duration-300 transform group-hover:translate-x-full ease`}
-				>{$t('common.join_now')}</span
-			>
-			<span class="relative invisible">{$t('common.join_now')}</span>
+		<button type="submit" class="btn-primary whitespace-nowrap" disabled={status === 'sending'}>
+			{status === 'sending' ? 'Enviando…' : buttonLabel}
 		</button>
 	</form>
-</section>
+	{#if status === 'error'}
+		<p class="mt-2 text-sm text-red-600 dark:text-red-400" role="alert">{message}</p>
+	{/if}
+{/if}

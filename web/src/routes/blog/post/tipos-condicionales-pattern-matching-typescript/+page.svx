@@ -1,20 +1,22 @@
 ---
-date: 2023-03-30T18:41:36Z
-banner: https://res.cloudinary.com/matiasfha/image/upload/v1680287900/3847-1680287165482-thumbnail_iapihy.jpg 
-keywords: 
-- Typescript
-- Typescript Course 
-- Query Parser
-- Typescript Conditional Types 
-- Pattern Matching 
-- Type Inference 
-- Typescript Template Literals 
-- Form Handling
-title: "Utiliza Tipos Condicionales Para Crear Algoritmos en Nivel de Tipo"
-description: "TypeScript tiene algunas características poderosas, y una de ellas son los _tipos condicionales_. Con los tipos condicionales, puedes crear algoritmos a nivel de tipos para realizar tareas más complejas, como la coincidencia de patrones y la inferencia de tipos. Si combinas esto con tus conocimientos previos de TypeScript, puedes crear algunos tipos y herramientas impresionantes."
-bannerCredit: undefined
+title: Utiliza Tipos Condicionales Para Crear Algoritmos en Nivel de Tipo
+date: '2023-03-30T18:41:36.000Z'
+description: TypeScript tiene algunas características poderosas, y una de ellas son los _tipos condicionales_. Con los tipos condicionales, puedes crear algoritmos a nivel de tipos para realizar tareas más complejas, como la coincidencia de patrones y la inferencia de tipos. Si combinas esto con tus conocimientos previos de TypeScript, puedes crear algunos tipos y herramientas impresionantes.
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1680287900/3847-1680287165482-thumbnail_iapihy.jpg
+keywords:
+  - Typescript
+  - Typescript Course
+  - Query Parser
+  - Typescript Conditional Types
+  - Pattern Matching
+  - Type Inference
+  - Typescript Template Literals
+  - Form Handling
 lang: es
-tag: Typescript
+status: published
+canonical: https://matiashernandez.dev/blog/tipos-condicionales-pattern-matching-typescript
+translationId: 11742601-005a-43f1-a223-b72768c95940
+featured: false
 ---
 
 TypeScript tiene algunas características poderosas, y una de ellas son los _tipos condicionales_. Con los tipos condicionales, puedes crear algoritmos a nivel de tipos para realizar tareas más complejas, como la coincidencia de patrones y la inferencia de tipos. Si combinas esto con tus conocimientos previos de TypeScript, puedes crear algunos tipos y herramientas impresionantes.

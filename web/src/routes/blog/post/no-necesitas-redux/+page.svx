@@ -1,27 +1,28 @@
 ---
-date: 2020-10-05T01:08:33.000-03:00
+title: No necesitas Redux
+date: '2020-10-05T04:08:33.000Z'
+description: Una pregunta común entre quienes están comenzando con React es si necesita aprender o integrar Redux en sus aplicaciones.
 banner: https://res.cloudinary.com/matiasfha/image/upload/v1601870934/oliver-plattner-AUlmpoJcRdE-unsplash_h2vpwd.jpg
 keywords:
-- Redux
-- " React"
-- " State Management"
-- " Manejo de Estado"
-- user redux
-- como usar redux
-- Como usar Redux
-- Que es Estado
-- How to use Redux
-- Do I need Redux
-- Necesito usar Redux
-- Alternativa a Redux
-tag: React
-title: No necesitas Redux
-description: Una pregunta común entre quienes están comenzando con React es si necesita
-  aprender o integrar Redux en sus aplicaciones.
-bannerCredit: <span>Photo by <a href="https://unsplash.com/@oplattner?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Oliver
-  Plattner</a> on <a href="https://unsplash.com/s/photos/state-management?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></span>
-
+  - Redux
+  - React
+  - State Management
+  - Manejo de Estado
+  - user redux
+  - como usar redux
+  - Como usar Redux
+  - Que es Estado
+  - How to use Redux
+  - Do I need Redux
+  - Necesito usar Redux
+  - Alternativa a Redux
+lang: en
+status: published
+canonical: https://matiashernandez.dev/blog/no-necesitas-redux
+translationId: null
+featured: false
 ---
+
 Una pregunta que me he encontrado varias veces de parte de quienes están apreniendo React es si deben o no aprender Redux o si deben o no utilizar Redux.
 
 Por mucho tiempo Redux fue, de alguna forma, la solución estándar para el manejo de estado en aplicaciones React, estándar al nivel de que podías encontrarlo, en mi opinión, en el 90% de las aplicacione escritas con React hasta ese momento. Era lo último y lo mejor que teniamos disponible para el manejo de estado, pero Redux, como muchas otras soluciones, no era y no es la solución a todo. **No hay silver bullets**.

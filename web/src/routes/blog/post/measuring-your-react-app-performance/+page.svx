@@ -1,18 +1,17 @@
 ---
-date: 2020-07-21T11:06:24.000-04:00
+title: Measuring your React app performance
+date: '2020-07-21T15:06:24.000Z'
+description: 'There are different ways or approaches that helps you to measure your app performance when working with React. Here we will summarize a two of them:'
 banner: https://res.cloudinary.com/matiasfha/image/upload/v1595344382/kolleen-gladden-ij5_qCBpIVY-unsplash_ncnaro.jpg
 keywords:
   - react
   - performance
-title: Measuring your React app performance
-description:
-  "There are different ways or approaches that helps you to measure your
-  app performance when working with React. Here we will summarize a two of them:"
-bannerCredit:
-  <span>Photo by <a href="https://unsplash.com/@rockthechaos?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Kolleen  Gladden</a>
-  on <a href="https://unsplash.com/s/photos/performance?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></span>
-tag: React
+  - React
 lang: en
+status: published
+canonical: https://matiashernandez.dev/blog/measuring-your-react-app-performance
+translationId: null
+featured: false
 ---
 
 > This is an old post written in my medium site.

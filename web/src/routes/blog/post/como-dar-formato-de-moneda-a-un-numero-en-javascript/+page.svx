@@ -1,25 +1,29 @@
-
 ---
-date: 2022-09-09T10:23:13Z
+title: ¿Cómo dar formato de moneda a un número en Javascript?
+date: '2022-09-09T10:23:13.000Z'
+description: Una de las necesidades de personalizar/internacionalizar tu sitio web es por ejemplo mostrar valores monetarios en diferentes monedas, o modificar la forma en que los números se presenta. Puedes lograr esto solo usando Javascript y la API Intl.NumberFormat
 banner: https://cdn.sanity.io/images/cyypawp1/production/d3718cd51ad159148d08d5e1df1d75c417a28be3-1280x710.png
-keywords: 
-- Intl Javascript
-- Intl
-- Internationalization
-- Internacionalizacion
-- Javascript Internationalization
-- Javascript Internacionalización
-- JS Internationalization
-- JS Internacionalización
-- i18n
-- format numbers
-- formatear numeros
-- compact numbers
-title: "¿Cómo dar formato de moneda a un número en Javascript?"
-description: "Una de las necesidades de personalizar/internacionalizar tu sitio web es por ejemplo mostrar valores monetarios en diferentes monedas, o modificar la forma en que los números se presenta. Puedes lograr esto solo usando Javascript y la API Intl.NumberFormat"
-bannerCredit: undefined
-tag: Javascript
+keywords:
+  - Intl Javascript
+  - Intl
+  - Internationalization
+  - Internacionalizacion
+  - Javascript Internationalization
+  - Javascript Internacionalización
+  - JS Internationalization
+  - JS Internacionalización
+  - i18n
+  - format numbers
+  - formatear numeros
+  - compact numbers
+  - Javascript
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/como-dar-formato-de-moneda-a-un-numero-en-javascript
+translationId: null
+featured: false
 ---
+
 El objeto **Intl** provee una API rica en constructores que te permiten manipular como se muestra un contenido para casi todas tus necesidades.
 
 Un requerimiento común es tener que mostrar números en diferentes formatos, o valores monetarios, esto lo puedes lograr al utilizar **Intl.NumberFormat.**

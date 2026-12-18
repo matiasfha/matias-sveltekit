@@ -1,19 +1,22 @@
 ---
-date: 2022-10-28T12:11:25Z
+title: 'Typescript: Definir un tipo de arreglo no vacío'
+date: '2022-10-28T12:11:25.000Z'
+description: Siempre estamos trabajando con Arreglos y en Typescript esto no es una excepción. ¿Cómo puedes estar seguro de que un arreglo no está vacío con tan solo revisar su tipo?
 banner: https://cdn.sanity.io/images/cyypawp1/production/6bed84037fd1a854f148a375e5dd18420e960e0a-1280x710.png
-keywords: 
-- Typescript
-- Typescript Array
-- Typescript type guard
-- type guard
-- typescript arreglo
-- typescript empty array
-title: "Typescript: Definir un tipo de arreglo no vacío"
-description: "Siempre estamos trabajando con Arreglos y en Typescript esto no es una excepción.
-¿Cómo puedes estar seguro de que un arreglo no está vacío con tan solo revisar su tipo?"
-bannerCredit: undefined
-tag: Typescript
+keywords:
+  - Typescript
+  - Typescript Array
+  - Typescript type guard
+  - type guard
+  - typescript arreglo
+  - typescript empty array
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/typescript-definir-un-tipo-de-arreglo-no-vacio
+translationId: null
+featured: false
 ---
+
 Typescript es un poderoso y expresivo lenguaje, que permite evitar que publiques bugs. 
 
 > Recuerda, Typescript no es sólo un "super set" sobre Javascript, si no, es un lenguaje "Turing completo" en su sistema de tipos, es decir, puedes implementar complejos algoritmos usando sólo tipos.

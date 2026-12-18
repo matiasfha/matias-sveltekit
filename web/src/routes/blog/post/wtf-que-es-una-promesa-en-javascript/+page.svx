@@ -1,23 +1,26 @@
 ---
-date: 2022-09-07T02:51:11Z
+title: WTF ¿Qué es una promesa en Javascript?
+date: '2022-09-07T02:51:11.000Z'
+description: Una Promesa, es un objeto que permite manipular acciones asíncronas dentro de un lenguaje de un solo hilo como Javascript. ¿WTF?
 banner: https://cdn.sanity.io/images/cyypawp1/production/2e83c37b5506427db241f046575270124020a1fd-1280x710.png
-keywords: 
-- Javascript
-- Javascript Promises
-- Javascript Promesas
-- Interview Questions
-- Preguntas de Entrevista
-- promises in javascript
-- promesas en javascript
-- async
-- await
-- async/await
-title: "WTF ¿Qué es una promesa en Javascript?"
-description: "Una Promesa, es un objeto que permite manipular acciones asíncronas dentro de un lenguaje de un solo hilo como Javascript.
-¿WTF? "
-bannerCredit: undefined
-tag: Javascript
+keywords:
+  - Javascript
+  - Javascript Promises
+  - Javascript Promesas
+  - Interview Questions
+  - Preguntas de Entrevista
+  - promises in javascript
+  - promesas en javascript
+  - async
+  - await
+  - async/await
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/wtf-que-es-una-promesa-en-javascript
+translationId: null
+featured: false
 ---
+
 # ¿WTF son las promesas?
 
 

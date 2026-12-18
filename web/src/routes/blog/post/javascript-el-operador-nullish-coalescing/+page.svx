@@ -1,19 +1,22 @@
-
 ---
-date: 2022-12-09T09:57:03Z
+title: 'Javascript: El operador nullish-coalescing'
+date: '2022-12-09T09:57:03.000Z'
+description: Javascript evoluciona año a año y nuevas características son añadidas y adoptados rápidamente. Una de estas características es el operador fusión nula o nullish coalescing, que permite crear nuevas operaciones al escribir tu código.
 banner: https://cdn.sanity.io/images/cyypawp1/production/2b2112f53a26578255723e15a6eaf361a04c3d82-1280x710.png
-keywords: 
-- Javascript
-- Typescript
-- Nullish-Coalescing
-- Nullish coalescing
-- fusion nula
-- operador
-title: "Javascript: El operador nullish-coalescing"
-description: "Javascript evoluciona año a año y nuevas características son añadidas y adoptados rápidamente. Una de estas características es el operador fusión nula o nullish coalescing, que permite crear nuevas operaciones al escribir tu código."
-bannerCredit: undefined
-tag: Javascript
+keywords:
+  - Javascript
+  - Typescript
+  - Nullish-Coalescing
+  - Nullish coalescing
+  - fusion nula
+  - operador
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/javascript-el-operador-nullish-coalescing
+translationId: null
+featured: false
 ---
+
 ## Nullish Coalescing (operador fusión nula)
 
 

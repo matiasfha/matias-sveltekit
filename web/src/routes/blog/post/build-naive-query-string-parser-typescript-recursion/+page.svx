@@ -1,24 +1,27 @@
 ---
-date: 2023-04-03T18:41:36Z
-banner: https://res.cloudinary.com/matiasfha/image/upload/v1680531182/3844-1680531148556-thumbnail_oxknfq.jpg 
-keywords: 
-- Typescript
-- Typescript Course 
-- Query Parser
-- Typescript Conditional Types 
-- Pattern Matching 
-- Type Inference 
-- Typescript Template Literals 
-- Form Handling
-- Recursion 
-- Type Level Recursion 
-- Type Level Programming
-title: "Use Typescript Type-Level Recursion to Build a query string parser"
-description: "Recursion is the way to create iterative algorithms in the type level."
-bannerCredit: undefined
+title: Use Typescript Type-Level Recursion to Build a query string parser
+date: '2023-04-03T18:41:36.000Z'
+description: Recursion is the way to create iterative algorithms in the type level.
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1680531182/3844-1680531148556-thumbnail_oxknfq.jpg
+keywords:
+  - Typescript
+  - Typescript Course
+  - Query Parser
+  - Typescript Conditional Types
+  - Pattern Matching
+  - Type Inference
+  - Typescript Template Literals
+  - Form Handling
+  - Recursion
+  - Type Level Recursion
+  - Type Level Programming
 lang: en
-tag: Typescript
+status: published
+canonical: https://matiashernandez.dev/blog/build-naive-query-string-parser-typescript-recursion
+translationId: 7a98c9eb-4dbf-4acf-97d7-3273da7c430e
+featured: false
 ---
+
 <br />
 In this blog post, we'll continue our journey through building a naive query string parser using type-level programming in TypeScript. 
 

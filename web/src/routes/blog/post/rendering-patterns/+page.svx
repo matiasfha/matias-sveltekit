@@ -1,33 +1,36 @@
 ---
-date: 2023-02-12T01:48:44Z
+title: Javascript Rendering patterns
+date: '2023-02-12T01:48:44.000Z'
+description: The article is about the different types of rendering patterns and metaframeworks in web development, and why there are so many of them. It provides an overview of the topic for developers to better understand the landscape of rendering tools and technologies in the JavaScript ecosystem.
 banner: https://cdn.sanity.io/images/cyypawp1/production/aeb343d239378b2715367ec58c066628328c2986-2560x1440.png
-keywords: 
-- Javascript
-- Javascript for beginners
-- Rendering Patterns 
-- Meta Frameworks
-- Web Development
-- Javascript tools
-- SSR 
-- Server Side Rendering
-- SSG
-- Static Site Generation
-- ISR
-- Incremental Site Regeneration
-- CSR
-- Client Side Rendering
-- SPA
-- Single Page Application
-- Next.js
-- Nextjs
-- Gatsby
-- Nuxt
-- Qwik
-- SvelteKit
-title: "Javascript Rendering patterns"
-description: "The article is about the different types of rendering patterns and metaframeworks in web development, and why there are so many of them. It provides an overview of the topic for developers to better understand the landscape of rendering tools and technologies in the JavaScript ecosystem."
-bannerCredit: undefined
+keywords:
+  - Javascript
+  - Javascript for beginners
+  - Rendering Patterns
+  - Meta Frameworks
+  - Web Development
+  - Javascript tools
+  - SSR
+  - Server Side Rendering
+  - SSG
+  - Static Site Generation
+  - ISR
+  - Incremental Site Regeneration
+  - CSR
+  - Client Side Rendering
+  - SPA
+  - Single Page Application
+  - Next.js
+  - Nextjs
+  - Gatsby
+  - Nuxt
+  - Qwik
+  - SvelteKit
 lang: en
+status: published
+canonical: https://matiashernandez.dev/blog/rendering-patterns
+translationId: 6e62dcca-7412-4fef-bfd9-ac63008bed37
+featured: false
 ---
 
 Web development is a constantly evolving field that is full of new and innovative solutions to tackle the ever-growing needs of modern websites. With the growth of the web, there have been numerous advances in how websites are built and rendered, giving rise to several rendering patterns and metaframeworks.

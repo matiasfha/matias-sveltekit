@@ -1,23 +1,25 @@
-
 ---
-date: 2023-01-12T11:44:44Z
+title: 'Typescript: Use comments as type annotations with JSDoc'
+date: '2023-01-12T11:44:44.000Z'
+description: |-
+  Did you know that you can use comments instead of code to write the Typescript types for your app?
+  You can use JSDoc to describe the methods and variables and your editor of choice will pick up the type information from there.
 banner: https://cdn.sanity.io/images/cyypawp1/production/6de6e90fb46f5e66d48a97a064b6440894a7fd61-1280x710.png
-keywords: 
-- Typescript
-- JSDoc
-- Type annotations
-- Comments
-- Typescript Comments
-- Typedef
-- Type-safe
-title: "Typescript: Use comments as type annotations with JSDoc"
-description: "Did you know that you can use comments instead of code to write the Typescript types for your app?
-
-You can use JSDoc to describe the methods and variables and your editor of choice will pick up the type information from there."
-bannerCredit: undefined
+keywords:
+  - Typescript
+  - JSDoc
+  - Type annotations
+  - Comments
+  - Typescript Comments
+  - Typedef
+  - Type-safe
 lang: en
-tag: Typescript
+status: published
+canonical: https://matiashernandez.dev/blog/typescript-use-comments-as-type-annotations-with-jsdoc
+translationId: null
+featured: false
 ---
+
 Did you know that you can use comments instead of code to write the Typescript types for your app?
 
 You can use JSDoc to describe the methods and variables and your editor of choice will pick up the type information from there.

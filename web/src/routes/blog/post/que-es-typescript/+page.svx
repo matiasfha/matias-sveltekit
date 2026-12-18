@@ -1,24 +1,24 @@
 ---
-date: 2020-10-01T15:45:22-03:00
+title: ¿Qué es Typescript?
+date: '2020-10-01T18:45:22.000Z'
+description: Typescript es un lenguaje que agrega tipado fuerte por sobre Javascript.
 banner: https://res.cloudinary.com/matiasfha/image/upload/v1601578304/solmaz-hatamian-YSaKXcavOko-unsplash_xcnlkc.jpg
 keywords:
-- Typescript
-- Javacript
-- Que es typescript
-- typescript que es
-- qué es typescript
-- por que usar typescript
-- que es typescript 
-- como aprender typescript
-- usar typescript
-tag: Typescript
-title: "¿Qué es Typescript?"
-description: Typescript es un lenguaje que agrega tipado fuerte por sobre Javascript.
-bannerCredit: <span>Photo by <a href="https://unsplash.com/@solmaz67?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">solmaz
-  hatamian</a> on <a href="https://unsplash.com/s/photos/typescript?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></span>
-
+  - Typescript
+  - Javacript
+  - Que es typescript
+  - typescript que es
+  - qué es typescript
+  - por que usar typescript
+  - que es typescript
+  - como aprender typescript
+  - usar typescript
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/que-es-typescript
+translationId: null
+featured: false
 ---
-
 
 # ¿Qué es Typescript?
 

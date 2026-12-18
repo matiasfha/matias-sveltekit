@@ -1,24 +1,26 @@
 ---
-date: 2022-06-21T07:13:59-04:00
+title: Como escribir funciones en Typescript
+date: '2022-06-21T11:13:59.000Z'
+description: Diferentes formas de escribir o declarar tus funciones en Typescript con varios ejemplos.
 banner: https://res.cloudinary.com/matiasfha/image/upload/v1655825913/joan-gamell-ZS67i1HLllo-unsplash_i6a67v.jpg
 keywords:
-- typescript
-- functions
-- fuciones
-- como escribir funciones
-- javascript
-- sintaxis
-- syntax
-- sintaxis typescript
-- definicion de funciones
-- declaracion de tipos
-- anotacion de tipos de funciones
-tag: Typescript
-title: Como escribir funciones en Typescript
-description: Diferentes formas de escribir o declarar tus funciones en Typescript con varios ejemplos.
-bannerCredit: Photo by <a href="https://unsplash.com/@gamell?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Joan Gamell</a> on <a href="https://unsplash.com/s/photos/functions?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+  - typescript
+  - functions
+  - fuciones
+  - como escribir funciones
+  - javascript
+  - sintaxis
+  - syntax
+  - sintaxis typescript
+  - definicion de funciones
+  - declaracion de tipos
+  - anotacion de tipos de funciones
+  - Typescript
+lang: es
+status: published
 canonical: https://matiashernandez.dev/blog/post/como-escribir-funciones-en-typescript
-favorite: true
+translationId: null
+featured: false
 ---
 
 Existen diferentes formas de definir o declarar una función en Javascript, y siendo Typescript un superset, no es  diferente, ahora tienes muchas más formas o sintaxis para cumplir el mismo objetivo.
@@ -219,4 +221,3 @@ Algunas que no han sido mecionadas:
 - Function Overloads
 - Modules
 - Classes
-

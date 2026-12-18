@@ -1,19 +1,19 @@
-
 ---
-date: 2023-01-06T14:41:18Z
+title: 'Typescript: Tipos Condicionales'
+date: '2023-01-06T14:41:18.000Z'
+description: En este artículo revisaremos como comenzar a crear algoritmos utilizando el lenguaje funcional de los tipos en Typescript, siendo la puerta de entrada los **tipos condicionales**
 banner: https://cdn.sanity.io/images/cyypawp1/production/18b83a3a72db49eede9f530bc32304f613456b7c-1280x710.png
-keywords: 
-- Typescript
-- Tipos Condicionales
-- Conditional Types
-title: "Typescript: Tipos Condicionales"
-description: "En este artículo revisaremos como comenzar a crear algoritmos utilizando el lenguaje funcional de los tipos en Typescript, siendo la puerta de entrada los **tipos condicionales**
-
-"
-bannerCredit: undefined
-tag: Typescript
-
+keywords:
+  - Typescript
+  - Tipos Condicionales
+  - Conditional Types
+lang: en
+status: published
+canonical: https://matiashernandez.dev/blog/typescript-tipos-condicionales
+translationId: null
+featured: false
 ---
+
 <br />
 <br />
 <br />

@@ -1,17 +1,20 @@
-
 ---
-date: 2023-01-16T18:41:36Z
+title: How to integrate TailwindCSS with SvelteKit
+date: '2023-01-16T18:41:36.000Z'
+description: I’m using Tailwind on my site and, on most of my side projects and demos. But, sometimes, adding TailwindCSS to your projects can be annoying or confusing. In this article, you’ll find how to integrate TailwindCSS with SvelteKit.
 banner: https://cdn.sanity.io/images/cyypawp1/production/b2587e540e806769c259f3c9fe1420fbfb1e29ba-1280x710.png
-keywords: 
-- SvelteKit
-- TailwindCSS
-- svelte-add
-- Svelte
-title: "How to integrate TailwindCSS with SvelteKit"
-description: "I’m using Tailwind on my site and, on most of my side projects and demos. But, sometimes, adding TailwindCSS to your projects can be annoying or confusing. In this article, you’ll find how to integrate TailwindCSS with SvelteKit."
-bannerCredit: undefined
+keywords:
+  - SvelteKit
+  - TailwindCSS
+  - svelte-add
+  - Svelte
 lang: en
+status: published
+canonical: https://matiashernandez.dev/blog/how-to-integrate-tailwindcss-with-sveltekit
+translationId: null
+featured: false
 ---
+
 There are two types of people in the dev world. The ones that love tailwind and the ones that hate it.
 
 If you are in the first group, then you probably want to use Tailwind in most of your projects because of the benefits you find in it.

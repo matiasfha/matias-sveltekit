@@ -1,24 +1,26 @@
 ---
-date: 2022-07-31T17:03:50Z
+title: 'Javascript y FontFace: Añade fuentes de forma dinámica'
+date: '2022-07-31T17:03:50.000Z'
+description: Sabías que puedes renderizar texto con fuentes personalizadas subidas por tus usuarios?. Utilizando la API FontFace puedes agregar nuevas fuentes de forma dinámica a tu web.
 banner: https://cdn.sanity.io/images/cyypawp1/production/c1979c830e67b18f2153fd1577ff8fc2dad96fea-1280x710.png
-keywords: 
-- Javascript
-- FontFace
-- Custom FontFace
-- Javascript FontFace
-- FileReader
-- Javascript FileReader
-- upload custom fontface
-- dynamic fonts
-- fuentes dinámicas
-- vanilla Javascript
-title: "Javascript y FontFace: Añade fuentes de forma dinámica"
-description: "Sabías que puedes renderizar texto con fuentes personalizadas subidas por tus usuarios?.
-Utilizando la API FontFace puedes agregar nuevas fuentes de forma dinámica a tu web.
-"
-bannerCredit: undefined
-tag: Javascript
+keywords:
+  - Javascript
+  - FontFace
+  - Custom FontFace
+  - Javascript FontFace
+  - FileReader
+  - Javascript FileReader
+  - upload custom fontface
+  - dynamic fonts
+  - fuentes dinámicas
+  - vanilla Javascript
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/anade-fuentes-de-forma-dinamica-a-tu-web-usando-javascript-y-fontface
+translationId: null
+featured: false
 ---
+
 Utilizar fuentes personalizadas en tu web es una práctica común que puedes lograr haciendo uso de css y  de la regla `@font-face`, pero que ocurre si quieres permitir a tus usuarios cambiar la fuente que utilizan para renderizar lo que ven en base a una fuente que ellos pueden subir?.   
   
 Bienvenido Javascript y FontFace.

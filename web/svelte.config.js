@@ -1,3 +1,4 @@
+import path from "node:path";
 import { mdsvex } from 'mdsvex';
 import mdsvexConfig from './mdsvex.config/index.js';
 import preprocess from 'svelte-preprocess';
@@ -7,7 +8,6 @@ import { mdsvexGlobalComponents } from './preprocessors/mdsvexGlobalComponents.j
 export const globalComponents = mdsvexGlobalComponents({
 	dir: `$components/mdx`,
 	list: [
-		'Sponsor.svelte',
 		'Buzzsprout.svelte',
 		'CodeSandbox.svelte',
 		'EggheadLesson.svelte',
@@ -38,7 +38,12 @@ const config = {
 	],
 
 	kit: {
-		adapter: adapter()
+		adapter: adapter({ runtime: "nodejs20.x" }),
+		alias: {
+			$components: path.resolve("./src/components"),
+			$images: path.resolve("./src/images"),
+			$utils: path.resolve("./src/lib/utils")
+		}
 	}
 };
 

@@ -1,23 +1,26 @@
-
 ---
-date: 2022-09-28T13:05:28Z
+title: 'React: Manejando formularios con useRef - Componentes no controlados'
+date: '2022-09-28T13:05:28.000Z'
+description: React define dos formas de trabajar con estos elementos. Componentes controlados y no-controlados. Los no-controlados son aquellos manejados mediante el uso del hook useRef.
 banner: https://cdn.sanity.io/images/cyypawp1/production/6e0ce6df5cbf36909b6fc2676d4c425ba103c1bf-1280x710.png
-keywords: 
-- React
-- React useRef
-- useRef
-- React formularios
-- React forms
-- React componentes
-- React componentes no controlados
-- React uncontrolled
-- React uncontrolled components
-- formularios
-title: "React: Manejando formularios con useRef - Componentes no controlados"
-description: "React define dos formas de trabajar con estos elementos. Componentes controlados y no-controlados. Los no-controlados son aquellos manejados mediante el uso del hook useRef."
-bannerCredit: undefined
-tag: React
+keywords:
+  - React
+  - React useRef
+  - useRef
+  - React formularios
+  - React forms
+  - React componentes
+  - React componentes no controlados
+  - React uncontrolled
+  - React uncontrolled components
+  - formularios
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/react-manejando-formularios-con-useref---componentes-no-controlados
+translationId: null
+featured: false
 ---
+
 En cualquier aplicación web obtener datos de tus usuarios es esencial.
 
 Un formulario es básicamente un conjunto de elementos que capturan información.

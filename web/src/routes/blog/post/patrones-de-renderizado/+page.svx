@@ -1,33 +1,36 @@
 ---
-date: 2023-02-12T01:48:44Z
+title: Patrones de Renderizado en Javascript (metaframeworks)
+date: '2023-02-12T01:48:44.000Z'
+description: El desarrollo web moderno implica el uso de múltiples herramientas de JavaScript para construir aplicaciones. Una de las decisiones más importantes al elegir una herramienta es la elección del patrón de renderizado, que afecta el rendimiento y la eficiencia del proyecto. Existen varios patrones de renderizado, cada uno con sus propias ventajas y desventajas. Además, muchos metaframeworks, como React y Vue, ofrecen sus propias soluciones de renderizado. Comprender los patrones de renderizado y las opciones de los metaframeworks puede ayudar a los desarrolladores a tomar mejores decisiones en la creación de aplicaciones web.
 banner: https://cdn.sanity.io/images/cyypawp1/production/aeb343d239378b2715367ec58c066628328c2986-2560x1440.png
-keywords: 
-- Javascript
-- Javascript para principiantes
-- Rendering Patterns 
-- Meta Frameworks
-- Web Development
-- Javascript tools
-- SSR 
-- Server Side Rendering
-- SSG
-- Static Site Generation
-- ISR
-- Incremental Site Regeneration
-- CSR
-- Client Side Rendering
-- SPA
-- Single Page Application
-- Next.js
-- Nextjs
-- Gatsby
-- Nuxt
-- Qwik
-- SvelteKit
-title: "Patrones de Renderizado en Javascript (metaframeworks)"
-description: "El desarrollo web moderno implica el uso de múltiples herramientas de JavaScript para construir aplicaciones. Una de las decisiones más importantes al elegir una herramienta es la elección del patrón de renderizado, que afecta el rendimiento y la eficiencia del proyecto. Existen varios patrones de renderizado, cada uno con sus propias ventajas y desventajas. Además, muchos metaframeworks, como React y Vue, ofrecen sus propias soluciones de renderizado. Comprender los patrones de renderizado y las opciones de los metaframeworks puede ayudar a los desarrolladores a tomar mejores decisiones en la creación de aplicaciones web."
-bannerCredit: undefined
+keywords:
+  - Javascript
+  - Javascript para principiantes
+  - Rendering Patterns
+  - Meta Frameworks
+  - Web Development
+  - Javascript tools
+  - SSR
+  - Server Side Rendering
+  - SSG
+  - Static Site Generation
+  - ISR
+  - Incremental Site Regeneration
+  - CSR
+  - Client Side Rendering
+  - SPA
+  - Single Page Application
+  - Next.js
+  - Nextjs
+  - Gatsby
+  - Nuxt
+  - Qwik
+  - SvelteKit
 lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/patrones-de-renderizado
+translationId: 6e62dcca-7412-4fef-bfd9-ac63008bed37
+featured: false
 ---
 
 El desarrollo web es un campo en constante evolución que está lleno de nuevas y innovadoras soluciones para abordar las crecientes necesidades de los sitios web modernos. Con el crecimiento de la web, se han producido numerosos avances en la forma en que se construyen y se renderizan los sitios web, dando lugar a varios patrones de renderizado y metaframeworks.

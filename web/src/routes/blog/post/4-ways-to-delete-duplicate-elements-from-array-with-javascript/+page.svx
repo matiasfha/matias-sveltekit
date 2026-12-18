@@ -1,34 +1,36 @@
 ---
-date: 2020-08-10T23:13:59.000-04:00
+title: 4 ways to remove duplicate elements in an array with Javascript
+date: '2020-08-11T03:13:59.000Z'
+description: Removing duplicate elements from an array is a common task during software development. Javascript offers several ways to do this and your choice depends on the use case.
 banner: https://res.cloudinary.com/matiasfha/image/upload/v1597115954/andreas-gucklhorn-Ilpf2eUPpUE-unsplash_n8npgz.jpg
 keywords:
-- Arreglos
-- Array
-- Array.reduce
-- Array.filter
-- Remove duplicates
-- Remover duplicados
-- eliminar duplicados
-- Delete duplicates
-- eliminar duplicados array de objetos
-- Delete duplicate object array
-- Delete duplicate array of objects
-- eliminar repetidos array js
-- Delete repetitive array js
-- Delete repeated array js
-- eliminar duplicados de array javascript
-- Remove duplicate array
-- quitar duplicados
-- Remove duplicate
-- eliminar repetidos js
-- quitar duplicados javascript
-- Remove duplicate javascript
-tag: Javascript
-title: 4 ways to remove duplicate elements in an array with Javascript
-description: Removing duplicate elements from an array is a common task during software development. Javascript offers several ways to do this and your choice depends on the use case.
-bannerCredit: <span>Photo by <a href="https://unsplash.com/@draufsicht?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Andreas Gücklhorn</a> on <a href="https://unsplash.com/collections/9718937/solar?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></span>
-favorite: true
+  - Arreglos
+  - Array
+  - Array.reduce
+  - Array.filter
+  - Remove duplicates
+  - Remover duplicados
+  - eliminar duplicados
+  - Delete duplicates
+  - eliminar duplicados array de objetos
+  - Delete duplicate object array
+  - Delete duplicate array of objects
+  - eliminar repetidos array js
+  - Delete repetitive array js
+  - Delete repeated array js
+  - eliminar duplicados de array javascript
+  - Remove duplicate array
+  - quitar duplicados
+  - Remove duplicate
+  - eliminar repetidos js
+  - quitar duplicados javascript
+  - Remove duplicate javascript
+  - Javascript
 lang: en
+status: published
+canonical: https://matiashernandez.dev/blog/4-ways-to-delete-duplicate-elements-from-array-with-javascript
+translationId: 51a7070c-fd75-4c36-a296-e4ffe0696384
+featured: false
 ---
 
 Array manipulation is one of the most common and constant tasks when developing an application. Arrays are basic data structures in any program. One of these manipulation tasks is to remove duplicate elements from an array.

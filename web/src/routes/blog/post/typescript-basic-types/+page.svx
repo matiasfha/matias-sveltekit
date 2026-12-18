@@ -1,24 +1,24 @@
 ---
-date: 2023-01-03T13:11:51Z
+title: What are the basic types in Typescript?
+date: '2023-01-03T13:11:51.000Z'
+description: In the types language the data you will work with are the types themselves. Typescript offers several basic types that will allow you to shape your requirements. What basic types are available?
 banner: https://cdn.sanity.io/images/cyypawp1/production/7ee2a838dd8e7093db97b6b79e9201fce9ff7427-1280x710.png
-keywords: 
-- Typescript
-- Types
-- Primitives types
-- Typescript Literals
-- Typescript Unions
-- Typescript Intersection
-- Union
-- Intersection
-- Literal
-- Typescript Data Structures
-title: "What are the basic types in Typescript?"
-description: "In the types language the data you will work with are the types themselves.
-Typescript offers several basic types that will allow you to shape your requirements.
-What basic types are available?"
-bannerCredit: undefined
+keywords:
+  - Typescript
+  - Types
+  - Primitives types
+  - Typescript Literals
+  - Typescript Unions
+  - Typescript Intersection
+  - Union
+  - Intersection
+  - Literal
+  - Typescript Data Structures
 lang: en
-tag: Typescript
+status: published
+canonical: https://matiashernandez.dev/blog/typescript-basic-types
+translationId: da264ce5-741a-4fda-a460-3527fb7ae9fb
+featured: false
 ---
 
 The real power of Typescript lies in programming at the type level, that is, in the manipulation of types through the use of algorithms using the types language.
@@ -108,4 +108,3 @@ The first line, of type Union, accepts values of type X or type Y. But you can o
 Typescript provides some basic types that will allow you to annotate your functions, variables, and procedures.
 
 These types can be composed together to create more complex types, Typescript already offers some types that allow you to create more interesting structures such as **joins** and **intersections**.
-

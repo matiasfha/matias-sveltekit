@@ -1,16 +1,20 @@
 ---
-date: 2022-07-15T22:10:55Z
-banner: https://cdn.sanity.io/images/cyypawp1/production/a9ee573469fab51bb49ce4cd9ebc91b365b88a81-1280x710.jpg
-keywords: 
-- Cuando usar map y set
-- Javascript Map
-- Javascript Set
-- Map vs Set
-- no usar objetos
 title: Cuando usar Map y Set en Javascript o cuando no usar objetos.
+date: '2022-07-15T22:10:55.000Z'
 description: Los objetos en Javascript son quizá la estructura de datos más utilizada pero, ¿estás seguro que es la estructura adecuada?. Map y Set pueden ser una mejor solución.
-bannerCredit: undefined
-tag: Javascript
+banner: https://cdn.sanity.io/images/cyypawp1/production/a9ee573469fab51bb49ce4cd9ebc91b365b88a81-1280x710.jpg
+keywords:
+  - Cuando usar map y set
+  - Javascript Map
+  - Javascript Set
+  - Map vs Set
+  - no usar objetos
+  - Javascript
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/cuando-usar-map-y-set-en-javascript
+translationId: null
+featured: false
 ---
 
 Crear aplicaciones web es en general solucionar problemas de como manipular y desplegar cierto conjunto de datos de una forma entendible para el usuario. Es por esto que decidir la estructura de datos correcta puede facilitar el manejo de datos más adelante, ahorrando tiempo y haciendo el código más comprensible o con mejor performance.

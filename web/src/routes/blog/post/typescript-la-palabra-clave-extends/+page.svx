@@ -1,21 +1,21 @@
-
 ---
-date: 2022-12-11T23:41:22Z
+title: 'Typescript: La palabra clave extends'
+date: '2022-12-11T23:41:22.000Z'
+description: Typescript es un lenguaje completo (un lenguaje completo de Turing); por lo tanto, tiene algunas palabras clave con las que trabajar.  Una de esas palabras clave es `extends`. Puede resultar muy confusa, ya que engloba un par de conceptos o significados que dependen del contexto en el que se utilice.
 banner: https://cdn.sanity.io/images/cyypawp1/production/4f322e531b60c6d4b234729750e97e8f4ada86e9-1280x710.png
-keywords: 
-- Typescript
-- inheritance
-- extends
-- keywords
-- herencia
-title: "Typescript: La palabra clave extends"
-description: "Typescript es un lenguaje completo (un lenguaje completo de Turing); por lo tanto, tiene algunas palabras clave con las que trabajar. 
-Una de esas palabras clave es `extends`. Puede resultar muy confusa, ya que engloba un par de conceptos o significados que dependen del contexto en el que se utilice.
-"
-bannerCredit: undefined
-tag: Typescript
-
+keywords:
+  - Typescript
+  - inheritance
+  - extends
+  - keywords
+  - herencia
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/typescript-la-palabra-clave-extends
+translationId: null
+featured: false
 ---
+
 ## La palabra clave extends
 
 Typescript es un lenguaje completo (un lenguaje completo de Turing); por lo tanto, tiene algunas palabras clave con las que trabajar. Una de ellas es `extends`. 

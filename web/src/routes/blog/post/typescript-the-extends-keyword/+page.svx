@@ -1,18 +1,18 @@
-
 ---
-date: 2022-12-11T23:38:47Z
+title: 'Typescript: The extends keyword'
+date: '2022-12-11T23:38:47.000Z'
+description: Typescript is a complete language (a Turing complete language ); thus, it has a few keywords to work with.  One of that keywords is `extends`. It can be very confusing since it encompasses a couple of concepts or meanings that depend on the context where it is used.
 banner: https://cdn.sanity.io/images/cyypawp1/production/0a5d64c016271cc77ac35b3b8f902ee49752e5b0-1280x710.png
-keywords: 
-- Typescript
-- inheritance
-- extends
-- keywords
-title: "Typescript: The extends keyword"
-description: "Typescript is a complete language (a Turing complete language ); thus, it has a few keywords to work with. 
-One of that keywords is `extends`. It can be very confusing since it encompasses a couple of concepts or meanings that depend on the context where it is used."
-bannerCredit: undefined
+keywords:
+  - Typescript
+  - inheritance
+  - extends
+  - keywords
 lang: en
-tag: Typescript
+status: published
+canonical: https://matiashernandez.dev/blog/typescript-the-extends-keyword
+translationId: null
+featured: false
 ---
 
 <YouTube id="iYr_O2SF4fs" />

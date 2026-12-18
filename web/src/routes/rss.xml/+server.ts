@@ -1,72 +1,77 @@
 import type { RequestHandler } from './$types';
-import getPosts from '$lib/api/getPosts';
 import { Feed } from 'feed';
-import { sub } from 'date-fns'
-import z from 'zod'
+import { sub } from 'date-fns';
+import z from 'zod';
+import { and, desc, eq, gte } from 'drizzle-orm';
+import { db, articles, isPublic } from '$lib/server/db/index.js';
+import { renderMarkdown } from '$lib/server/renderMarkdown.js';
 
-const LimitOptions = z.union([z.literal("none"), z.literal("day"), z.literal("week"), z.literal("month")])
-function getLimitDate(limit: z.infer<typeof LimitOptions>) {
-	const currentDate = new Date()
-	switch(limit) {
-		case "week":
-			return sub(currentDate, { weeks: 1})
-		case "day":
-			return sub(currentDate, { days: 1})
-		case 'month':
-			return sub(currentDate, { months: 1})
-		default:
-			return null;
-	}
+const SITE = 'https://matiashernandez.dev';
+const MAX_ITEMS = 30;
+
+const LimitOptions = z.enum(['none', 'day', 'week', 'month']);
+const LangOptions = z.enum(['es', 'en', 'all']);
+
+function limitDate(limit: z.infer<typeof LimitOptions>) {
+	const now = new Date();
+	if (limit === 'day') return sub(now, { days: 1 });
+	if (limit === 'week') return sub(now, { weeks: 1 });
+	if (limit === 'month') return sub(now, { months: 1 });
+	return null;
 }
 
-
+// ?lang=es|en|all (default es) · ?limit=day|week|month|none (default none)
 export const GET: RequestHandler = async ({ url }) => {
-	const lang = url.searchParams.get('lang') ?? 'es';
-	const limit = LimitOptions.parse(url.searchParams.get('limit') ?? 'none'); 
-	const limitDate = getLimitDate(limit)
+	const lang = LangOptions.catch('es').parse(url.searchParams.get('lang') ?? 'es');
+	const since = limitDate(LimitOptions.catch('none').parse(url.searchParams.get('limit') ?? 'none'));
 
-	const posts = await getPosts(lang, limitDate);
-	const baseUrl = 'https://matiashernandez.dev';
+	const posts = await db
+		.select()
+		.from(articles)
+		.where(
+			and(
+				isPublic(),
+				lang === 'all' ? undefined : eq(articles.lang, lang),
+				since ? gte(articles.publishedAt, since.toISOString()) : undefined
+			)
+		)
+		.orderBy(desc(articles.publishedAt))
+		.limit(MAX_ITEMS);
+
 	const feed = new Feed({
-		title: 'Matias Hernández',
-		description:
-			'Personal site of Matias Hernandez, dev, instructor and podcaster. Helping devs to level up their careers as software Developers',
-		id: baseUrl,
-		link: baseUrl,
-		language: 'es',
-		feedLinks: {
-			atom: `${baseUrl}/atom.xml`,
-			rss2: `${baseUrl}/rss.xml`
-		},
-		copyright: 'Matías Hernández <hola@matiashernandez.dev>',
-		author: {
-			name: 'Matías Hernández',
-			email: 'hola@matiashernandez.dev'
-		},
-		favicon: `${baseUrl}/favicon.png`
-	})
-
-	posts.forEach((post) => {
-		feed.addItem({
-			id: `${baseUrl}${post.slug}`,
-			title: post.title,
-			link: `${baseUrl}${post.slug}`,
-			date: new Date(post.date),
-			description: post.description,
-			image: post.banner,
-			content: post.html,
-			author: [
-				{
-					email: 'hola@matiashernandez.dev',
-					link: 'https://twitter.com/matiasfha'
-				}
-			]
-		});
+		title: 'Matías Hernández',
+		description: 'Ingeniería AI-native para equipos de software en LatAm: agentes en producción, fundamentos y construir en público.',
+		id: SITE,
+		link: SITE,
+		language: lang === 'en' ? 'en' : 'es',
+		feedLinks: { rss2: `${SITE}/rss.xml` },
+		copyright: `© ${new Date().getFullYear()} Matías Hernández`,
+		author: { name: 'Matías Hernández', link: SITE },
+		favicon: `${SITE}/favicon.png`
 	});
+
+	for (const post of posts) {
+		const link = `${SITE}/blog/${post.slug}`;
+		const { html } = await renderMarkdown(post.content);
+		// Feed readers need absolute URLs.
+		const content = html.replace(/(src|href)="\/(?!\/)/g, `$1="${SITE}/`);
+		feed.addItem({
+			id: link,
+			link,
+			title: post.title,
+			date: new Date(post.publishedAt),
+			description: post.description,
+			image: post.banner ?? undefined,
+			content,
+			author: [{ name: 'Matías Hernández', link: SITE }]
+		});
+	}
+
 	return new Response(feed.rss2(), {
 		headers: {
-			'Content-Type': 'application/rss+xml;charset=UTF-8',
-			'Cache-Control': 'max-age=86400, must-revalidate'
+			'Content-Type': 'application/rss+xml; charset=UTF-8',
+			// Short cache so new and scheduled posts reach readers quickly.
+			'Cache-Control': 'public, max-age=0, s-maxage=600, stale-while-revalidate=3600'
 		}
 	});
 };

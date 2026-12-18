@@ -1,25 +1,27 @@
 ---
-date: 2020-08-10T23:13:59.000-04:00
+title: 4 formas de eliminar elementos duplicados en un arreglo con Javascript
+date: '2020-08-11T03:13:59.000Z'
+description: Remover elementos duplicados de un arreglo es una tarea común durante el desarrollo de software. Javascript ofrece varias formas de hacerlo y su elección depende del caso de uso.
 banner: https://res.cloudinary.com/matiasfha/image/upload/v1597115954/andreas-gucklhorn-Ilpf2eUPpUE-unsplash_n8npgz.jpg
 keywords:
-- Arreglos
-- Array
-- Array.reduce
-- Array.filter
-- Remover duplicados
-- eliminar duplicados
-- eliminar duplicados array de objetos
-- eliminar repetidos array js
-- eliminar duplicados de array javascript
-- quitar duplicados
-- eliminar repetidos js
-- quitar duplicados javascript
-tag: Javascript
-title: 4 formas de eliminar elementos duplicados en un arreglo con Javascript
-description: Remover elementos duplicados de un arreglo es una tarea común durante el desarrollo de software. Javascript ofrece varias formas de hacerlo y su elección depende del caso de uso.
-bannerCredit: <span>Photo by <a href="https://unsplash.com/@draufsicht?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Andreas Gücklhorn</a> on <a href="https://unsplash.com/collections/9718937/solar?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></span>
-favorite: true
-
+  - Arreglos
+  - Array
+  - Array.reduce
+  - Array.filter
+  - Remover duplicados
+  - eliminar duplicados
+  - eliminar duplicados array de objetos
+  - eliminar repetidos array js
+  - eliminar duplicados de array javascript
+  - quitar duplicados
+  - eliminar repetidos js
+  - quitar duplicados javascript
+  - Javascript
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/4-formas-de-eliminar-elementos-duplicados-en-un-arreglo-con-javascript
+translationId: 51a7070c-fd75-4c36-a296-e4ffe0696384
+featured: false
 ---
 
 La manipulación de arreglos es una de las tareas más comunes y constantes a la hora de desarrollar una aplicación. Los arreglos son estructuras de datos básicas en cualquier programa. Una de estas tareas de manipulación es la de remover elementos duplicados de un arreglo.

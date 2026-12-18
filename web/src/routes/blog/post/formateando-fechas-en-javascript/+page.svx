@@ -1,20 +1,25 @@
 ---
-date: 2022-09-08T14:24:14Z
+title: Formateando fechas en Javascript
+date: '2022-09-08T14:24:14.000Z'
+description: Trabajar con fechas en Javascript no siempre es divertido, y darle diferentes formatos puede ser un problema. ¿Sabías que puedes lograrlo sin necesitar una librería externa?. Bienvenido Intl.DateTimeFormat
 banner: https://cdn.sanity.io/images/cyypawp1/production/de4d4119cd7db75b2942e534acf5e67b16d0a7a3-1708x948.png
-keywords: 
-- Javascript Intl
-- Javascript DateTimeFormat
-- Javascript Internationalization
-- JS Intl
-- JS internationalization
-- Como formatear fechas
-- Como dar formato a fechas
-- Intl
-title: "Formateando fechas en Javascript"
-description: "Trabajar con fechas en Javascript no siempre es divertido, y darle diferentes formatos puede ser un problema. ¿Sabías que puedes lograrlo sin necesitar una librería externa?. Bienvenido Intl.DateTimeFormat"
-bannerCredit: undefined
-tag: Javascript
+keywords:
+  - Javascript Intl
+  - Javascript DateTimeFormat
+  - Javascript Internationalization
+  - JS Intl
+  - JS internationalization
+  - Como formatear fechas
+  - Como dar formato a fechas
+  - Intl
+  - Javascript
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/formateando-fechas-en-javascript
+translationId: null
+featured: false
 ---
+
 Una tarea particularmente problemática en Javascript es trabajar con fechas y darle formato a estas. 
 
 Muchas veces este formato está definido por el diseño o por el lenguaje que los diferentes usuarios utilizan.

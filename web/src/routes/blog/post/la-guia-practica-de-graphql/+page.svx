@@ -1,26 +1,28 @@
 ---
-date: 2022-09-07T12:13:59.000-04:00
+title: 'La Guía Práctica de GraphQL: ¿El Futuro de las APIs?'
+date: '2022-09-07T16:13:59.000Z'
+description: GraphQL es la especificación de un lenguaje de consulta y un "runtime" mantenida por la comunidad open-source.
 banner: https://res.cloudinary.com/matiasfha/image/upload/v1662567886/graphql_qbpkg1.png
 keywords:
-- Graphql
-- Que es Graphql
-- Introduccion a graphql
-- Intro a graphql
-- Por que graphql
-- graphql clients
-- clients graphql
-- servidores graphql
-- especificacion graphql
-- graphql rest
-- graphql vs rest
-- escuela frontend
-- escuelafrontend
-title: "La Guía Práctica de GraphQL: ¿El Futuro de las APIs?"
-description: GraphQL es la especificación de un lenguaje de consulta y un "runtime" mantenida por la comunidad open-source.
+  - Graphql
+  - Que es Graphql
+  - Introduccion a graphql
+  - Intro a graphql
+  - Por que graphql
+  - graphql clients
+  - clients graphql
+  - servidores graphql
+  - especificacion graphql
+  - graphql rest
+  - graphql vs rest
+  - escuela frontend
+  - escuelafrontend
+lang: es
+status: published
 canonical: https://www.escuelafrontend.com/articulos/guia-practica-de-graphql
-tag: Graphql
+translationId: null
+featured: false
 ---
-
 
 <Disclaimer title="Repost">
 <p>Este artículo fue originalmente publicado en Escuela Frontend.</p>

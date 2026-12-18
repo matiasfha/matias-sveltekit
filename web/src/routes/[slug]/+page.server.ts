@@ -2,7 +2,6 @@ import type { PageServerLoad } from './$types';
 import { builder, client } from '$lib/utils/sanityClient';
 import z from 'zod';
 import { error } from '@sveltejs/kit';
-import getPosts from '$lib/api/getPosts';
 
 const Page = z.object({
 	text: z.any(),
@@ -43,8 +42,5 @@ export const load: PageServerLoad = async ({ params, cookies }) => {
 			slug
 		};
 	}
-	const posts = (await getPosts(lang)).slice(0, 3);
-	error(404, {
-    		message: JSON.stringify(posts)
-    	});
+	error(404, 'Not found');
 };

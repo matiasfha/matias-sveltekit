@@ -1,21 +1,24 @@
 ---
-date: 2020-11-05T09:55:05-03:00
+title: ¿Cuándo usar el hook useLayoutEffect?
+date: '2020-11-05T12:55:05.000Z'
+description: useLayoutEffect y useEffect son dos React hooks muy similares. ¿Cuándo usar uno u otro?
 banner: https://res.cloudinary.com/matiasfha/image/upload/v1604581117/halacious-tZc3vjPCk-Q-unsplash_jzsdkp.jpg
 keywords:
-- useLayoutEffect
-- React hooks
-- useEffect
-- react uselayouteffect
-- useEffect React
-- react hooks useeffect 
-- react hooks explained
-tag: React
-title: "¿Cuándo usar el hook useLayoutEffect?"
-description: "useLayoutEffect y useEffect son dos React hooks muy similares. ¿Cuándo usar uno u otro?"
-bannerCredit: <span>Photo by <a href="https://unsplash.com/@halacious?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Halacious</a>
-  on <a href="https://unsplash.com/s/photos/layout?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></span>
-
+  - useLayoutEffect
+  - React hooks
+  - useEffect
+  - react uselayouteffect
+  - useEffect React
+  - react hooks useeffect
+  - react hooks explained
+  - React
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/cuando-usar-el-hook-uselayouteffect
+translationId: null
+featured: false
 ---
+
 Y ¿Cuál es la diferencia con el hook `useEffect`?
 
 useLayoutEffect es similar en casi TODO a useEffect, solo tiene pequeñas diferencias.

@@ -1,21 +1,22 @@
-
 ---
-date: 2022-11-08T17:58:06Z
+title: 'Typescript: How to create a non empty array Type'
+date: '2022-11-08T17:58:06.000Z'
+description: We are always working with arrays and in Typescript this is no exception. How can you be sure that an array is not empty just by checking its type?
 banner: https://cdn.sanity.io/images/cyypawp1/production/ee49f3e5e2e4cef1c7880aa6da2583b9de67d782-1280x710.png
-keywords: 
-- Typescript
-- Typescript Array
-- Typescript type guard
-- type guard
-- typescript arreglo
-- typescript empty array
-title: "Typescript: How to create a non empty array Type"
-description: "We are always working with arrays and in Typescript this is no exception.
-How can you be sure that an array is not empty just by checking its type?"
-bannerCredit: undefined
+keywords:
+  - Typescript
+  - Typescript Array
+  - Typescript type guard
+  - type guard
+  - typescript arreglo
+  - typescript empty array
 lang: en
-tag: Typescript
+status: published
+canonical: https://matiashernandez.dev/blog/typescript-how-to-create-a-non-empty-array-type
+translationId: null
+featured: false
 ---
+
 Typescript is a powerful and expressive language, which allows you to avoid publishing bugs.
 
 > Remember, Typescript is not just a "super set" over Javascript, it is a "Turing complete" language in its type system, that is, you can implement complex algorithms using only types.

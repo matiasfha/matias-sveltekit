@@ -1,137 +1,319 @@
 <script lang="ts">
-	// Suggestion (check code before using, and possibly convert to data.X access later):
-	import type { PageData } from './$types';
-	export let data: PageData;
-	import Featured from '$components/Featured.svelte';
-	import PostCard from '$components/PostCard.svelte';
-	import Seo from '$components/Seo.svelte';
-	import { t } from '$lib/translations';
+	import type { PageData } from './$types.js';
+	import {
+		Search,
+		X,
+		BookOpen,
+		Calendar,
+		Clock,
+		ArrowRight,
+		Sparkles,
+		Tag as TagIcon
+	} from 'lucide-svelte';
 
-	import { onMount } from 'svelte';
-	import type { Posts } from '$lib/api/getPosts';
+	let { data } = $props<{ data: PageData }>();
 
-	let searchItem: string;
+	let searchQuery = $state('');
+	let selectedLang = $state<'all' | 'es' | 'en'>('all');
+	let selectedTag = $state<string | null>(null);
 
-	$: filteredPosts = searchItem
-		? data.posts.filter((item: typeof Posts.element) => {
-				const title = item.title?.toLowerCase() ?? '';
-				const keywords = item.keywords;
-				return (
-					title.includes(searchItem.toLowerCase()) || keywords?.includes(searchItem.toLowerCase())
-				);
-		  })
-		: data.posts;
-	let adsbygoogle = [{}];
+	// Count by language
+	let esCount = $derived(data.articles.filter((a) => a.lang === 'es').length);
+	let enCount = $derived(data.articles.filter((a) => a.lang === 'en').length);
 
-	onMount(() => {
-		if (window.adsbygoogle) {
-			adsbygoogle = (window.adsbygoogle || []).push({});
-		}
+	// Reactive filtering
+	let filteredArticles = $derived.by(() => {
+		return data.articles.filter((article) => {
+			// Language filter
+			if (selectedLang !== 'all' && article.lang !== selectedLang) {
+				return false;
+			}
+
+			// Tag filter
+			if (selectedTag && !article.tags.includes(selectedTag)) {
+				return false;
+			}
+
+			// Search query
+			if (searchQuery.trim()) {
+				const query = searchQuery.toLowerCase().trim();
+				const matchTitle = article.title.toLowerCase().includes(query);
+				const matchDesc = article.description.toLowerCase().includes(query);
+				const matchTags = article.tags.some((t) => t.toLowerCase().includes(query));
+				if (!matchTitle && !matchDesc && !matchTags) {
+					return false;
+				}
+			}
+
+			return true;
+		});
 	});
+
+	function formatDate(iso: string) {
+		try {
+			return new Date(iso).toLocaleDateString('en-US', {
+				year: 'numeric',
+				month: 'short',
+				day: 'numeric'
+			});
+		} catch {
+			return iso;
+		}
+	}
+
+	function resetFilters() {
+		searchQuery = '';
+		selectedLang = 'all';
+		selectedTag = null;
+	}
 </script>
 
 <svelte:head>
-	<script
-		defer
-		async
-		src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8352667732450998"
-		crossorigin="anonymous"
-	></script>
+	<title>Blog & Tutorials | Matías Hernández</title>
+	<meta
+		name="description"
+		content="Explore guides, tutorials, and deep dives on TypeScript, web architecture, React, Svelte, and developer career."
+	/>
 </svelte:head>
 
-<!--INFOLINKS_OFF-->
-<Seo title="Blog" description="Mi blog personal" canonical="https://matiashernandez.dev/blog" />
-
-<header
-	class="post-header w-full bg-gray-900 flex item-end flex-col justify-center relative h-[20rem] bg-cover bg-no-repeat rounded-md"
->
-	<div class="backdrop-blur-sm  w-full absolute top-0 left-0 z-0 h-full" />
-	<div class="flex flex-col z-10 px-4 md:px-2">
-		<h1 class="text-left text-gray-100 font-bold text-2xl md:text-4xl pb-8 m-0 ">
-			{$t('blog.title')}
+<div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16 space-y-12">
+	<!-- Page Header -->
+	<header class="space-y-4 max-w-3xl">
+		<div
+			class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20"
+		>
+			<BookOpen class="w-3.5 h-3.5" />
+			<span>Technical Writing & Guides</span>
+		</div>
+		<h1 class="text-4xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight">
+			Articles & Tutorials
 		</h1>
-		<p
-			class="text-left text-gray-100 font-body leading-tight text-lg max-w-4xl z-10 hidden md:block flex-grow m-0"
-		>
-			{$t('blog.presentation')}
+		<p class="text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
+			Deep dives, architectural insights, and practical guides on TypeScript, modern frontend frameworks, and distributed software engineering.
 		</p>
-		<h4
-			class="text-left text-gray-100 font-body leading-tight text-sm self-end absolute bottom-2 left-2 md:left-auto"
-		>
-			Photo by <a
-				href="https://unsplash.com/es/@patrickian4?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText"
-				>Patrick Fore</a
+	</header>
+
+	<!-- Filters & Search Controls -->
+	<section class="space-y-6">
+		<div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+			<!-- Language Tabs -->
+			<div
+				class="inline-flex p-1 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 self-start text-xs font-bold"
 			>
-			on
-			<a
-				href="https://unsplash.com/s/photos/typewriter?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText"
-				>Unsplash</a
+				<button
+					type="button"
+					onclick={() => (selectedLang = 'all')}
+					class={`px-4 py-2 rounded-xl transition ${
+						selectedLang === 'all'
+							? 'bg-white dark:bg-zinc-800 text-cyan-600 dark:text-cyan-400 shadow-sm'
+							: 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+					}`}
+				>
+					All ({data.articles.length})
+				</button>
+				<button
+					type="button"
+					onclick={() => (selectedLang = 'es')}
+					class={`px-4 py-2 rounded-xl transition flex items-center gap-1.5 ${
+						selectedLang === 'es'
+							? 'bg-white dark:bg-zinc-800 text-cyan-600 dark:text-cyan-400 shadow-sm'
+							: 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+					}`}
+				>
+					<span>🇪🇸 Español</span>
+					<span class="opacity-70">({esCount})</span>
+				</button>
+				<button
+					type="button"
+					onclick={() => (selectedLang = 'en')}
+					class={`px-4 py-2 rounded-xl transition flex items-center gap-1.5 ${
+						selectedLang === 'en'
+							? 'bg-white dark:bg-zinc-800 text-cyan-600 dark:text-cyan-400 shadow-sm'
+							: 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+					}`}
+				>
+					<span>🇬🇧 English</span>
+					<span class="opacity-70">({enCount})</span>
+				</button>
+			</div>
+
+			<!-- Search Box -->
+			<div class="relative flex-1 max-w-md">
+				<Search
+					class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+				/>
+				<input
+					type="text"
+					bind:value={searchQuery}
+					placeholder="Search articles by title, topic..."
+					class="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-zinc-800 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-500 transition shadow-inner"
+				/>
+				{#if searchQuery}
+					<button
+						onclick={() => (searchQuery = '')}
+						class="p-1 rounded-full hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-400 absolute right-3 top-1/2 -translate-y-1/2 transition"
+						aria-label="Clear search"
+					>
+						<X class="w-3.5 h-3.5" />
+					</button>
+				{/if}
+			</div>
+		</div>
+
+		<!-- Tag Pills -->
+		{#if data.popularTags.length > 0}
+			<div class="flex flex-wrap items-center gap-2 pt-2">
+				<div class="flex items-center gap-1 text-xs font-semibold text-zinc-500 dark:text-zinc-400 mr-1">
+					<TagIcon class="w-3.5 h-3.5" />
+					<span>Topics:</span>
+				</div>
+				{#each data.popularTags as tag}
+					<button
+						type="button"
+						onclick={() => (selectedTag = selectedTag === tag.name ? null : tag.name)}
+						class={`px-3 py-1 rounded-full text-xs font-medium transition flex items-center gap-1.5 ${
+							selectedTag === tag.name
+								? 'bg-cyan-400 text-zinc-950 font-bold shadow-sm'
+								: 'bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300 border border-zinc-200/60 dark:border-zinc-800'
+						}`}
+					>
+						<span>#{tag.name}</span>
+						<span class="text-[10px] opacity-60">({tag.count})</span>
+					</button>
+				{/each}
+
+				{#if selectedTag}
+					<button
+						type="button"
+						onclick={() => (selectedTag = null)}
+						class="text-xs text-cyan-600 dark:text-cyan-400 hover:underline font-semibold ml-2"
+					>
+						Clear topic
+					</button>
+				{/if}
+			</div>
+		{/if}
+	</section>
+
+	<!-- Results Count / Active Filter Header -->
+	<div class="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 pt-2 border-t border-zinc-200/60 dark:border-zinc-800/60">
+		<span>Showing {filteredArticles.length} {filteredArticles.length === 1 ? 'article' : 'articles'}</span>
+		{#if searchQuery || selectedLang !== 'all' || selectedTag}
+			<button
+				type="button"
+				onclick={resetFilters}
+				class="text-cyan-600 dark:text-cyan-400 hover:underline font-semibold"
 			>
-		</h4>
+				Reset all filters
+			</button>
+		{/if}
 	</div>
-</header>
 
-<Featured
-	image={data.featured.banner}
-	title={data.featured.title}
-	url={data.featured.slug}
-	meta={new Intl.DateTimeFormat('es-CL').format(new Date(data.featured.date))}
-	description={data.featured.description}
-/>
+	<!-- Articles Grid -->
+	{#if filteredArticles.length > 0}
+		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+			{#each filteredArticles as article}
+				<article
+					class="group relative rounded-3xl bg-zinc-50/50 dark:bg-zinc-900/50 border border-zinc-200/80 dark:border-zinc-800/80 overflow-hidden hover:border-cyan-500/40 dark:hover:border-cyan-500/40 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-cyan-500/5 flex flex-col justify-between"
+				>
+					<div class="flex flex-col">
+						<!-- Cover Image -->
+						{#if article.banner}
+							<a
+								href={`/blog/${article.slug}`}
+								class="aspect-video w-full overflow-hidden bg-zinc-100 dark:bg-zinc-900 block"
+							>
+								<img
+									src={article.banner}
+									alt={article.title}
+									loading="lazy"
+									class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+								/>
+							</a>
+						{:else}
+							<div
+								class="aspect-video w-full bg-gradient-to-br from-cyan-500/10 via-zinc-100 dark:via-zinc-900 to-sky-500/10 flex items-center justify-center text-zinc-400"
+							>
+								<BookOpen class="w-8 h-8 opacity-40" />
+							</div>
+						{/if}
 
-<div class="flex flex-row mt-12">
-	<input
-		type="text"
-		placeholder={$t('common.search')}
-		aria-label={$t('common.search')}
-		class="shadow-md border-secondary hover:border-primary focus:border-primary focus:bg-secondary px-8 py-6 w-full dark:text-gray-300 bg-gray-50 border rounded-lg focus:outline-none"
-		bind:value={searchItem}
-	/>
+						<div class="p-6 space-y-3">
+							<!-- Badges -->
+							<div class="flex items-center gap-2">
+								<span
+									class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-100 dark:bg-cyan-950/80 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20"
+								>
+									{article.lang.toUpperCase()}
+								</span>
+								{#if article.tags[0]}
+									<span
+										class="text-xs font-medium px-2 py-0.5 rounded-full bg-zinc-200/60 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300"
+									>
+										#{article.tags[0]}
+									</span>
+								{/if}
+							</div>
+
+							<!-- Title -->
+							<h3
+								class="text-lg font-bold text-zinc-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors leading-snug"
+							>
+								<a href={`/blog/${article.slug}`}>
+									{article.title}
+								</a>
+							</h3>
+
+							<!-- Description -->
+							{#if article.description}
+								<p class="text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2 leading-relaxed">
+									{article.description}
+								</p>
+							{/if}
+						</div>
+					</div>
+
+					<!-- Metadata Footer -->
+					<div
+						class="px-6 py-4 border-t border-zinc-200/60 dark:border-zinc-800/60 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 bg-zinc-100/30 dark:bg-zinc-900/30"
+					>
+						<div class="flex items-center gap-1.5">
+							<Calendar class="w-3.5 h-3.5" />
+							<span>{formatDate(article.publishedAt)}</span>
+						</div>
+						{#if article.readingTime}
+							<div class="flex items-center gap-1.5">
+								<Clock class="w-3.5 h-3.5" />
+								<span>{article.readingTime}</span>
+							</div>
+						{/if}
+					</div>
+				</article>
+			{/each}
+		</div>
+	{:else}
+		<!-- Empty State -->
+		<div
+			class="py-16 text-center rounded-3xl bg-zinc-50/50 dark:bg-zinc-900/40 border border-dashed border-zinc-300 dark:border-zinc-800 space-y-4"
+		>
+			<div
+				class="w-12 h-12 rounded-2xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center mx-auto text-zinc-400"
+			>
+				<Search class="w-6 h-6" />
+			</div>
+			<div class="space-y-1">
+				<h3 class="text-base font-bold text-zinc-900 dark:text-white">No articles found</h3>
+				<p class="text-sm text-zinc-500 dark:text-zinc-400 max-w-sm mx-auto">
+					No articles match your current search and filter settings. Try clearing the query or selecting another topic.
+				</p>
+			</div>
+			<button
+				type="button"
+				onclick={resetFilters}
+				class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-cyan-400 text-zinc-950 hover:bg-cyan-300 transition"
+			>
+				Reset Filters
+			</button>
+		</div>
+	{/if}
 </div>
-
-<section class="mt-12 flex flex-wrap">
-	{#each data.tags as tag}
-		<a
-			href={`/topic/${tag.toLowerCase()}`}
-			class="relative mb-4 mr-4 block h-auto w-auto rounded-full px-6 py-3 transition text-primary bg-gray-200 hover:bg-gray-300 text-ebony-clay-500 dark:bg-ebony-clay-500 dark:hover:bg-ebony-clay-400  dark:text-gray-200"
-			>{tag}</a
-		>
-	{/each}
-</section>
-
-<section class="mt-12">
-	<h2 class="leading-tight text-2xl md:text-3xl my-12 dark:text-white">{$t('blog.title')}</h2>
-	<div class="grid md:grid-cols-3 grid-cols-1 md:gap-16 gap-8 transition duration-150 ease-in-out">
-		{#each filteredPosts.slice(0, 2) as post}
-			<PostCard {post} />
-		{/each}
-		<ins
-			class="adsbygoogle"
-			style="display:block"
-			data-ad-format="fluid"
-			data-ad-layout-key="-6m+d9-39-4m+ov"
-			data-ad-client="ca-pub-8352667732450998"
-			data-ad-slot="4105180207"
-		/>
-		{#each filteredPosts.slice(2, filteredPosts.length) as post}
-			<PostCard {post} />
-		{/each}
-		<ins
-			class="adsbygoogle"
-			style="display:block"
-			data-ad-format="fluid"
-			data-ad-layout-key="-60+df-3w-7a+132"
-			data-ad-client="ca-pub-8352667732450998"
-			data-ad-slot="9569259876"
-		/>
-	</div>
-</section>
-
-<style>
-	header {
-		background-image: url('/typewriter.jpeg');
-	}
-	.adsbygoogle {
-		min-width: 250px;
-	}
-</style>

@@ -1,17 +1,20 @@
-
 ---
-date: 2022-08-01T16:19:44Z
+title: 'VScode: Cómo manejar múltiples cursores con el teclado'
+date: '2022-08-01T16:19:44.000Z'
+description: VSCode es quizá el editor de código mas utilizado. ¿Pero sabes sacarle todo el potencial? Puedes utilizar sus múltiples atajos de teclado para manejar diferentes situaciones como por ejemplo. Múltiples cursores.
 banner: https://cdn.sanity.io/images/cyypawp1/production/e4229b1d6218ecc3df1b3f36dc90348d7f3a33cb-1280x710.png
-keywords: 
-- VSCode
-- VSCode Tips
-- VSCode shorthcuts
-- VSCode cursores
-title: "VScode: Cómo manejar múltiples cursores con el teclado"
-description: "VSCode es quizá el editor de código mas utilizado. ¿Pero sabes sacarle todo el potencial? Puedes utilizar sus múltiples atajos de teclado para manejar diferentes situaciones como por ejemplo. Múltiples cursores."
-bannerCredit: undefined
-tag: VSCode
+keywords:
+  - VSCode
+  - VSCode Tips
+  - VSCode shorthcuts
+  - VSCode cursores
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/vscode-tips-como-manejar-multiples-cursores-utilizando-atajos-del-teclado
+translationId: null
+featured: false
 ---
+
 VSCode es un poderoso editor de código con muchas funcionalidades y plugins, pero quizá la mejor manera de realmente utilizar su potencial para aumentar tu velocidad al utilizarlo es saber utilizar sus atajos de teclado.
 
 

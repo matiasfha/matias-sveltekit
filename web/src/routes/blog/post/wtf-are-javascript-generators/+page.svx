@@ -1,6 +1,7 @@
 ---
 title: WTF are Javascript Generators?
-date: 2023-08-24T09:39:00.000Z
+date: '2023-08-24T09:39:00.000Z'
+description: Explore the power of JavaScript Generators in this comprehensive guide. Learn how generators can simplify asynchronous operations and state management in your JavaScript code. Discover their real-world application in the Effect-TS library.
 banner: https://res.cloudinary.com/matiasfha/image/upload/f_auto,q_auto/v1692885340/Javascript_duwcyu.png
 keywords:
   - JavaScript
@@ -14,9 +15,12 @@ keywords:
   - Effect
   - EffectTS
   - Typescript
-tag: Javascript
-description: "Explore the power of JavaScript Generators in this comprehensive guide. Learn how generators can simplify asynchronous operations and state management in your JavaScript code. Discover their real-world application in the Effect-TS library."
+  - Javascript
 lang: en
+status: published
+canonical: https://matiashernandez.dev/blog/wtf-are-javascript-generators
+translationId: null
+featured: false
 ---
 
 Hello, JavaScript adventurers! Today, we're going to explore an often-underutilized feature of JavaScript that can bring a whole new level of flexibility to your code - JavaScript Generators. If you're already comfortable with JavaScript's quirks and features but haven't delved into generators yet, this is your perfect starting point. Let's unravel this mystery together!

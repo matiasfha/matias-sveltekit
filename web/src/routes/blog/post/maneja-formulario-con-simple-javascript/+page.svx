@@ -1,18 +1,21 @@
 ---
-date: 2023-03-29T18:41:36Z
-banner: https://cdn.sanity.io/images/cyypawp1/production/dce0dba613bd9b026419c2a418559e223aa15224-1280x720.jpg 
-keywords: 
-- JavaScript
-- FormData 
-- Form
-- Javascript Curso 
-- como usar formData 
-- Manejar Form 
-- Manejar formularios
-title: "Maneja formulario con simple Javascript"
-description: "¿Te has preguntado alguna vez cómo manejar un formulario utilizando JavaScript puro?"
-bannerCredit: undefined
+title: Maneja formulario con simple Javascript
+date: '2023-03-29T18:41:36.000Z'
+description: ¿Te has preguntado alguna vez cómo manejar un formulario utilizando JavaScript puro?
+banner: https://cdn.sanity.io/images/cyypawp1/production/dce0dba613bd9b026419c2a418559e223aa15224-1280x720.jpg
+keywords:
+  - JavaScript
+  - FormData
+  - Form
+  - Javascript Curso
+  - como usar formData
+  - Manejar Form
+  - Manejar formularios
 lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/maneja-formulario-con-simple-javascript
+translationId: a66c1555-7635-4206-823e-4549b1483b9c
+featured: false
 ---
 
 ¿Te has preguntado alguna vez cómo manejar un formulario utilizando JavaScript puro? 

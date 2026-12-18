@@ -1,16 +1,20 @@
 ---
-date: 2022-07-06T21:06:54Z
-banner: https://cdn.sanity.io/images/cyypawp1/production/1eb73bc1928743f5c46db0e2dade67e12050fa5e-5184x3456.jpg
-keywords: 
-- Trabajo
-- Conseguir Trabajo
-- Trabajo en Tech
-- Tech
-- Comunicación
-- Soft Skills
 title: 10 ideas para conseguir tu primer trabajo en Tech
-description: Revisaremos 10 poderosas estrategias que te ayudarán a obtener un trabajo en tecnología durante este año 2022. 
-
+date: '2022-07-06T21:06:54.000Z'
+description: Revisaremos 10 poderosas estrategias que te ayudarán a obtener un trabajo en tecnología durante este año 2022.
+banner: https://cdn.sanity.io/images/cyypawp1/production/1eb73bc1928743f5c46db0e2dade67e12050fa5e-5184x3456.jpg
+keywords:
+  - Trabajo
+  - Conseguir Trabajo
+  - Trabajo en Tech
+  - Tech
+  - Comunicación
+  - Soft Skills
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/consigue-tu-primer-trabajo-en-tech
+translationId: null
+featured: false
 ---
 
 Personalmente, llevo más de 12 años trabajando para diferentes clientes y compañías, y si bien tengo algo de experiencia entre entrevistas, aprender nuevos stack y nuevos trabajos no escribí este post solo basado en ello. Así que contacte a diferentes managers y recruiters tanto en startups, consultoras y compañías para saber un poco más qué es lo que están buscando.
@@ -274,4 +278,3 @@ Comienza por revisar los valores centrales de la empresa, y todo lo que tengan p
   
 > Si estás buscando trabajo remoto, en Clevertech (donde trabajo) siempre hay oportunidades
 > [Revisa este enlace](https://clevertech.biz/link-tree/matias)
-

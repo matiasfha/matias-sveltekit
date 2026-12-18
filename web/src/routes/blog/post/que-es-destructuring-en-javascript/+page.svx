@@ -1,17 +1,18 @@
 ---
-date: 2022-07-18T23:22:47Z
+title: ¿Qué es Destructuring en Javascript?
+date: '2022-07-18T23:22:47.000Z'
+description: Destructuring es quizá una de las mas grandes características agregadas a ES6 (2015) y ampliamente utilizada hoy en día, por lo que comprender que es y poder leerlo fácilmente en el código se convierte en algo necesario en tu día a día.
 banner: https://cdn.sanity.io/images/cyypawp1/production/fb281ffc8c26efc304d7d0be4f37bc55cbd46596-1280x710.png
-keywords: 
-- Javascript
-- Destructuring
-- Que es destructuring
-- Javascript Destructuring
-title: "¿Qué es Destructuring en Javascript?"
-description: "Destructuring es quizá una de las mas grandes características agregadas a ES6 (2015) y ampliamente utilizada hoy en día, por lo que comprender que es y poder leerlo fácilmente en el código se convierte en algo necesario en tu día a día.
-
-"
-bannerCredit: undefined
-tag: Javascript
+keywords:
+  - Javascript
+  - Destructuring
+  - Que es destructuring
+  - Javascript Destructuring
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/que-es-destructuring-en-javascript
+translationId: null
+featured: false
 ---
 
 Destructuring es quizá una de las mas grandes características agregadas a ES6 (2015) y ampliamente utilizada hoy en día, por lo que comprender que es y poder leerlo fácilmente en el código se convierte en algo necesario en tu día a día.

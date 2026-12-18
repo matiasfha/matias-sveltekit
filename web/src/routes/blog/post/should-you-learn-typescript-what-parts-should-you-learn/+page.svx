@@ -1,17 +1,21 @@
 ---
-date: 2023-01-22T01:48:44Z
+title: Should You Learn Typescript? What Parts Should You Learn?
+date: '2023-01-22T01:48:44.000Z'
+description: Learning Typescript can be daunting at first. So why should you know it? Or even better, how should you learn it?.
 banner: https://cdn.sanity.io/images/cyypawp1/production/5f050c1a0b5b52639f297a23f5e174a6073b49ce-1280x710.png
-keywords: 
-- Typescript
-- Learn Typescript
-- Type-Level
-- Beginner Typescript
-- Typescript from scratch
-title: "Should You Learn Typescript? What Parts Should You Learn?"
-description: "Learning Typescript can be daunting at first. So why should you know it? Or even better, how should you learn it?. "
-bannerCredit: undefined
+keywords:
+  - Typescript
+  - Learn Typescript
+  - Type-Level
+  - Beginner Typescript
+  - Typescript from scratch
 lang: en
+status: published
+canonical: https://matiashernandez.dev/blog/should-you-learn-typescript-what-parts-should-you-learn
+translationId: 99730446-9c6d-461d-9c0c-bf1719b79f5f
+featured: false
 ---
+
 Learning Typescript can be daunting at first. So why should you know it? Or even better, how should you learn it?. 
 
 As a web developer, you know that Typescript is growing in popularity and usage, but the web development landscape is already complex. You may be wondering why to add more complexity to the mix.

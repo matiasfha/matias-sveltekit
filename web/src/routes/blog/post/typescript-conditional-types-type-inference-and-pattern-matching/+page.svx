@@ -1,20 +1,22 @@
 ---
-date: 2023-03-30T18:41:36Z
-banner: https://res.cloudinary.com/matiasfha/image/upload/v1680287900/3847-1680287165482-thumbnail_iapihy.jpg 
-keywords: 
-- Typescript
-- Typescript Course 
-- Query Parser
-- Typescript Conditional Types 
-- Pattern Matching 
-- Type Inference 
-- Typescript Template Literals 
-- Form Handling
-title: "Unleash the Power of TypeScript with Conditional Type"
-description: "TypeScript has some powerful features, and one of those is conditional types. With conditional types, you can create type-level algorithms to perform more complex tasks, like pattern matching and type inference. By combining this with your existing knowledge of TypeScript, you can create some impressive types and tools."
-bannerCredit: undefined
+title: Unleash the Power of TypeScript with Conditional Type
+date: '2023-03-30T18:41:36.000Z'
+description: TypeScript has some powerful features, and one of those is conditional types. With conditional types, you can create type-level algorithms to perform more complex tasks, like pattern matching and type inference. By combining this with your existing knowledge of TypeScript, you can create some impressive types and tools.
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1680287900/3847-1680287165482-thumbnail_iapihy.jpg
+keywords:
+  - Typescript
+  - Typescript Course
+  - Query Parser
+  - Typescript Conditional Types
+  - Pattern Matching
+  - Type Inference
+  - Typescript Template Literals
+  - Form Handling
 lang: en
-tag: Typescript
+status: published
+canonical: https://matiashernandez.dev/blog/typescript-conditional-types-type-inference-and-pattern-matching
+translationId: 11742601-005a-43f1-a223-b72768c95940
+featured: false
 ---
 
 TypeScript has some powerful features, and one of those is _conditional types_. With conditional types, you can create type-level algorithms to perform more complex tasks, like pattern matching and type inference. By combining this with your existing knowledge of TypeScript, you can create some impressive types and tools.

@@ -1,5 +1,5 @@
 export function setDefaultLang() {
-	return async function (info, vFile) {
+	return async function(info, vFile) {
 		if (!vFile.data.fm) {
 			vFile.data.fm = {};
 		}

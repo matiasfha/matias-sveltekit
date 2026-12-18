@@ -1,19 +1,19 @@
 ---
-date: 2022-01-09T08:00:00.000-03:00
+title: Typescript Avanzado. Trucos y Tips
+date: '2022-01-09T11:00:00.000Z'
+description: Trucos y tips sobre typescript para avanzar en su uso.
 banner: https://res.cloudinary.com/matiasfha/image/upload/v1641750234/typescript-avanzado_qwmeat.png
 keywords:
-- Typescript
-- TS
-- Tips
-- Tricks 
-title: Typescript Avanzado. Trucos y Tips
-description: Trucos y tips sobre typescript para avanzar en su uso.
-bannerCredit: undefined
-canonical: https://matiashernandez.dev/blog/post/typescript-avanzado
-tag: Typescript
+  - Typescript
+  - TS
+  - Tips
+  - Tricks
 lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/post/typescript-avanzado
+translationId: null
+featured: false
 ---
-
 
 Si has llegado hasta aquí es por que ya sabes que usar Typescript en tus proyectos es una buena idea y ya pasaste el punto inicial de fricción de agregar tipos en tu código Javascript, ahora: *¿Qué más puedes hacer?*
 
@@ -365,4 +365,4 @@ const instance2: Instance1 = SomeClasss // Error
 
 ```
 
-## ThisParameterType 
+## ThisParameterType

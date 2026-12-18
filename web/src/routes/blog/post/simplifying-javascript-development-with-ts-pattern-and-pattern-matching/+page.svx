@@ -1,27 +1,31 @@
 ---
-date: 2023-04-26T22:42:06Z
+title: Simplifying JavaScript Development with TS-Pattern and Pattern Matching
+date: '2023-04-26T22:42:06.000Z'
+description: Discover TS-Pattern, an innovative TypeScript library that brings pattern matching and full-type safety to your Typescript code. Follow along as we create a reducer function for the useReducer hook in React, and explore how pattern matching with TS-Pattern can improve your JavaScript development workflow.
 banner: https://cdn.sanity.io/images/cyypawp1/production/124138cd725f3f40f4f366d44a26def1a4ae7d1f-2560x1440.png
-keywords: 
-- TypeScript
-- Javascript
-- ts-pattern
-- pattern matching
-- type safe
-- type safety
-- type checking
-- reducer function
-- React
-- useReducer
-- clean code
-- code maintainability
-- typescript libraries
-- function programming
-- pure functions
-- web development
-title: "Simplifying JavaScript Development with TS-Pattern and Pattern Matching"
-description: "Discover TS-Pattern, an innovative TypeScript library that brings pattern matching and full-type safety to your Typescript code. Follow along as we create a reducer function for the useReducer hook in React, and explore how pattern matching with TS-Pattern can improve your JavaScript development workflow."
+keywords:
+  - TypeScript
+  - Javascript
+  - ts-pattern
+  - pattern matching
+  - type safe
+  - type safety
+  - type checking
+  - reducer function
+  - React
+  - useReducer
+  - clean code
+  - code maintainability
+  - typescript libraries
+  - function programming
+  - pure functions
+  - web development
+  - Typescript
 lang: en
-tag: Typescript
+status: published
+canonical: https://matiashernandez.dev/blog/simplifying-javascript-development-with-ts-pattern-and-pattern-matching
+translationId: ef15775a-b4d3-47e5-9094-450a8d1d727c
+featured: false
 ---
 
 Have you ever wished for better pattern matching in JavaScript? Look no further! We have a game changer for TypeScript developers - TS-Pattern. This powerful library simplifies pattern matching and type checking in TypeScript, allowing you to create cleaner, more readable and maintainable code. In today's post, we will explore TS-Pattern by creating a reducer function to be used with the `useReducer` hook. But, before diving into the code, make sure to [check out the TS-Pattern library on GitHub](https://github.com/gvergnaud/ts-pattern) and give the repository a star!

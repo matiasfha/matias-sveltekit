@@ -1,20 +1,23 @@
-
 ---
-date: 2022-08-19T10:42:40Z
+title: Types vs Interfaces ¿Cuándo utilizar cada una?
+date: '2022-08-19T10:42:40.000Z'
+description: 'Una pregunta común cuando comienzas a escribir Typescript es: ¿Debo usar Types o Interfaces, cuál es la diferencia?, en este artículo te ayudaré a aclarar a decidir que utilizar y por qué.'
 banner: https://cdn.sanity.io/images/cyypawp1/production/56ffcd800c6a9a10fbefb884d2fed59c6500fc86-1280x710.png
-keywords: 
-- Typescript
-- Types
-- Interfaces
-- Types vs Interfaces
-- Typescript Tipos
-- Typescript Interfaces
-- Que es Types
-title: "Types vs Interfaces ¿Cuándo utilizar cada una?"
-description: "Una pregunta común cuando comienzas a escribir Typescript es: ¿Debo usar Types o Interfaces, cuál es la diferencia?, en este artículo te ayudaré a aclarar a decidir que utilizar y por qué."
-bannerCredit: undefined
-tag: Typescript
+keywords:
+  - Typescript
+  - Types
+  - Interfaces
+  - Types vs Interfaces
+  - Typescript Tipos
+  - Typescript Interfaces
+  - Que es Types
+lang: en
+status: published
+canonical: https://matiashernandez.dev/blog/types-vs-interfaces-cuando-utilizar-cada-una
+translationId: null
+featured: false
 ---
+
 Una pregunta común cuando comienzas a escribir Typescript es: ¿Debo usar Types o Interfaces, cuál es la diferencia?, en este artículo te ayudaré a aclarar a decidir que utilizar y por qué.
 
 

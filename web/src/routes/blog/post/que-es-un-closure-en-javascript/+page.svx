@@ -1,20 +1,20 @@
 ---
-date: 2021-01-04T08:00:00.000-03:00
+title: ¿Qué es un closure en Javascript?
+date: '2021-01-04T11:00:00.000Z'
+description: ¿Qué es un Closure y por que es relevante al desarrollar con React u otro framework?
 banner: https://res.cloudinary.com/matiasfha/image/upload/v1617320273/nick-bolton-BchlCdwbtMo-unsplash_pgdsfn.jpg
 keywords:
-- Javascript
-- Closures
-- React
-- Fundamentos
-- Stale Closure
-tag: Javascript
-title: ¿Qué es un closure en Javascript?
-description: ¿Qué es un Closure y por que es relevante al desarrollar con React u otro framework?
-bannerCredit: Photo by <a href="https://unsplash.com/@nickrbolton?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Nick Bolton</a> on <a href="https://unsplash.com/s/photos/closure?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>  
-favorite: true
+  - Javascript
+  - Closures
+  - React
+  - Fundamentos
+  - Stale Closure
 lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/que-es-un-closure-en-javascript
+translationId: null
+featured: false
 ---
-
 
 > Esto es parte del material del curso "Javascript para React" del newsletter [Microbytes](/newsletter) únete para recibir este contenido directamente en tu inbox
 

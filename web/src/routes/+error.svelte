@@ -1,41 +1,28 @@
-<script>
-	import { page } from '$app/stores';
-	import PostCard from '$components/PostCard.svelte';
+<script lang="ts">
+	import { page } from '$app/state';
 	import Seo from '$components/Seo.svelte';
 
-	const posts = JSON.parse($page.error.message);
+	const notFound = $derived(page.status === 404);
 </script>
 
 <Seo
-	title="Lo siento: 404"
-	description="Lo siento pero la página que buscabas no existe"
+	title={notFound ? 'Página no encontrada' : 'Algo salió mal'}
+	description="La página que buscabas no está disponible."
 	canonical="https://matiashernandez.dev"
 />
 
-<section class="mt-12 mx-auto prose prose-lg flex-col items-center flex ">
-	<h2
-		class="leading-tight sm:font-semibold font-bold text-3xl md:text-4xl mb-3 dark:text-white text-ebony-clay-600"
-	>
-	Not Found
-	</h2>
-	<img
-		alt="Last page of the internet"
-		loading="lazy"
-		class="w-1/2 mt-4"
-		src="https://res.cloudinary.com/matiasfha/image/upload/f_auto,q_auto/v1668110744/iu_u4ycpp.jpg"
-	/>
-</section>
-
-<section class="mt-12">
-	<h3
-		class="leading-tight font-semibold text-3xl md:text-2xl py-20 dark:text-white text-ebony-clay-600"
-	>
-	 Read more
-	</h3>
-	<div class="grid md:grid-cols-3 grid-cols-1 md:gap-16 gap-8 transition duration-150 ease-in-out">
-		{#each posts as post}
-			<PostCard {post} />
-		{/each}
+<section class="mx-auto max-w-2xl py-24 text-center">
+	<p class="font-mono text-sm text-cyan-700 dark:text-cyan-400">{page.status}</p>
+	<h1 class="mt-3 text-3xl md:text-4xl font-semibold tracking-tight text-zinc-900 dark:text-white">
+		{notFound ? 'Esta página no existe' : 'Algo salió mal'}
+	</h1>
+	<p class="mt-4 text-zinc-600 dark:text-zinc-400">
+		{notFound
+			? 'Puede que el enlace esté roto o que el contenido se haya movido.'
+			: 'Ya quedó registrado. Intenta de nuevo en un momento.'}
+	</p>
+	<div class="mt-8 flex justify-center gap-3">
+		<a href="/" class="btn-primary">Ir al inicio</a>
+		<a href="/blog" class="btn-secondary">Leer el blog</a>
 	</div>
 </section>
-

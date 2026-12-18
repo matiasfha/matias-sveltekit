@@ -1,20 +1,23 @@
 ---
-date: 2022-11-25T12:36:43Z
+title: 'Typescript: El operador keyof'
+date: '2022-11-25T12:36:43.000Z'
+description: Algunos conceptos básicos de TypeScript lo ayudan a crear formularios de datos complejos. Uno de esos bloques de construcción es el operador keyof.
 banner: https://cdn.sanity.io/images/cyypawp1/production/ae5fd1ba135ac11917afd2a43c86e7389ad137c8-1280x710.png
-keywords: 
-- Typescript
-- keyof
-- keyof operator
-- Typescript keyof
-- Typescript mapped types
-- mapped types
-- keyof constraint
-title: "Typescript: El operador keyof"
-description: "Algunos conceptos básicos de TypeScript lo ayudan a crear formularios de datos complejos. Uno de esos bloques de construcción es el operador keyof."
-bannerCredit: undefined
+keywords:
+  - Typescript
+  - keyof
+  - keyof operator
+  - Typescript keyof
+  - Typescript mapped types
+  - mapped types
+  - keyof constraint
 lang: es
-tag: Typescript
+status: published
+canonical: https://matiashernandez.dev/blog/typescript-el-operador-keyof
+translationId: null
+featured: false
 ---
+
 Algunos conceptos básicos sobre TypeScript te ayudarán a crear y manipular formas de datos más complejas. Uno de esos bloques de construcción es el operador `keyof`.
 
 Este operador o palabra clave es la respuesta de Typescript al operador javascript `Object.keys`.

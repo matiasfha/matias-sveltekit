@@ -1,23 +1,20 @@
 ---
-date: 2020-09-23T23:23:01-03:00
+title: Overview de algunos modernos lenguajes de programación
+date: '2020-09-24T02:23:01.000Z'
+description: Existen diversos lenguajes de programación pero podemos llamar a algunos de ellos pueden ser considerados modernos, este es un overview de al menos 4 de ellos que se han popularizado y con buenas razones
 banner: https://res.cloudinary.com/matiasfha/image/upload/v1600914347/steve-johnson-xL88x9Tqch0-unsplash_h9aqd8.jpg
 keywords:
-- Rust
-- Elm
-- Clojure
-- Elixir
-- Overview
-- Typescript
-
-title: Overview de algunos modernos lenguajes de programación
-description: 'Existen diversos lenguajes de programación pero podemos llamar a algunos
-  de ellos pueden ser considerados modernos, este es un overview de al menos 4 de
-  ellos que se han popularizado y con buenas razones
-
-'
-bannerCredit: <span>Photo by <a href="https://unsplash.com/@steve_j?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Steve
-  Johnson</a> on <a href="https://unsplash.com/s/photos/modern-languajge?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></span>
-
+  - Rust
+  - Elm
+  - Clojure
+  - Elixir
+  - Overview
+  - Typescript
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/overview-de-algunos-modernos-lenguajes-de-programacion
+translationId: null
+featured: false
 ---
 
 > ## TLDR;

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap');
 @import './prism-night-owl.css';
@@ -108,6 +108,27 @@
 /* Write your global styles here, in PostCSS syntax */
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+	.btn-primary {
+		@apply inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-400 px-6 py-3 font-bold text-zinc-950 shadow-lg shadow-cyan-500/25 transition hover:-translate-y-0.5 hover:bg-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950;
+	}
+	.btn-secondary {
+		@apply inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-zinc-100 px-6 py-3 font-medium text-zinc-800 transition hover:-translate-y-0.5 hover:border-cyan-500/40 hover:bg-zinc-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:bg-zinc-900;
+	}
+	.eyebrow {
+		@apply font-mono text-xs font-medium uppercase tracking-wider text-cyan-700 dark:text-cyan-400;
+	}
+	.section {
+		@apply border-t border-zinc-200/60 py-16 dark:border-zinc-800/60;
+	}
+	.section-title {
+		@apply text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white;
+	}
+	.card {
+		@apply rounded-2xl border border-zinc-200/80 bg-zinc-50/50 p-6 transition dark:border-zinc-800/80 dark:bg-zinc-900/50;
+	}
+}
 
 @layer utilities {
 	.underlined {

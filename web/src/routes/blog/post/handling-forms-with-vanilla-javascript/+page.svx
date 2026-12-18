@@ -1,18 +1,21 @@
 ---
-date: 2023-03-29T18:41:36Z
-banner: https://cdn.sanity.io/images/cyypawp1/production/dce0dba613bd9b026419c2a418559e223aa15224-1280x720.jpg 
-keywords: 
-- JavaScript
-- FormData 
-- Form
-- Javascript Beginner 
-- How to use formData 
-- Handle Form 
-- Form Handling
-title: "Handling Forms with Vanilla Javascript"
-description: "Ever wondered how to handle a form using vanilla JavaScript? You're in the right place! In this blog post, we'll walk you through the process of handling a simple form with two input fields and a submit button using vanilla JavaScript. We'll show you how to select a form element, add an event listener, create a callback function, and access form data."
-bannerCredit: undefined
+title: Handling Forms with Vanilla Javascript
+date: '2023-03-29T18:41:36.000Z'
+description: Ever wondered how to handle a form using vanilla JavaScript? You're in the right place! In this blog post, we'll walk you through the process of handling a simple form with two input fields and a submit button using vanilla JavaScript. We'll show you how to select a form element, add an event listener, create a callback function, and access form data.
+banner: https://cdn.sanity.io/images/cyypawp1/production/dce0dba613bd9b026419c2a418559e223aa15224-1280x720.jpg
+keywords:
+  - JavaScript
+  - FormData
+  - Form
+  - Javascript Beginner
+  - How to use formData
+  - Handle Form
+  - Form Handling
 lang: en
+status: published
+canonical: https://matiashernandez.dev/blog/handling-forms-with-vanilla-javascript
+translationId: a66c1555-7635-4206-823e-4549b1483b9c
+featured: false
 ---
 
 Ever wondered how to handle a form using vanilla JavaScript? You're in the right place! In this blog post, we'll walk you through the process of handling a simple form with two input fields and a submit button using vanilla JavaScript. We'll show you how to select a form element, add an event listener, create a callback function, and access form data.

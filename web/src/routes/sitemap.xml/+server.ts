@@ -1,71 +1,44 @@
 import type { RequestHandler } from './$types';
-import getPosts from '$lib/api/getPosts';
+import { desc } from 'drizzle-orm';
+import { db, articles, isPublic } from '$lib/server/db/index.js';
 
-const website = 'https://matiashernandez.dev';
+const SITE = 'https://matiashernandez.dev';
 
-const pages = [
-	'about',
-	'newsletter',
-	'articles',
-	'blog',
-	'uses',
-	'sponsorships',
-	'topic/react',
-	'topic/typescript',
-	'topic/javascript',
-	'topic/node',
-	'topic/css',
-	'topic/graphql'
-];
+const pages = ['', 'blog', 'trabaja-conmigo', 'escaner-ley-21719', 'newsletter', 'courses', 'about', 'uses'];
 
-export const GET: RequestHandler = async ({ url }) => {
-	const lang = undefined;
-	const res  = await getPosts(lang)
-	const posts = res.filter(p => p.canonical.includes('matiashernandez.dev'));
-	const headers = {
-		'Cache-Control': 'max-age=604800 must-revalidate',
-		'Content-Type': 'application/xml'
-	};
+const escape = (s: string) =>
+	s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+export const GET: RequestHandler = async () => {
+	const posts = await db
+		.select({
+			slug: articles.slug,
+			canonical: articles.canonical,
+			publishedAt: articles.publishedAt,
+			updatedAt: articles.updatedAt
+		})
+		.from(articles)
+		.where(isPublic())
+		.orderBy(desc(articles.publishedAt));
+
+	// Posts whose canonical URL lives on another site (cross-posts) are left to that site.
+	const own = posts.filter((p) => !p.canonical || p.canonical.includes('matiashernandez.dev'));
+
+	const urls = [
+		...pages.map((page) => `<url><loc>${SITE}/${page}</loc></url>`),
+		...own.map(
+			(p) =>
+				`<url><loc>${SITE}/blog/${escape(p.slug)}</loc><lastmod>${(p.updatedAt ?? p.publishedAt).slice(0, 10)}</lastmod></url>`
+		)
+	];
 
 	return new Response(
-		`<?xml version="1.0" encoding="UTF-8" ?>
-    <urlset
-      xmlns="https://www.sitemaps.org/schemas/sitemap/0.9"
-      xmlns:news="https://www.google.com/schemas/sitemap-news/0.9"
-      xmlns:xhtml="https://www.w3.org/1999/xhtml"
-      xmlns:mobile="https://www.google.com/schemas/sitemap-mobile/1.0"
-      xmlns:image="https://www.google.com/schemas/sitemap-image/1.1"
-      xmlns:video="https://www.google.com/schemas/sitemap-video/1.1"
-    >
-      <url>
-        <loc>${website}</loc>
-        <changefreq>daily</changefreq>
-        <priority>0.7</priority>
-      </url>
-      ${pages
-				.map(
-					(page) => `
-        <url>
-            <loc>${website}/${page}</loc>
-            <changefreq>daily</changefreq>
-            <priority>0.7</priority>
-        </url>
-        `
-				)
-				.join('')}
-      ${posts
-				.map(
-					(post) =>
-						`
-    <url>
-        <loc>${website}${post.slug}</loc>
-        <changefreq>daily</changefreq>
-        <priority>0.7</priority>
-    </url>
-    `
-				)
-				.join('')}
-    </urlset>`,
-		{ headers }
+		`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>`,
+		{
+			headers: {
+				'Content-Type': 'application/xml',
+				'Cache-Control': 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400'
+			}
+		}
 	);
 };

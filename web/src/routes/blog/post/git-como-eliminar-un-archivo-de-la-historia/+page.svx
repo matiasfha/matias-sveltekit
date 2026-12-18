@@ -1,17 +1,20 @@
 ---
-date: 2022-06-27T12:47:23Z
-banner: https://cdn.sanity.io/images/cyypawp1/production/b1a8b51f7d38d80f36fb5a6ef5304ed557de7763-1280x710.png
-keywords: 
-- Git
-- Github
-- Tutorial
-- Como eliminar
-- Eliminar
-- repositorio
-title: "Git: ¿Cómo eliminar un archivo de la historia?"
+title: 'Git: ¿Cómo eliminar un archivo de la historia?'
+date: '2022-06-27T12:47:23.000Z'
 description: En ocasiones subes a tu repositorio un archivo equivocado con información sensible. ¿Cómo lo eliminas totalmente de la historia?
-bannerCredit: undefined
-tag: Git
+banner: https://cdn.sanity.io/images/cyypawp1/production/b1a8b51f7d38d80f36fb5a6ef5304ed557de7763-1280x710.png
+keywords:
+  - Git
+  - Github
+  - Tutorial
+  - Como eliminar
+  - Eliminar
+  - repositorio
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/git-como-eliminar-un-archivo-de-la-historia
+translationId: null
+featured: false
 ---
 
 Git es una herramienta asombrosa, y que ciertamente cambió la forma en que desarrollamos software, y la llegada de Github años atrás cambió la forma en que compartimos nuestros desarrollos.

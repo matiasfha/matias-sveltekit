@@ -1,18 +1,24 @@
 ---
-date: 2021-04-14T08:00:00.000-03:00
+title: ¿Por que JamStack es tan cool?
+date: '2021-04-14T11:00:00.000Z'
+description: JamStack es una arquitectura, una filosofía o modelo que busca drásticamente eliminar la complejidad para crear y distribuir mejores aplicaciones en menos tiempo.
 banner: https://res.cloudinary.com/matiasfha/image/upload/v1618393569/sangga-rima-roman-selia-VkNrl7ZHi5M-unsplash_g7uqm4.jpg
 keywords:
-- JamStack
-- Static Site Generator
-- SSG
-- SSR
-- Gatsby
-- Next.js
-- Next
-tag: Jamstack
-title: ¿Por que JamStack es tan cool?
-description: JamStack es una arquitectura, una filosofía o modelo que busca drásticamente eliminar la complejidad para crear y distribuir mejores aplicaciones en menos tiempo.
+  - JamStack
+  - Static Site Generator
+  - SSG
+  - SSR
+  - Gatsby
+  - Next.js
+  - Next
+  - Jamstack
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/por-que-jamstack-es-tan-cool
+translationId: null
+featured: false
 ---
+
 > ### TLDR; 
 > Este post es parte del episodio 7 de la segunda temporada de [Café con Tech](https://www.cafecon.tech)
 > <Buzzsprout buzzsproutId="1081172/8317715-por-que-jamstack-es-tan-cool" />

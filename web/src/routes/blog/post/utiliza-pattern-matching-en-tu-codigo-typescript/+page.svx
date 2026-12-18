@@ -1,29 +1,32 @@
 ---
-date: 2023-04-26T22:42:06Z
+title: 'Utiliza Pattern Matching En Tu Código Typescript: ts-pattern'
+date: '2023-04-26T22:42:06.000Z'
+description: Descubre TS-Pattern, una innovadora biblioteca de TypeScript que aporta concordancia de patrones y seguridad de tipo completa a tu código Typescript. Síguenos mientras creamos una función reductora para el hook useReducer en React, y explora cómo la concordancia de patrones con TS-Pattern puede mejorar tu flujo de trabajo de desarrollo de JavaScript.
 banner: https://cdn.sanity.io/images/cyypawp1/production/124138cd725f3f40f4f366d44a26def1a4ae7d1f-2560x1440.png
-keywords: 
-- TypeScript
-- Javascript
-- ts-pattern
-- pattern matching
-- type safe
-- type safety
-- type checking
-- reducer function
-- React
-- useReducer
-- clean code
-- code maintainability
-- typescript libraries
-- function programming
-- pure functions
-- web development
-title: "Utiliza Pattern Matching En Tu Código Typescript: ts-pattern"
-description: "Descubre TS-Pattern, una innovadora biblioteca de TypeScript que aporta concordancia de patrones y seguridad de tipo completa a tu código Typescript. Síguenos mientras creamos una función reductora para el hook useReducer en React, y explora cómo la concordancia de patrones con TS-Pattern puede mejorar tu flujo de trabajo de desarrollo de JavaScript."
+keywords:
+  - TypeScript
+  - Javascript
+  - ts-pattern
+  - pattern matching
+  - type safe
+  - type safety
+  - type checking
+  - reducer function
+  - React
+  - useReducer
+  - clean code
+  - code maintainability
+  - typescript libraries
+  - function programming
+  - pure functions
+  - web development
+  - Typescript
 lang: es
-tag: Typescript
+status: published
+canonical: https://matiashernandez.dev/blog/utiliza-pattern-matching-en-tu-codigo-typescript
+translationId: ef15775a-b4d3-47e5-9094-450a8d1d727c
+featured: false
 ---
-
 
 ¿Alguna vez has querido trabajar con "pattern matching" (coincidencia de patrones) mientras escribes Javascript?. Bueno estas de suerte, en este artículo te mostraré como utiliza la librería **ts-pattern** para aplicar pattern matching creando así código mas legible, limpio y sobre todo 
 mantenible.

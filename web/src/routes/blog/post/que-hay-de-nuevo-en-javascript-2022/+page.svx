@@ -1,16 +1,18 @@
 ---
-date: 2021-12-29T13:13:59.000-04:00
+title: ¿Qué hay de nuevo en Javascript 2022?
+date: '2021-12-29T17:13:59.000Z'
+description: Javascript es un lenguaje que no para de crecer y evolucionar, y este 2022 viene cargado de nuevas características.
 banner: https://res.cloudinary.com/matiasfha/image/upload/v1640794416/es2022_ti2ph6.png
 keywords:
-- ECMAScript
-- Javascript
-- ES2022 
-- Features 
-title: ¿Qué hay de nuevo en Javascript 2022?
-description: Javascript es un lenguaje que no para de crecer y evolucionar, y este 2022 viene cargado de nuevas características.
-bannerCredit: 
-tag: Javascript
+  - ECMAScript
+  - Javascript
+  - ES2022
+  - Features
+lang: es
+status: published
 canonical: https://matiashernandez.dev/blog/post/que-hay-de-nuevo-en-javascript-2022
+translationId: null
+featured: false
 ---
 
 JS está lejos de dejar la innovación y el crecimiento y cada año el estándar ECMAScript se fortalece con nuevas adiciones que esperamos pronto ver en todos los navegadores.
@@ -167,4 +169,4 @@ console.log(hasFoo) // true
 
 Como ves, javascript sigue avanzando, ahora solo queda esperar que los navegadores agreguen prontamente el soporte, pero mientras tanto, puedes hacer uso de los nuevos features gracias a herramientas como [Babel](https://babeljs.io/)
 
-Revisa este artículo en [Freecodecamp en Español](https://www.freecodecamp.org/espanol/news/que-es-babel/) 
+Revisa este artículo en [Freecodecamp en Español](https://www.freecodecamp.org/espanol/news/que-es-babel/)

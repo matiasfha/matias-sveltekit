@@ -1,30 +1,31 @@
 ---
-date: 2022-02-16T09:13:59.000-03:00
+title: 5 ways to remove eleents from a Javascript array.
+date: '2022-02-16T12:13:59.000Z'
+description: Manipulating arrays is an essential and daily task in software development, one such manipulation is removing elements from an array. Javascript offers several ways to do this and your choice depends on the use case.
 banner: https://res.cloudinary.com/matiasfha/image/upload/v1645021246/devin-avery--Ds7O9Y1_80-unsplash_om4abm.jpg
 keywords:
-- Arreglos
-- Array
-- ES6
-- Array.filter
-- Delete 
-- remove 
-- Array.pop 
-- Array.shift 
-- Array.slice
-- egghead
-- lesson
-- tutorial
-- remove elements
-- delete elements
-tag: Javascript
-title: 5 ways to remove eleents from a Javascript array.
-description: Manipulating arrays is an essential and daily task in software development, one such manipulation is removing elements from an array. Javascript offers several ways to do this and your choice depends on the use case.
-bannerCredit: Photo by <a href="https://unsplash.com/@devintavery?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Devin Avery</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
-favorite: true
+  - Arreglos
+  - Array
+  - ES6
+  - Array.filter
+  - Delete
+  - remove
+  - Array.pop
+  - Array.shift
+  - Array.slice
+  - egghead
+  - lesson
+  - tutorial
+  - remove elements
+  - delete elements
+  - Javascript
 lang: en
+status: published
+canonical: https://matiashernandez.dev/blog/5-ways-to-remove-elements-from-array-with-javascript
+translationId: b35a7b06-3313-43be-b555-386c59a5c125
+featured: false
 ---
 
- 
 Javascript is a very flexible language that offers multiple ways to solve a problem.
 
 For example: Remove elements from an array.

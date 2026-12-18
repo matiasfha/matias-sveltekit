@@ -1,20 +1,23 @@
 ---
-date: 2022-06-27T23:54:37Z
-banner: https://cdn.sanity.io/images/cyypawp1/production/0766fe61d97fb0068cbbd8c52823d4168746fb19-1280x710.png
-keywords: 
-- Graph
-- Web3
-- Web3 0
-- Ethereum
-- Descentralizacion
-- Blockchain
-- GRT
-- smart contracts
-- IPFS
 title: ¿Qué es The Graph Protocol?
+date: '2022-06-27T23:54:37.000Z'
 description: The Graph es un protocolo de indexación y consulta que permite crear APIs eficientes para acceder a los datos de cualquier smart contract.
-bannerCredit: undefined
-
+banner: https://cdn.sanity.io/images/cyypawp1/production/0766fe61d97fb0068cbbd8c52823d4168746fb19-1280x710.png
+keywords:
+  - Graph
+  - Web3
+  - Web3 0
+  - Ethereum
+  - Descentralizacion
+  - Blockchain
+  - GRT
+  - smart contracts
+  - IPFS
+lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/que-es-the-graph-protocol
+translationId: null
+featured: false
 ---
 
 <TLDR>  

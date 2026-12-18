@@ -1,23 +1,27 @@
 ---
-date: 2023-04-03T18:41:36Z
-banner: https://res.cloudinary.com/matiasfha/image/upload/v1680531182/3844-1680531148556-thumbnail_oxknfq.jpg 
-keywords: 
-- Typescript
-- Typescript Course 
-- Query Parser
-- Typescript Conditional Types 
-- Pattern Matching 
-- Type Inference 
-- Typescript Template Literals 
-- Form Handling
-- Recursion 
-- Type Level Recursion 
-- Type Level Programming
-title: "Usa Recursion en nivel de Tipos Para Construir Un Query String Parser"
-description: "La recursion es la forma en que Typescript te permite crear algoritmos iterativos en el nivel de tipos"
-bannerCredit: undefined
+title: Usa Recursion en nivel de Tipos Para Construir Un Query String Parser
+date: '2023-04-03T18:41:36.000Z'
+description: La recursion es la forma en que Typescript te permite crear algoritmos iterativos en el nivel de tipos
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1680531182/3844-1680531148556-thumbnail_oxknfq.jpg
+keywords:
+  - Typescript
+  - Typescript Course
+  - Query Parser
+  - Typescript Conditional Types
+  - Pattern Matching
+  - Type Inference
+  - Typescript Template Literals
+  - Form Handling
+  - Recursion
+  - Type Level Recursion
+  - Type Level Programming
 lang: es
+status: published
+canonical: https://matiashernandez.dev/blog/construye-un-query-string-con-typescript
+translationId: 7a98c9eb-4dbf-4acf-97d7-3273da7c430e
+featured: false
 ---
+
 <br />
 <br />
 
@@ -80,4 +84,3 @@ Con esta configuración, nuestro tipo continuará iterando hasta que encuentre u
 En el próximo video, veremos cómo transformar el tipo de unión que hemos obtenido en un tipo de objeto y completar nuestro parser de cadenas de consulta a nivel de tipos.
 
 Cuéntanos en los comentarios si estás utilizando estas funcionalidades de TypeScript en tu trabajo diario. ¡No olvides darle me gusta y suscribirte para mantenerte actualizado sobre nuestro contenido futuro!
-
