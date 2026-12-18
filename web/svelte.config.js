@@ -38,7 +38,7 @@ const config = {
 	],
 
 	kit: {
-		adapter: adapter({ runtime: "nodejs20.x" }),
+		adapter: adapter(),
 		alias: {
 			$components: path.resolve("./src/components"),
 			$images: path.resolve("./src/images"),

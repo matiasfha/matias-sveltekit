@@ -49,7 +49,6 @@ export const load: PageServerLoad = async ({ params, cookies }) => {
 };
 
 export const config = {
-	runtime: 'nodejs18.x',
 	isr: {
 		expiration: 60
 	}
