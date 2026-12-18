@@ -84,6 +84,7 @@
     "@sanity/image-url": "1.0.1",
     "@sanity/webhook": "1.0.2",
     "@sentry/svelte": "7.18.0",
+    "@sentry/sveltekit": "^11.28.0",
     "@sentry/tracing": "7.18.0",
     "@sveltejs/adapter-auto": "^3.0.0",
     "@sveltejs/adapter-netlify": "next",

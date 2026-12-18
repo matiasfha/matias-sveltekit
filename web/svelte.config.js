@@ -39,6 +39,10 @@ const config = {
 
 	kit: {
 		adapter: adapter(),
+		experimental: {
+			tracing: { server: true },
+			instrumentation: { server: true }
+		},
 		alias: {
 			$components: path.resolve("./src/components"),
 			$images: path.resolve("./src/images"),
