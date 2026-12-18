@@ -1,0 +1,22 @@
+# Relaunch: map
+
+Branch `site-relaunch` (not pushed). Preview: https://matias-cqp92zvqe-matiasfhs-projects.vercel.app
+Source of intent: business plan doc https://claude.ai/artifact/F9HT4SH4exocZSkxkT4hLh ("Personal site" section).
+
+## Notes (facts a new session needs)
+- App in `web/`. SvelteKit 2 + Svelte 5, Tailwind 3.1, Drizzle on Neon (prod) / PGlite in `web/.pglite` (local, auto-migrates).
+- Content lives in the DB (97 articles copied). Authoring at `/admin` (Better Auth, GitHub login, `ADMIN_EMAILS` allowlist).
+- Local dev: Node 22 (`web/.nvmrc`). Local `DEV_BYPASS_AUTH=true` in `web/.env` signs you in as admin.
+- Vercel CLI: `env -u VERCEL_TOKEN vercel ... --scope matiasfhs-projects`, run from repo root (project root dir = `web`).
+- Newsletter hidden until `KIT_API_KEY` + `KIT_FORM_ID` set. Sentry off until `PUBLIC_SENTRY_DSN` set.
+- Never commit `.env*`, `.pglite`, `local.db`. Secrets are added by Matías, not pasted into Claude.
+- Design rules: root `DESIGN.md`. Product direction: root `PRODUCT.md`.
+
+## Decisions so far
+- Spanish first; /trabaja-conmigo light (free 30-min review, only diagnosis priced CLP 500k); keep /uses and old courses; Kit for newsletter.
+- Backoffice: CodeMirror markdown + live preview, scheduling, Kit draft, YouTube field, preview links. Neon Postgres.
+- No IaC (free tiers, ~10 vars): use `.env.example` + checklist instead (issue 09).
+- Hosting: move Vercel → Cloudflare after launch polish (Vercel Hobby is non-commercial) (issue 08).
+
+## Order
+Polish (01–03) → launch (04) → optional services (05–07, 09) → Cloudflare (08).

@@ -14,6 +14,9 @@
 - Implement **Unified Multi-language Feed**: `[ All ] [ ES ] [ EN ]` tabs and badges instead of disjoint sub-sites.
 - Modern **Minimalist Tech Creator UI**: Inspired by Kent C. Dodds and James Q. Quick, featuring dedicated podcast players (*Café con Tech*, *Control Remoto*), courses showcase, and *MicroBytes* newsletter capture.
 
+## Current effort
+- Site relaunch: start at `.scratch/relaunch/map.md` (facts, decisions, task order). Earlier notes below may be outdated.
+
 ## Issue tracker
 - Local markdown under `.scratch/<feature>/`. See `docs/agents/issue-tracker.md`.
 
