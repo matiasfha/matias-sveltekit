@@ -1,5 +1,6 @@
 import { compile } from 'mdsvex';
 import GithubSlugger from 'github-slugger';
+import { PODCAST_URL } from '$lib/site';
 
 export interface TocItem {
 	depth: number;
@@ -103,6 +104,13 @@ export async function renderMarkdown(content: string): Promise<RenderedArticle> 
 		const id = slugger.slug(plain);
 		return `<h${level} id="${id}" class="scroll-mt-24 group flex items-center gap-2">${text}<a href="#${id}" class="opacity-0 group-hover:opacity-100 text-cyan-500 transition-opacity font-normal no-underline text-base">#</a></h${level}>`;
 	});
+
+	// 5. Old posts link the podcast at cafecon.tech, which is no longer ours.
+	// Only link targets change; images or embeds that used the domain are left alone.
+	html = html.replace(
+		/href=(["'])(?:https?:)?(?:\/\/)?(?:www\.)?cafecon\.tech(?:[/?#][^"']*)?\1/gi,
+		(_m, q) => `href=${q}${PODCAST_URL}${q}`
+	);
 
 	return { html, toc };
 }

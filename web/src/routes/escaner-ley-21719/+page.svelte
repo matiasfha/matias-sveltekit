@@ -54,7 +54,7 @@
 			</div>
 		{/if}
 	</div>
-	<pre class="overflow-x-auto rounded-xl bg-zinc-950 p-5 font-mono text-sm leading-relaxed text-zinc-300 md:col-span-5"><code><span class="text-zinc-500">$</span> npx datamap-cl scan
+	<pre class="code-surface md:col-span-5" aria-label="Ejemplo de salida del escáner"><code><span class="text-zinc-400">$</span> npx datamap-cl scan
 <span class="text-cyan-400">✓</span> prisma/schema.prisma
 <span class="text-cyan-400">✓</span> migrations/ (12)
 <span class="text-cyan-400">✓</span> package.json
@@ -63,7 +63,7 @@
  3 datos sensibles
  2 servicios fuera de Chile
 
-<span class="text-zinc-500">→ reporte.md generado</span></code></pre>
+<span class="text-zinc-400">→ reporte.md generado</span></code></pre>
 </section>
 
 <section class="section">

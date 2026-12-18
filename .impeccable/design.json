@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T20:16:59.357446+00:00",
+  "title": "Design System: Matías Hernández — The Precision Studio",
+  "extensions": {
+    "colorMeta": {
+      "electric-cyan": {
+        "role": "primary",
+        "displayName": "Electric Cyan",
+        "tonalRamp": [
+          "#083344",
+          "#164e63",
+          "#155e75",
+          "#0e7490",
+          "#0891b2",
+          "#06b6d4",
+          "#22d3ee",
+          "#a5f3fc"
+        ]
+      },
+      "electric-cyan-core": {
+        "role": "primary",
+        "displayName": "Electric Cyan Core",
+        "tonalRamp": [
+          "#083344",
+          "#164e63",
+          "#155e75",
+          "#0e7490",
+          "#0891b2",
+          "#06b6d4",
+          "#22d3ee",
+          "#a5f3fc"
+        ]
+      },
+      "electric-cyan-deep": {
+        "role": "primary",
+        "displayName": "Electric Cyan Deep",
+        "tonalRamp": [
+          "#083344",
+          "#164e63",
+          "#155e75",
+          "#0e7490",
+          "#0891b2",
+          "#06b6d4",
+          "#22d3ee",
+          "#a5f3fc"
+        ]
+      },
+      "sky-signal": {
+        "role": "secondary",
+        "displayName": "Sky Signal",
+        "tonalRamp": [
+          "#082f49",
+          "#0c4a6e",
+          "#075985",
+          "#0369a1",
+          "#0284c7",
+          "#0ea5e9",
+          "#38bdf8",
+          "#bae6fd"
+        ]
+      },
+      "sky-accent": {
+        "role": "secondary",
+        "displayName": "Sky Accent",
+        "tonalRamp": [
+          "#082f49",
+          "#0c4a6e",
+          "#075985",
+          "#0369a1",
+          "#0284c7",
+          "#0ea5e9",
+          "#38bdf8",
+          "#bae6fd"
+        ]
+      },
+      "obsidian-ink": {
+        "role": "neutral",
+        "displayName": "Obsidian Ink",
+        "tonalRamp": [
+          "#09090b",
+          "#18181b",
+          "#27272a",
+          "#3f3f46",
+          "#52525b",
+          "#a1a1aa",
+          "#e4e4e7",
+          "#fafafa"
+        ]
+      },
+      "slate-surface": {
+        "role": "neutral",
+        "displayName": "Slate Surface",
+        "tonalRamp": [
+          "#09090b",
+          "#18181b",
+          "#27272a",
+          "#3f3f46",
+          "#52525b",
+          "#a1a1aa",
+          "#e4e4e7",
+          "#fafafa"
+        ]
+      },
+      "graphite-elevated": {
+        "role": "neutral",
+        "displayName": "Graphite Elevated",
+        "tonalRamp": [
+          "#09090b",
+          "#18181b",
+          "#27272a",
+          "#3f3f46",
+          "#52525b",
+          "#a1a1aa",
+          "#e4e4e7",
+          "#fafafa"
+        ]
+      },
+      "ash-muted": {
+        "role": "neutral",
+        "displayName": "Ash Muted",
+        "tonalRamp": [
+          "#09090b",
+          "#18181b",
+          "#27272a",
+          "#3f3f46",
+          "#52525b",
+          "#a1a1aa",
+          "#e4e4e7",
+          "#fafafa"
+        ]
+      },
+      "steel-muted": {
+        "role": "neutral",
+        "displayName": "Steel Muted",
+        "tonalRamp": [
+          "#09090b",
+          "#18181b",
+          "#27272a",
+          "#3f3f46",
+          "#52525b",
+          "#a1a1aa",
+          "#e4e4e7",
+          "#fafafa"
+        ]
+      },
+      "paper-white": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "tonalRamp": [
+          "#09090b",
+          "#18181b",
+          "#27272a",
+          "#3f3f46",
+          "#52525b",
+          "#a1a1aa",
+          "#e4e4e7",
+          "#fafafa"
+        ]
+      },
+      "paper-tinted": {
+        "role": "neutral",
+        "displayName": "Paper Tinted",
+        "tonalRamp": [
+          "#09090b",
+          "#18181b",
+          "#27272a",
+          "#3f3f46",
+          "#52525b",
+          "#a1a1aa",
+          "#e4e4e7",
+          "#fafafa"
+        ]
+      },
+      "pebble-border": {
+        "role": "neutral",
+        "displayName": "Pebble Border",
+        "tonalRamp": [
+          "#09090b",
+          "#18181b",
+          "#27272a",
+          "#3f3f46",
+          "#52525b",
+          "#a1a1aa",
+          "#e4e4e7",
+          "#fafafa"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero statement and article h1 only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and related-article titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "UI copy and article prose, 65–75ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "TOC header and footer column titles."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Code blocks, inline code, slugs."
+      }
+    },
+    "shadows": [
+      {
+        "name": "primary-cta-glow",
+        "value": "0 10px 15px -3px rgba(6, 182, 212, 0.25)",
+        "purpose": "Grounds the primary cyan button."
+      },
+      {
+        "name": "card-hover",
+        "value": "0 10px 15px -3px rgba(0, 0, 0, 0.08)",
+        "purpose": "Article card hover only."
+      },
+      {
+        "name": "nav-glass",
+        "value": "backdrop-filter: blur(12px)",
+        "purpose": "Sticky header over scrolling content."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Entrances and press feedback (token --ease-out)."
+      },
+      {
+        "name": "press",
+        "value": "transform: scale(0.97) 160ms",
+        "purpose": "Every pressable element."
+      },
+      {
+        "name": "hero-rise",
+        "value": "700ms --ease-out, 70ms stagger, from translateY(14px) + blur(4px) + opacity 0",
+        "purpose": "The single authored moment on the home hero; reduced motion = 300ms fade."
+      },
+      {
+        "name": "state",
+        "value": "150ms ease",
+        "purpose": "Color, border and background transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The page's one primary action.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Agenda una revisión gratuita</a>",
+      "css": ".ds-btn-primary { font-family: Poppins, sans-serif; display:inline-flex; align-items:center; gap:8px; background:#22d3ee; color:#09090b; font-weight:700; padding:12px 24px; border-radius:12px; text-decoration:none; box-shadow:0 10px 15px -3px rgba(6,182,212,0.25); transition: transform 160ms cubic-bezier(0.23,1,0.32,1), background-color 150ms ease; } .ds-btn-primary:hover { background:#67e8f9; } @media (hover:hover) and (pointer:fine) { .ds-btn-primary:hover:not(:active) { transform:translateY(-2px); } } .ds-btn-primary:active { transform:scale(0.97); } .ds-btn-primary:focus-visible { outline:2px solid #0891b2; outline-offset:2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Neutral action where the page has no primary of its own.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Ver el escáner</a>",
+      "css": ".ds-btn-secondary { font-family: Poppins, sans-serif; display:inline-flex; align-items:center; gap:8px; background:#f4f4f5; color:#27272a; font-weight:500; padding:12px 24px; border-radius:12px; border:1px solid #e4e4e7; text-decoration:none; transition: transform 160ms cubic-bezier(0.23,1,0.32,1), background-color 150ms ease, border-color 150ms ease; } .ds-btn-secondary:hover { background:#e4e4e7; border-color:#d4d4d8; } .ds-btn-secondary:active { transform:scale(0.97); } .ds-btn-secondary:focus-visible { outline:2px solid #0891b2; outline-offset:2px; }"
+    },
+    {
+      "name": "Quiet Link",
+      "kind": "custom",
+      "refersTo": "link-quiet",
+      "description": "The secondary link beside a primary button.",
+      "html": "<a class=\"ds-link-quiet\" href=\"#\">Cómo funciona</a>",
+      "css": ".ds-link-quiet { font-family: Poppins, sans-serif; font-size:14px; font-weight:600; color:#3f3f46; text-decoration:underline; text-decoration-color:#d4d4d8; text-underline-offset:4px; transition: color 150ms ease, text-decoration-color 150ms ease; } .ds-link-quiet:hover { color:#09090b; text-decoration-color:#09090b; } .ds-link-quiet:focus-visible { outline:2px solid #0891b2; outline-offset:2px; }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Blog search field.",
+      "html": "<input class=\"ds-input-search\" placeholder=\"Buscar artículos\" aria-label=\"Buscar artículos\">",
+      "css": ".ds-input-search { font-family: Poppins, sans-serif; width:100%; background:#fafafa; color:#09090b; border:1px solid #e4e4e7; border-radius:16px; padding:10px 36px 10px 40px; font-size:14px; } .ds-input-search::placeholder { color:#71717a; } .ds-input-search:focus { outline:none; border-color:#06b6d4; box-shadow:0 0 0 2px rgba(6,182,212,0.4); }"
+    },
+    {
+      "name": "Topic Chip",
+      "kind": "chip",
+      "refersTo": "chip-badge-lang",
+      "description": "Neutral pill; active state inverts to ink.",
+      "html": "<span class=\"ds-chip\">#TypeScript</span> <span class=\"ds-chip ds-chip-active\">#React</span>",
+      "css": ".ds-chip { font-family: Poppins, sans-serif; display:inline-flex; align-items:center; border-radius:9999px; border:1px solid #e4e4e7; background:#ffffff; color:#3f3f46; font-size:12px; font-weight:600; padding:2px 10px; } .ds-chip-active { background:#18181b; color:#ffffff; border-color:#18181b; }"
+    },
+    {
+      "name": "Article Card",
+      "kind": "card",
+      "refersTo": "card-article",
+      "description": "Standard post card: badge, title, one-line summary, date.",
+      "html": "<article class=\"ds-card\"><span class=\"ds-chip\">TypeScript</span><h3 class=\"ds-card-title\">Utiliza Pattern Matching en tu código</h3><p class=\"ds-card-sum\">Descubre TS-Pattern, una biblioteca de TypeScript…</p><time class=\"ds-card-meta\">26 abr 2023</time></article>",
+      "css": ".ds-card { font-family: Poppins, sans-serif; display:flex; flex-direction:column; gap:12px; border-radius:16px; border:1px solid rgba(228,228,231,0.8); background:rgba(250,250,250,0.5); padding:20px; transition: border-color 150ms ease, box-shadow 150ms ease; } .ds-card:hover { border-color:#d4d4d8; box-shadow:0 10px 15px -3px rgba(0,0,0,0.08); } .ds-card-title { margin:0; font-size:18px; font-weight:700; color:#09090b; line-height:1.375; } .ds-card-sum { margin:0; font-size:14px; color:#52525b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .ds-card-meta { font-size:12px; color:#52525b; } .ds-chip { align-self:flex-start; border-radius:9999px; border:1px solid #e4e4e7; background:#fff; color:#3f3f46; font-size:12px; font-weight:600; padding:2px 10px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Sticky header with neutral links and one solid ink item.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-brand\">Matías Hernández</span><a class=\"ds-nav-link\" href=\"#\">Blog</a><a class=\"ds-nav-link\" href=\"#\">Escáner</a><a class=\"ds-nav-solid\" href=\"#\">Trabaja conmigo</a></nav>",
+      "css": ".ds-nav { font-family: Poppins, sans-serif; display:flex; align-items:center; gap:4px; height:64px; padding:0 24px; background:rgba(255,255,255,0.8); backdrop-filter:blur(12px); border-bottom:1px solid rgba(228,228,231,0.6); } .ds-nav-brand { font-weight:700; font-size:18px; color:#09090b; margin-right:auto; } .ds-nav-link { font-size:14px; font-weight:500; color:#52525b; padding:6px 14px; border-radius:8px; text-decoration:none; transition: color 150ms ease, background-color 150ms ease; } .ds-nav-link:hover { color:#09090b; background:#f4f4f5; } .ds-nav-solid { margin-left:8px; font-size:14px; font-weight:600; color:#fff; background:#18181b; padding:6px 14px; border-radius:8px; text-decoration:none; } .ds-nav-solid:hover { background:#3f3f46; }"
+    },
+    {
+      "name": "Ruled List",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Parallel facts (themes, stats) under a hairline, no cards, no numbers.",
+      "html": "<dl class=\"ds-ruled\"><div><dt>87</dt><dd>artículos publicados</dd></div><div><dt>62</dt><dd>lecciones en egghead.io</dd></div><div><dt>72</dt><dd>episodios del podcast</dd></div></dl>",
+      "css": ".ds-ruled { font-family: Poppins, sans-serif; display:grid; grid-template-columns:repeat(3,1fr); gap:40px; margin:0; } .ds-ruled > div { border-top:1px solid #d4d4d8; padding-top:20px; } .ds-ruled dt { font-size:48px; font-weight:900; letter-spacing:-0.025em; font-variant-numeric:tabular-nums; color:#09090b; } .ds-ruled dd { margin:8px 0 0; color:#52525b; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Precision Studio",
+    "overview": "The Precision Studio balances a warm-technical personal archive with senior engineering discipline. Built dark-first on Obsidian Ink canvases with high-contrast Electric Cyan signals, the system removes visual ornament so long-form bilingual prose, code snippets, podcasts, and editorial photography command full attention.\n\nSurface layering stays refined and restrained: quiet hairline borders define cards and controls at rest, reserving frosted glass and minimal ambient cyan elevation for the sticky navigation bar and primary actions. Every choice exists to make technical reading comfortable and to signal craft to developers, clients, and hiring teams alike.",
+    "keyCharacteristics": [
+      "Dark-first clarity: Deep Obsidian Ink canvases paired with crisp white headings and muted zinc metadata.",
+      "Surgical cyan signal: Electric Cyan marks the page's one primary action, plus prose links and inline code inside articles. Filters, badges, nav and footer stay neutral.",
+      "Unified chrome: Navigation and footer merge into the page canvas via subtle transparency and hairline dividers rather than opaque gray bands.",
+      "Clean code-prose separation: Poppins drives all UI and article prose while monospace faces stay reserved for code blocks, inline code, and literal slugs.",
+      "One authored moment: the home hero settles in on first paint; nothing else on the site animates on its own."
+    ],
+    "rules": [
+      {
+        "name": "The Unified Canvas Rule",
+        "body": "Top navigation and footer must inherit the page canvas (`#09090b` dark / `#ffffff` light) using transparency or glass blur plus subtle borders; never reintroduce detached opaque gray bars or the retired purple `#1D172E` wash.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cyan Discipline Rule",
+        "body": "Restrict brand color expression to Electric Cyan and Sky Blue; do not introduce competing violet, neon-pink, or multi-hue gradients.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Cyan Action Rule",
+        "body": "In any viewport, the only cyan fill is the page's primary action. Secondary actions are neutral underlined links; active filters and chips invert to solid ink (`#18181b` light / `#ffffff` dark).",
+        "section": "colors"
+      },
+      {
+        "name": "The Functional Monospace Rule",
+        "body": "Reserve `Fira Code` and `Anonymous Pro` strictly for code snippets, inline code, and literal URL slugs; keep article prose, labels, step numbers and interface controls in `Poppins`.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Eyebrow Rule",
+        "body": "A heading carries its own weight. No uppercase kicker above section headings; if a heading needs a label to make sense, rewrite the heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Real Sequence Rule",
+        "body": "Numbered markers (\"Paso 1\") only for content that is an actual sequence. Parallel items (themes, stats) use a ruled list: a `1px` top border and no number.",
+        "section": "typography"
+      },
+      {
+        "name": "The Quiet Rest Rule",
+        "body": "Cards and inputs carry almost zero shadow at rest; elevation and cyan border cues activate only on hover, focus, or primary action buttons.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do pair solid Electric Cyan (`#22d3ee`) fills with dark Obsidian Ink (`#09090b`) text to guarantee strong readability in both themes.",
+      "Do keep navigation and footer seamless with the body canvas (`#09090b` dark / `#ffffff` light) using transparency and `1px` hairline borders.",
+      "Do reserve `Fira Code` / `Anonymous Pro` exclusively for code blocks, inline code, and admin slug paths while keeping prose in `Poppins`.",
+      "Do keep cards quiet at rest; hover darkens the border one neutral step.",
+      "Do theme the browser surfaces from the palette: text selection in cyan at `28%`, caret and form accent in cyan, scrollbar in the neutral border tone.",
+      "Do give every pressable element press feedback (`scale(0.97)`, `160ms`) and gate hover motion to fine pointers."
+    ],
+    "donts": [
+      "Don't reintroduce the retired purple/eggplant (`#1D172E`) canvas or opaque gray header/footer bands.",
+      "Don't stack decorative neon glows, competing multi-hue gradients, or purple accents outside Electric Cyan and Sky Blue.",
+      "Don't render deprecated newsletter or sponsorship cards/widgets (`MicroBytes`, `Pricing`, `Sponsor`) inside pages or sidebars.",
+      "Don't use gradient text liberally on section headings or prose; keep emphasis in weight, scale, and crisp foreground contrast.",
+      "Don't put an uppercase or monospace label above a section heading (The No Eyebrow Rule).",
+      "Don't number items that are not a sequence, or present parallel facts as a row of identical cards; use the Ruled List.",
+      "Don't add entrance or scroll animations beyond the home hero's single moment.",
+      "Don't use cyan for nav links, filters, badges, chips or secondary actions (The One Cyan Action Rule)."
+    ]
+  }
+}

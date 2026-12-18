@@ -17,8 +17,7 @@
 />
 
 <section class="mx-auto max-w-3xl py-12 md:py-20">
-	<p class="eyebrow">Newsletter</p>
-	<h1 class="mt-3 text-4xl font-black tracking-tight text-zinc-900 dark:text-white md:text-5xl">
+	<h1 class="text-4xl font-black tracking-tight text-zinc-900 dark:text-white md:text-5xl">
 		Ingeniería AI-native, cada semana.
 	</h1>
 	<p class="mt-5 text-lg text-zinc-600 dark:text-zinc-300">
@@ -36,6 +35,6 @@
 
 	<div class="card mt-10">
 		<NewsletterForm source="/newsletter" />
-		<p class="mt-3 text-xs text-zinc-500">Sin spam. Te das de baja con un clic.</p>
+		<p class="mt-3 text-xs text-zinc-600 dark:text-zinc-400">Sin spam. Te das de baja con un clic.</p>
 	</div>
 </section>

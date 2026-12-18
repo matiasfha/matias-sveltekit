@@ -61,7 +61,7 @@ pre[class*="language-"] {
 :not(pre) > code[class*="language-"],
 pre[class*="language-"] {
 	color: white;
-	background: #011627;
+	background: #09090b; /* zinc-950, same surface as the scanner page blocks */
 }
 
 :not(pre) > code[class*="language-"] {
@@ -73,7 +73,7 @@ pre[class*="language-"] {
 .token.comment,
 .token.prolog,
 .token.cdata {
-	color: rgb(99, 119, 119);
+	color: #8a9b9b; /* 6.9:1 on #09090b (was #637777, 4.2:1) */
 	font-style: italic;
 }
 

@@ -12,7 +12,7 @@
 />
 
 <section class="mx-auto max-w-2xl py-24 text-center">
-	<p class="font-mono text-sm text-cyan-700 dark:text-cyan-400">{page.status}</p>
+	<p class="font-mono text-sm text-zinc-600 dark:text-zinc-400">{page.status}</p>
 	<h1 class="mt-3 text-3xl md:text-4xl font-semibold tracking-tight text-zinc-900 dark:text-white">
 		{notFound ? 'Esta página no existe' : 'Algo salió mal'}
 	</h1>
@@ -21,8 +21,8 @@
 			? 'Puede que el enlace esté roto o que el contenido se haya movido.'
 			: 'Ya quedó registrado. Intenta de nuevo en un momento.'}
 	</p>
-	<div class="mt-8 flex justify-center gap-3">
+	<div class="mt-8 flex items-center justify-center gap-6">
 		<a href="/" class="btn-primary">Ir al inicio</a>
-		<a href="/blog" class="btn-secondary">Leer el blog</a>
+		<a href="/blog" class="link-quiet">Leer el blog</a>
 	</div>
 </section>

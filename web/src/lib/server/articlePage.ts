@@ -35,7 +35,9 @@ export async function loadArticlePage(article: Article) {
 			banner: articles.banner,
 			lang: articles.lang,
 			readingTime: articles.readingTime,
-			publishedAt: articles.publishedAt
+			publishedAt: articles.publishedAt,
+			tags: articles.tags,
+			youtubeUrl: articles.youtubeUrl
 		})
 		.from(articles)
 		.where(

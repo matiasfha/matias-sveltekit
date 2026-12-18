@@ -15,9 +15,20 @@ export const SOCIAL = {
 	youtube: 'https://youtube.com/@matiasfha'
 };
 
+// Café con Tech is archived (no new episodes) and cafecon.tech was lost; episodes stay on Spotify.
+export const PODCAST_URL = 'https://podcasters.spotify.com/pod/show/cafecontech';
+
+// Home hero strip + "Quién soy" on /trabaja-conmigo. Copy from the site improvement plan (2026-12-18).
 export const CREDENTIALS = [
-	'17 años en software de producción',
-	'Instructor en egghead.io',
-	'Autor en Escuela Frontend',
-	'Host de Café con Tech y Control Remoto'
+	'Casi dos décadas en software de producción',
+	'Equipos en EE.UU.: Mozio, Modus Create, Clevertech, Gun.io y WillDom',
+	'Lideré equipos en Mozio y Modus Create',
+	'Instructor en egghead.io · Creador de Café con Tech'
 ];
+
+// Numbers for the home stats block; null hides the stat.
+// Checked 2026-12-18: egghead API (published_lessons) and the Café con Tech RSS feed (items).
+export const STATS = {
+	eggheadLessons: 62 as number | null,
+	podcastEpisodes: 72 as number | null
+};

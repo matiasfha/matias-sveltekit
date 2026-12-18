@@ -13,8 +13,7 @@
 />
 
 <section class="max-w-3xl py-12 md:py-16">
-	<p class="eyebrow">Cursos publicados</p>
-	<h1 class="mt-3 text-4xl font-black tracking-tight text-zinc-900 dark:text-white md:text-5xl">
+	<h1 class="text-4xl font-black tracking-tight text-zinc-900 dark:text-white md:text-5xl">
 		Enseñar es parte de cómo trabajo.
 	</h1>
 	<p class="mt-5 text-lg text-zinc-600 dark:text-zinc-300">
@@ -31,7 +30,7 @@
 					href={`${course.url}?af=4cexzz`}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200/80 bg-zinc-50/50 transition hover:border-cyan-500/40 hover:shadow-xl hover:shadow-cyan-500/5 dark:border-zinc-800/80 dark:bg-zinc-900/50"
+					class="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200/80 bg-zinc-50/50 transition hover:border-zinc-300 hover:shadow-lg dark:hover:border-zinc-700 dark:border-zinc-800/80 dark:bg-zinc-900/50"
 				>
 					<img
 						src={course.image}
@@ -42,14 +41,14 @@
 						class="aspect-[2/1] w-full bg-zinc-100 object-cover dark:bg-zinc-900"
 					/>
 					<div class="flex flex-1 flex-col gap-2 p-6">
-						<p class="text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
+						<p class="eyebrow">
 							{course.type?.[0] ?? 'Curso'}
 						</p>
-						<h2 class="text-lg font-bold leading-snug text-zinc-900 group-hover:text-cyan-600 dark:text-white dark:group-hover:text-cyan-400">
+						<h2 class="text-lg font-bold leading-snug text-zinc-900 group-hover:underline dark:text-white">
 							{course.title}
 						</h2>
 						{#if course.description}
-							<p class="line-clamp-3 text-sm text-zinc-600 dark:text-zinc-400">{course.description}</p>
+							<p class="clamp-3 text-sm text-zinc-600 dark:text-zinc-400">{course.description}</p>
 						{/if}
 					</div>
 				</a>

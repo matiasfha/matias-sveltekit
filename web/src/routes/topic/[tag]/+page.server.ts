@@ -1,51 +1,41 @@
 import type { PageServerLoad } from './$types';
-import getPosts from '$lib/api/getPosts';
-import { Courses } from '$lib/api/getEggheadCourses';
+import { db, articles, isPublic } from '$lib/server/db/index.js';
+import { desc } from 'drizzle-orm';
+import getExternalArticles from '$lib/api/getAllExternalArticles';
 
-import { client, builder } from '$lib/utils/sanityClient';
-import { Articles } from '$lib/api/getAllExternalArticles';
+// Old topic URLs keep working: articles from the DB with this tag, plus guest articles.
+export const load: PageServerLoad = async ({ params }) => {
+	const tag = params.tag.toLowerCase();
 
-async function getCourses(lang: string, tag: string) {
-	const courses = await client
-		.fetch(
-			`*[_type == "egghead-courses" && language match "${lang}" && category match "${tag}"] | order(updated_at desc)
-		{image, title, category, language, updated_at, type, featured, url, description}
-		`
-		)
-		.then((result) => {
-			return Courses.parse(result);
-		});
-	return courses.map((item) => ({ ...item, image: builder.image(item.image).url() }));
-}
+	const rows = await db
+		.select({
+			slug: articles.slug,
+			title: articles.title,
+			description: articles.description,
+			tags: articles.tags,
+			lang: articles.lang,
+			publishedAt: articles.publishedAt,
+			youtubeUrl: articles.youtubeUrl
+		})
+		.from(articles)
+		.where(isPublic())
+		.orderBy(desc(articles.publishedAt));
 
-async function getArticles(lang: string, tag: string) {
-	const query = `*[_type == "external-articles" && category match '${tag}' && language match "${lang}"] | order(_createdAt desc){
-		url, title, image, published_at, tag, featured, description
-	}`;
-	const articles = await client.fetch(query).then((result) => {
-		return Articles.parse(result);
-	});
-	return articles.map((item) => {
-		return {
-			...item,
-			image: builder.image(item.image).url()
-		};
-	});
-}
+	const posts = rows
+		.map((a) => {
+			let tags: string[] = [];
+			try {
+				tags = JSON.parse(a.tags || '[]');
+			} catch {
+				tags = [];
+			}
+			return { ...a, tags };
+		})
+		.filter((a) => a.tags.some((t) => t.trim().toLowerCase() === tag));
 
-export const load: PageServerLoad = async ({ params, cookies }) => {
-	const lang = cookies.get('lang') ?? 'en';
-	const { tag } = params;
-	const postsP = getPosts(lang);
-	const coursesP = getCourses(lang, tag);
-	const articlesP = getArticles(lang, tag);
-	const [posts, courses, articles] = await Promise.all([postsP, coursesP, articlesP]);
+	const guest = (await getExternalArticles()).filter((a) => a.tag?.toLowerCase() === tag);
 
-	return {
-		posts: posts.filter((item) => item.tag?.toLowerCase() === tag),
-		courses,
-		articles
-	};
+	return { tag: params.tag, posts, guest };
 };
 
 export const config = {

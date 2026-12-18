@@ -14,7 +14,8 @@ export const load: PageServerLoad = async () => {
 			lang: articles.lang,
 			publishedAt: articles.publishedAt,
 			readingTime: articles.readingTime,
-			featured: articles.featured
+			featured: articles.featured,
+			youtubeUrl: articles.youtubeUrl
 		})
 		.from(articles)
 		.where(isPublic())

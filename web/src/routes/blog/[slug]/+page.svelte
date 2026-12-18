@@ -8,15 +8,43 @@
 		ArrowLeft,
 		Check,
 		BookOpen,
-		MessageSquare,
-		ExternalLink
+		MessageSquare
 	} from 'lucide-svelte';
 
 	import YouTubeEmbed from '$components/YouTubeEmbed.svelte';
+	import Callout from '$components/Callout.svelte';
+	import ArticleCard from '$components/ArticleCard.svelte';
+	import NewsletterBox from '$components/NewsletterBox.svelte';
+	import { page } from '$app/state';
+	import { BOOKING_URL, CONTACT_EMAIL, PODCAST_URL } from '$lib/site';
 
-	let { data } = $props<{ data: PageData }>();
+	const firstTag = (tags: string | string[] | null) => {
+		if (Array.isArray(tags)) return tags[0] ?? null;
+		try {
+			return JSON.parse(tags || '[]')[0] ?? null;
+		} catch {
+			return null;
+		}
+	};
+
+	let { data }: { data: PageData } = $props();
 
 	let copied = $state(false);
+
+	// Old posts carry 20+ SEO tags; the header shows the first three distinct ones.
+	const headerTags = $derived.by(() => {
+		const seen = new Set<string>();
+		return data.article.tags.filter((t) => {
+			const k = t.trim().toLowerCase();
+			if (!k || seen.has(k)) return false;
+			seen.add(k);
+			return true;
+		}).slice(0, 3);
+	});
+
+	const questionMailto = $derived(
+		`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Pregunta: ${data.article.title}`)}`
+	);
 
 	function formatDate(iso: string) {
 		try {
@@ -72,66 +100,46 @@
 
 <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 md:py-12">
 	<!-- Navigation & Breadcrumbs -->
-	<nav class="flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400 mb-8">
+	<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 mb-8">
 		<a
 			href="/blog"
-			class="inline-flex items-center gap-1.5 hover:text-cyan-600 dark:hover:text-cyan-400 transition"
+			class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap hover:text-zinc-950 dark:hover:text-white transition-colors"
 		>
-			<ArrowLeft class="w-4 h-4" />
+			<ArrowLeft class="w-4 h-4" aria-hidden="true" />
 			<span>{data.article.lang === 'es' ? 'Volver al Blog' : 'Back to Blog'}</span>
 		</a>
-		<span>/</span>
-		<span class="truncate max-w-xs md:max-w-md text-zinc-700 dark:text-zinc-300 font-medium">
+		<span class="hidden sm:inline" aria-hidden="true">/</span>
+		<span class="hidden sm:inline truncate max-w-xs md:max-w-md text-zinc-700 dark:text-zinc-300 font-medium" aria-current="page">
 			{data.article.title}
 		</span>
 	</nav>
 
 	<!-- Bilingual Translation Notice Banner -->
 	{#if data.translation}
-		<aside
-			class="mb-8 p-4 rounded-2xl bg-gradient-to-r from-cyan-500/10 via-sky-500/10 to-blue-500/10 border border-cyan-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm"
-		>
-			<div class="flex items-center gap-3">
-				<div class="p-2 rounded-xl bg-cyan-500/20 text-cyan-600 dark:text-cyan-400">
-					<Globe class="w-5 h-5" />
-				</div>
-				<p class="text-sm text-zinc-800 dark:text-zinc-200">
-					{#if data.article.lang === 'es'}
-						Este artículo también está disponible en <strong>Inglés</strong>:
-					{:else}
-						This article is also available in <strong>Spanish</strong>:
-					{/if}
-					<span class="font-medium text-cyan-600 dark:text-cyan-400 ml-1">
-						"{data.translation.title}"
-					</span>
-				</p>
-			</div>
-			<a
-				href={`/blog/${data.translation.slug}`}
-				class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-cyan-400 hover:bg-cyan-300 text-zinc-950 transition shadow-sm whitespace-nowrap"
+		<div class="mb-8">
+			<Callout
+				action={{
+					href: `/blog/${data.translation.slug}`,
+					label: data.article.lang === 'es' ? 'Read in English' : 'Leer en español'
+				}}
 			>
-				<span>{data.article.lang === 'es' ? 'Read in English' : 'Leer en Español'}</span>
-				<ExternalLink class="w-3.5 h-3.5" />
-			</a>
-		</aside>
+				<p class="flex items-center gap-2">
+					<Globe class="h-4 w-4 shrink-0" aria-hidden="true" />
+					{data.article.lang === 'es' ? 'También en inglés:' : 'Also in Spanish:'}
+					<span class="font-medium">"{data.translation.title}"</span>
+				</p>
+			</Callout>
+		</div>
 	{/if}
 
 	<!-- Article Header -->
 	<header class="space-y-6 pb-8 border-b border-zinc-200 dark:border-zinc-800">
 		<div class="flex flex-wrap items-center gap-2">
 			<!-- Language Badge -->
-			<span
-				class="px-2.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-cyan-100 dark:bg-cyan-950/80 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20"
-			>
-				{data.article.lang === 'es' ? '🇪🇸 Español' : '🇬🇧 English'}
-			</span>
+			<span class="badge py-1.5">{data.article.lang === 'es' ? 'Español' : 'English'}</span>
 
-			{#each data.article.tags as tag}
-				<span
-					class="px-2.5 py-1 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 border border-zinc-200/60 dark:border-zinc-700/60"
-				>
-					#{tag}
-				</span>
+			{#each headerTags as tag}
+				<a href="/topic/{encodeURIComponent(tag.trim().toLowerCase())}" class="badge py-1.5 font-medium hover:border-zinc-400 dark:hover:border-zinc-500">#{tag}</a>
 			{/each}
 		</div>
 
@@ -154,8 +162,10 @@
 			<div class="flex items-center gap-3">
 				<img
 					src="https://res.cloudinary.com/matiasfha/image/fetch/f_auto,q_auto,c_fit/https://matiashernandez.dev/me-optimized.png"
-					alt="Matías Hernández"
-					class="w-11 h-11 rounded-full ring-2 ring-cyan-500/30 object-cover"
+					alt=""
+					width="44"
+					height="44"
+					class="w-11 h-11 rounded-full ring-1 ring-zinc-200 dark:ring-zinc-800 object-cover"
 				/>
 				<div>
 					<div class="font-bold text-zinc-900 dark:text-white">Matías Hernández</div>
@@ -179,15 +189,15 @@
 			<div class="flex items-center gap-2">
 				<button
 					onclick={copyUrl}
-					class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 transition"
-					title="Copy link"
+					class="inline-flex h-11 items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 transition"
+					aria-live="polite"
 				>
 					{#if copied}
 						<Check class="w-3.5 h-3.5 text-emerald-500" />
-						<span class="text-emerald-500">Copied!</span>
+						<span class="text-emerald-600 dark:text-emerald-400">{data.article.lang === 'es' ? '¡Copiado!' : 'Copied!'}</span>
 					{:else}
 						<Share2 class="w-3.5 h-3.5" />
-						<span>Copy</span>
+						<span>{data.article.lang === 'es' ? 'Copiar enlace' : 'Copy link'}</span>
 					{/if}
 				</button>
 
@@ -195,7 +205,7 @@
 					href={twitterShareUrl}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-[#1d9bf0]/10 hover:text-[#1d9bf0] text-zinc-600 dark:text-zinc-300 transition"
+					class="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-[#1d9bf0]/10 hover:text-[#1d9bf0] text-zinc-600 dark:text-zinc-300 transition"
 					aria-label="Share on X / Twitter"
 				>
 					<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -209,7 +219,7 @@
 					href={linkedinShareUrl}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-[#0077b5]/10 hover:text-[#0077b5] text-zinc-600 dark:text-zinc-300 transition"
+					class="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-[#0077b5]/10 hover:text-[#0077b5] text-zinc-600 dark:text-zinc-300 transition"
 					aria-label="Share on LinkedIn"
 				>
 					<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -224,11 +234,11 @@
 		<!-- Featured Banner Image -->
 		{#if data.article.banner}
 			<div
-				class="relative w-full aspect-video rounded-3xl overflow-hidden shadow-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-900 mt-6"
+				class="relative w-full aspect-video rounded-3xl overflow-hidden border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-900 mt-6"
 			>
 				<img
 					src={data.article.banner}
-					alt={data.article.title}
+					alt=""
 					class="w-full h-full object-cover"
 				/>
 			</div>
@@ -247,15 +257,20 @@
 
 			<!-- Body Rendered HTML with Prose Styling -->
 			<article
-				class="prose prose-zinc dark:prose-invert prose-lg max-w-none
-				prose-headings:font-black prose-headings:tracking-tight prose-headings:text-zinc-900 dark:prose-headings:text-white
-				prose-a:text-cyan-600 dark:prose-a:text-cyan-400 prose-a:font-semibold hover:prose-a:underline
-				prose-code:text-cyan-600 dark:prose-code:text-cyan-300 prose-code:font-mono prose-code:text-sm
-				prose-pre:bg-zinc-950 prose-pre:border prose-pre:border-zinc-800 prose-pre:rounded-2xl
-				prose-img:rounded-2xl prose-img:shadow-lg"
+				class="prose prose-zinc dark:prose-invert prose-lg max-w-[70ch]
+				prose-headings:font-black prose-headings:tracking-tight prose-headings:text-zinc-900 dark:prose-headings:text-white dark:prose-strong:text-white
+				prose-h2:mt-16 prose-h3:mt-12
+				prose-a:text-cyan-700 dark:prose-a:text-cyan-400 prose-a:font-semibold prose-a:underline prose-a:decoration-1 prose-a:underline-offset-4
+				prose-code:text-cyan-700 dark:prose-code:text-cyan-300 prose-code:font-mono prose-code:text-[0.85em]
+				prose-pre:bg-zinc-950 prose-pre:border prose-pre:border-zinc-800 prose-pre:rounded-xl prose-pre:text-sm prose-pre:leading-relaxed
+				prose-img:rounded-2xl"
 			>
 				{@html data.html}
 			</article>
+
+			{#if page.data.newsletterEnabled}
+				<div class="mt-16"><NewsletterBox /></div>
+			{/if}
 
 			<!-- Post-Article Community & Support -->
 			<section
@@ -267,8 +282,11 @@
 				>
 					<img
 						src="https://res.cloudinary.com/matiasfha/image/fetch/f_auto,q_auto,c_fit/https://matiashernandez.dev/me-optimized.png"
-						alt="Matías Hernández"
-						class="w-14 h-14 rounded-2xl object-cover ring-2 ring-cyan-500/30 flex-shrink-0"
+						alt=""
+						width="56"
+						height="56"
+						loading="lazy"
+						class="w-14 h-14 rounded-2xl object-cover ring-1 ring-zinc-200 dark:ring-zinc-800 flex-shrink-0"
 					/>
 					<div class="space-y-2">
 						<div class="font-extrabold text-base text-zinc-900 dark:text-white">
@@ -276,23 +294,43 @@
 						</div>
 						<p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
 							{data.article.lang === 'es'
-								? 'Ayudo a equipos de software en LatAm a trabajar con agentes de IA con proceso y métricas. 17 años en software de producción, instructor en egghead.io.'
-								: 'I help software teams in LatAm ship with AI agents, with process and metrics. 17 years in production software, egghead.io instructor.'}
-							<a href="/trabaja-conmigo" class="font-semibold text-cyan-700 hover:underline dark:text-cyan-400">
+								? 'Ayudo a equipos de software en LatAm a trabajar con agentes de IA con proceso y métricas. Casi dos décadas en software de producción, instructor en egghead.io.'
+								: 'I help software teams in LatAm ship with AI agents, with process and metrics. Almost two decades in production software, egghead.io instructor.'}
+							<a href="/trabaja-conmigo" class="link-quiet">
 								{data.article.lang === 'es' ? 'Trabaja conmigo →' : 'Work with me →'}
 							</a>
 						</p>
-						<div class="flex items-center gap-4 text-xs font-semibold text-cyan-600 dark:text-cyan-400 pt-1">
-							<a href="https://twitter.com/matiasfha" target="_blank" rel="noopener noreferrer" class="hover:underline">
-								Twitter @matiasfha
+						<div class="flex items-center gap-4 text-xs font-semibold text-zinc-700 dark:text-zinc-300 pt-1">
+							<a href="https://x.com/matiasfha" target="_blank" rel="noopener noreferrer" class="hover:underline">
+								X @matiasfha
 							</a>
 							<a href="https://github.com/matiasfha" target="_blank" rel="noopener noreferrer" class="hover:underline">
 								GitHub
 							</a>
-							<a href="https://www.cafecon.tech" target="_blank" rel="noopener noreferrer" class="hover:underline">
+							<a href={PODCAST_URL} target="_blank" rel="noopener noreferrer" class="hover:underline">
 								Café con Tech
 							</a>
 						</div>
+					</div>
+				</div>
+
+				<!-- Question about the article: start a conversation -->
+				<div class="space-y-2">
+					<h2 class="text-lg font-black text-zinc-900 dark:text-white tracking-tight">
+						{data.article.lang === 'es' ? '¿Tienes una pregunta sobre este artículo?' : 'Have a question about this article?'}
+					</h2>
+					<p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+						{data.article.lang === 'es'
+							? 'Escríbeme y te respondo. Si es sobre cómo aplicarlo en tu equipo, también podemos verlo en una revisión gratuita de 30 minutos.'
+							: 'Email me and I will reply. If it is about applying it in your team, we can also cover it in a free 30-minute review.'}
+					</p>
+					<div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1">
+						<a href={questionMailto} class="link-quiet">
+							{data.article.lang === 'es' ? 'Escríbeme →' : 'Email me →'}
+						</a>
+						<a href={BOOKING_URL} class="link-quiet">
+							{data.article.lang === 'es' ? 'Agenda una revisión' : 'Book a review'}
+						</a>
 					</div>
 				</div>
 			</section>
@@ -300,37 +338,21 @@
 			<!-- Related Articles Section -->
 			{#if data.relatedArticles.length > 0}
 				<section class="mt-16 pt-8 border-t border-zinc-200 dark:border-zinc-800">
-					<h3 class="text-xl font-black text-zinc-900 dark:text-white tracking-tight mb-6">
-						{data.article.lang === 'es' ? 'Artículos Relacionados' : 'Related Articles'}
-					</h3>
+					<h2 class="text-xl font-black text-zinc-900 dark:text-white tracking-tight mb-6">
+						{data.article.lang === 'es' ? 'Artículos relacionados' : 'Related articles'}
+					</h2>
 
-					<div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-						{#each data.relatedArticles as related}
-							<a
-								href={`/blog/${related.slug}`}
-								class="group p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/80 dark:border-zinc-800 hover:border-cyan-500/40 transition flex flex-col justify-between hover:shadow-lg hover:shadow-cyan-500/5"
-							>
-								<div class="space-y-2">
-									{#if related.banner}
-										<div class="aspect-video w-full rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-800 mb-2">
-											<img
-												src={related.banner}
-												alt={related.title}
-												class="w-full h-full object-cover group-hover:scale-105 transition-transform"
-											/>
-										</div>
-									{/if}
-									<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">
-										{related.lang.toUpperCase()}
-									</span>
-									<h4 class="text-sm font-bold text-zinc-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors line-clamp-2">
-										{related.title}
-									</h4>
-								</div>
-								<span class="text-xs text-zinc-500 dark:text-zinc-400 mt-4 block">
-									{formatDate(related.publishedAt)}
-								</span>
-							</a>
+					<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+						{#each data.relatedArticles as related (related.slug)}
+							<ArticleCard
+								href="/blog/{related.slug}"
+								title={related.title}
+								summary={related.description}
+								date={related.publishedAt}
+								badge={firstTag(related.tags)}
+								hasVideo={!!related.youtubeUrl}
+								lang={related.lang}
+							/>
 						{/each}
 					</div>
 				</section>
@@ -346,15 +368,15 @@
 						class="p-6 rounded-3xl bg-zinc-50/80 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800 backdrop-blur-sm shadow-sm"
 					>
 						<div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-white mb-4">
-							<BookOpen class="w-4 h-4 text-cyan-500" />
+							<BookOpen class="w-4 h-4" aria-hidden="true" />
 							<span>{data.article.lang === 'es' ? 'En esta página' : 'On this page'}</span>
 						</div>
 
-						<nav class="space-y-2 text-sm max-h-[calc(100vh-250px)] overflow-y-auto pr-1">
+						<nav aria-label={data.article.lang === 'es' ? 'En esta página' : 'On this page'} class="space-y-2 text-sm max-h-[calc(100vh-250px)] overflow-y-auto pr-1">
 							{#each data.toc as item}
 								<a
 									href={`#${item.id}`}
-									class={`block text-zinc-600 dark:text-zinc-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors leading-snug ${
+									class={`block text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors leading-snug ${
 										item.depth === 2 ? 'pl-2 text-xs font-medium' : item.depth === 3 ? 'pl-4 text-xs opacity-80' : 'font-semibold'
 									}`}
 								>

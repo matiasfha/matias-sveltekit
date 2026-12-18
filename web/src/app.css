@@ -109,15 +109,100 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+	/* Visible keyboard focus everywhere, even where a component sets focus:outline-none. */
+	:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+		outline: 2px solid #0891b2 !important;
+		outline-offset: 2px !important;
+	}
+	.dark :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+		outline-color: #22d3ee !important;
+	}
+
+	/* Browser surfaces carry the palette too. */
+	:root {
+		--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+		accent-color: #0891b2;
+		caret-color: #0891b2;
+		scrollbar-color: #d4d4d8 transparent;
+	}
+	.dark {
+		accent-color: #22d3ee;
+		caret-color: #22d3ee;
+		scrollbar-color: #3f3f46 transparent;
+	}
+	::selection {
+		background: rgba(34, 211, 238, 0.28);
+		color: inherit;
+	}
+}
+
 @layer components {
+	/* Cyan is reserved for the page's primary action. Cyan-400 + zinc-950 text = 11:1. */
 	.btn-primary {
-		@apply inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-400 px-6 py-3 font-bold text-zinc-950 shadow-lg shadow-cyan-500/25 transition hover:-translate-y-0.5 hover:bg-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950;
+		@apply inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-400 px-6 py-3 font-bold text-zinc-950 shadow-lg shadow-cyan-500/25 hover:bg-cyan-300;
 	}
 	.btn-secondary {
-		@apply inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-zinc-100 px-6 py-3 font-medium text-zinc-800 transition hover:-translate-y-0.5 hover:border-cyan-500/40 hover:bg-zinc-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:bg-zinc-900;
+		@apply inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-zinc-100 px-6 py-3 font-medium text-zinc-800 hover:border-zinc-300 hover:bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:bg-zinc-900;
 	}
+	/* Press feedback everywhere; the lift only for a real pointer (touch fires false hovers). */
+	.btn-primary,
+	.btn-secondary {
+		transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+	}
+	.btn-primary:active,
+	.btn-secondary:active {
+		transform: scale(0.97);
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.btn-primary:hover:not(:active),
+		.btn-secondary:hover:not(:active) {
+			transform: translateY(-2px);
+		}
+	}
+	/* The site's one authored moment: the home hero settles in on first paint. */
+	.rise {
+		animation: rise 700ms var(--ease-out) both;
+		animation-delay: calc(var(--i, 0) * 70ms);
+	}
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(14px);
+			filter: blur(4px);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.rise {
+			animation: fade 300ms ease both;
+			animation-delay: 0ms;
+		}
+		.btn-primary,
+		.btn-secondary {
+			transition: background-color 150ms ease;
+		}
+		.btn-primary:active,
+		.btn-secondary:active,
+		.btn-primary:hover,
+		.btn-secondary:hover {
+			transform: none !important;
+		}
+	}
+	@keyframes fade {
+		from {
+			opacity: 0;
+		}
+	}
+	/* The one quiet secondary link next to a primary button. Neutral, underlined. */
+	.link-quiet {
+		@apply inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-700 underline decoration-zinc-300 underline-offset-4 transition hover:text-zinc-950 hover:decoration-zinc-950 dark:text-zinc-300 dark:decoration-zinc-600 dark:hover:text-white dark:hover:decoration-white;
+	}
+	/* Meta line above a heading, only when it carries facts (date, status, series). Not a section label. */
 	.eyebrow {
-		@apply font-mono text-xs font-medium uppercase tracking-wider text-cyan-700 dark:text-cyan-400;
+		@apply text-sm font-medium text-zinc-600 dark:text-zinc-400;
+	}
+	.badge {
+		@apply inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-white px-2.5 py-0.5 text-xs font-semibold text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300;
 	}
 	.section {
 		@apply border-t border-zinc-200/60 py-16 dark:border-zinc-800/60;
@@ -128,9 +213,31 @@
 	.card {
 		@apply rounded-2xl border border-zinc-200/80 bg-zinc-50/50 p-6 transition dark:border-zinc-800/80 dark:bg-zinc-900/50;
 	}
+	/* Terminal-style block: the scanner page and article code blocks share it. */
+	.code-surface {
+		@apply overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-950 p-5 font-mono text-sm leading-relaxed text-zinc-300;
+	}
 }
 
 @layer utilities {
+	/* Tailwind 3.1 has no line-clamp without the plugin. */
+	.clamp-1,
+	.clamp-2,
+	.clamp-3 {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+	.clamp-1 {
+		-webkit-line-clamp: 1;
+	}
+	.clamp-2 {
+		-webkit-line-clamp: 2;
+	}
+	.clamp-3 {
+		-webkit-line-clamp: 3;
+	}
+
 	.underlined {
 		position: relative;
 		text-decoration: none;

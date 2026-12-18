@@ -13,14 +13,14 @@
 			</p>
 			<a href="/escaner-ley-21719" class="btn-secondary">
 				Ver el escáner
-				<ArrowRight class="h-4 w-4" />
+				<ArrowRight class="h-4 w-4" aria-hidden="true" />
 			</a>
 		</div>
-		<pre class="overflow-x-auto rounded-xl bg-zinc-950 p-5 font-mono text-sm leading-relaxed text-zinc-300"><code><span class="text-zinc-500">$</span> npx datamap-cl scan
+		<pre class="code-surface" aria-label="Ejemplo de salida del escáner"><code><span class="text-zinc-400">$</span> npx datamap-cl scan
 <span class="text-cyan-400">✓</span> 14 campos con datos personales
 <span class="text-cyan-400">✓</span> 3 datos sensibles (salud, RUT)
 <span class="text-amber-400">!</span> 2 servicios fuera de Chile
-<span class="text-zinc-500">→ reporte.md generado</span></code></pre>
+<span class="text-zinc-400">→ reporte.md generado</span></code></pre>
 	</div>
-	<p class="mt-3 text-xs text-zinc-500">Ejemplo ilustrativo. No es asesoría legal.</p>
+	<p class="mt-3 text-xs text-zinc-600 dark:text-zinc-400">Ejemplo ilustrativo. No es asesoría legal.</p>
 </section>

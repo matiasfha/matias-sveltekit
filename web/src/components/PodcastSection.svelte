@@ -44,7 +44,7 @@
 							</span>
 						</div>
 
-						<h3 class="text-2xl font-bold text-zinc-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+						<h3 class="text-2xl font-bold text-zinc-900 dark:text-white group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors">
 							{pod.title}
 						</h3>
 
@@ -57,7 +57,7 @@
 								href={pod.url}
 								target="_blank"
 								rel="noopener noreferrer"
-								class="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-600 dark:text-cyan-400 hover:underline"
+								class="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-700 dark:text-cyan-400 hover:underline"
 							>
 								Listen to show
 								<ExternalLink class="w-3.5 h-3.5" />

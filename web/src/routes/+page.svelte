@@ -5,6 +5,7 @@
 	import ThemesSection from '$components/ThemesSection.svelte';
 	import ScannerTeaser from '$components/ScannerTeaser.svelte';
 	import LatestArticlesSection from '$components/LatestArticlesSection.svelte';
+	import StatsSection from '$components/StatsSection.svelte';
 	import WorkWithMeTeaser from '$components/WorkWithMeTeaser.svelte';
 	import LatestVideoSection from '$components/LatestVideoSection.svelte';
 
@@ -34,4 +35,7 @@
 <ThemesSection />
 <LatestArticlesSection articles={data.articles} />
 <ScannerTeaser />
+{#if data.stats}
+	<StatsSection stats={data.stats} />
+{/if}
 <WorkWithMeTeaser />

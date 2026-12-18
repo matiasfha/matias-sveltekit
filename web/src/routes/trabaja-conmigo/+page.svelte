@@ -10,7 +10,7 @@
 		},
 		{
 			title: 'Diagnóstico de entrega con IA',
-			meta: 'CLP 500.000 · 1–2 semanas',
+			meta: 'Desde CLP 400.000 · 1–2 semanas',
 			text: 'Trabajo 2 horas con tu equipo, reviso su repositorio y su flujo de trabajo, y te entrego un informe escrito con un plan de 6 semanas.'
 		},
 		{
@@ -56,17 +56,16 @@
 />
 
 <section class="max-w-3xl py-12 md:py-16">
-	<p class="eyebrow">Trabaja conmigo</p>
-	<h1 class="mt-3 text-4xl font-black leading-[1.1] tracking-tight text-zinc-900 dark:text-white md:text-5xl">
+	<h1 class="text-4xl font-black leading-[1.1] tracking-tight text-zinc-900 dark:text-white md:text-5xl">
 		Tu equipo entregando con agentes, con métricas que lo demuestren.
 	</h1>
 	<p class="mt-5 text-lg text-zinc-600 dark:text-zinc-300">
 		La mayoría de los equipos ya usa IA, pero cada persona a su manera: sin flujo compartido, sin revisión
 		clara y sin forma de saber si de verdad entregan más. Te ayudo a convertir eso en un proceso.
 	</p>
-	<div class="mt-8 flex flex-wrap gap-3">
+	<div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
 		<a href={BOOKING_URL} class="btn-primary">Agenda una revisión gratuita</a>
-		<a href="#como-funciona" class="btn-secondary">Cómo funciona</a>
+		<a href="#como-funciona" class="link-quiet">Cómo funciona</a>
 	</div>
 </section>
 
@@ -75,9 +74,9 @@
 	<ol class="mt-10 grid gap-6 md:grid-cols-3">
 		{#each steps as step, i}
 			<li class="card">
-				<p class="font-mono text-sm text-cyan-700 dark:text-cyan-400">Paso {i + 1}</p>
+				<p class="text-sm font-semibold text-zinc-600 dark:text-zinc-400">Paso {i + 1}</p>
 				<h3 class="mt-3 text-xl font-bold text-zinc-900 dark:text-white">{step.title}</h3>
-				<p class="mt-1 text-sm font-medium text-zinc-500">{step.meta}</p>
+				<p class="mt-1 text-sm font-medium text-zinc-600 dark:text-zinc-400">{step.meta}</p>
 				<p class="mt-3 text-zinc-600 dark:text-zinc-400">{step.text}</p>
 			</li>
 		{/each}
@@ -105,10 +104,10 @@
 	<div class="space-y-3">
 		<h2 class="section-title">Quién soy</h2>
 		<p class="text-zinc-600 dark:text-zinc-400">
-			Soy Matías Hernández. Llevo 17 años construyendo software en producción y enseñando a otros
+			Soy Matías Hernández. Llevo casi dos décadas construyendo software en producción y enseñando a otros
 			desarrolladores en cursos, artículos y podcasts.
 		</p>
-		<a href="/about" class="text-sm font-semibold text-cyan-700 hover:text-cyan-500 dark:text-cyan-400">Más sobre mí →</a>
+		<a href="/about" class="link-quiet">Más sobre mí →</a>
 	</div>
 	<ul class="space-y-3">
 		{#each CREDENTIALS as item}
@@ -141,6 +140,6 @@
 	</p>
 	<div class="mt-6 flex flex-col items-center gap-3">
 		<a href={BOOKING_URL} class="btn-primary">Agenda una revisión gratuita</a>
-		<a href="mailto:{CONTACT_EMAIL}" class="text-sm text-zinc-500 hover:text-cyan-600">o escríbeme a {CONTACT_EMAIL}</a>
+		<a href="mailto:{CONTACT_EMAIL}" class="text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 hover:underline dark:hover:text-white">o escríbeme a {CONTACT_EMAIL}</a>
 	</div>
 </section>

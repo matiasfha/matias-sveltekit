@@ -44,7 +44,7 @@ module.exports = {
 								a: {
 									textDecoration: 'none',
 									whiteSpace: 'pre-wrap',
-									color: '#06b6d4'
+									color: '#0e7490' // cyan-700: 5.4:1 on white (AA)
 								},
 								hr: { borderColor: theme('colors.zinc.200') },
 								'strong, h1, h2, h3, h4, h5, h6': {
@@ -67,9 +67,11 @@ module.exports = {
 									padding: '4.5px 6px',
 									margin: '1px -1px',
 									borderRadius: '3px',
-									color: '#06b6d4',
+									color: '#0e7490',
 									fontStyle: 'normal'
 								},
+								'code::before': { content: 'none' },
+								'code::after': { content: 'none' },
 								th: {
 									color: theme('colors.zinc.900')
 								}
@@ -102,7 +104,7 @@ module.exports = {
 									color: theme('colors.zinc.900')
 								},
 								a: {
-									color: '#0891b2'
+									color: '#0e7490'
 								}
 							}
 						]
@@ -112,7 +114,6 @@ module.exports = {
 		}
 	},
 	plugins: [
-		require('@tailwindcss/aspect-ratio'),
 		require('@tailwindcss/typography'),
 	],
 }

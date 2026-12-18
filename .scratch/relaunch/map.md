@@ -13,7 +13,7 @@ Source of intent: business plan doc https://claude.ai/artifact/F9HT4SH4exocZSkxk
 - Design rules: root `DESIGN.md`. Product direction: root `PRODUCT.md`.
 
 ## Decisions so far
-- Spanish first; /trabaja-conmigo light (free 30-min review, only diagnosis priced CLP 500k); keep /uses and old courses; Kit for newsletter.
+- Spanish first; /trabaja-conmigo light (free 30-min review, only diagnosis priced "Desde CLP 400.000"); keep /uses and old courses; Kit for newsletter.
 - Backoffice: CodeMirror markdown + live preview, scheduling, Kit draft, YouTube field, preview links. Neon Postgres.
 - No IaC (free tiers, ~10 vars): use `.env.example` + checklist instead (issue 09).
 - Every page does one of two things: get a subscriber or start a consulting conversation. One main action per page, max two CTAs in view.
@@ -21,7 +21,7 @@ Source of intent: business plan doc https://claude.ai/artifact/F9HT4SH4exocZSkxk
 - Hosting: move Vercel → Cloudflare after launch polish (Vercel Hobby is non-commercial) (issue 08).
 
 ## Order
-1. Polish, pre-launch: 01 design, 02 copy, 03 booking, 07 archive, 11 Sobre mí, 10 post template, 12 blog, 13 trabaja conmigo, 17 SEO.
+1. Polish, pre-launch: 01 design, 03 booking, 07 archive, 11 Sobre mí, 10 post template, 12 blog, 13 trabaja conmigo, 17 SEO, 18 home stats + footer. (02 copy done.)
 2. Launch: 04 (blocked by 01, 02, 03, 07, 11).
 3. After launch: 16 privacy → 06 newsletter → 15 waitlists; 14 analytics; 05 Sentry; 09 .env.example.
 4. 08 Cloudflare.

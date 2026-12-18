@@ -38,8 +38,8 @@
 <button
 	type="button"
 	onclick={toggle}
-	aria-label="Toggle dark/light theme"
-	class="inline-flex items-center justify-center p-2 rounded-lg text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-500"
+	aria-label="Cambiar tema claro u oscuro"
+	class="inline-flex items-center justify-center p-2 rounded-lg text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors"
 >
 	{#if !mounted}
 		<span class="w-5 h-5 block"></span>

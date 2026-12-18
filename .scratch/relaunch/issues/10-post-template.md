@@ -10,3 +10,7 @@ Done: YouTube embed at top from `youtubeUrl`. Missing:
 - End of post: newsletter signup, then one related CTA (scanner, or Trabaja conmigo for team posts).
 - Per-post Open Graph image generated on the server.
 - Remove leftover Buy Me a Coffee in `web/src/components/PostLayout.svelte` and `components/mdx/BuymeaCoffee.svelte` usage if unused.
+
+## From kentcdodds.com review (2026-12-18)
+End-of-post order: author box (exists) → "¿Tienes una pregunta sobre este artículo?" → booking / email → one course or scanner card → 3 related posts (exists). Max two CTAs in view.
+Done (2026-12-18): question block after author box ("Escríbeme →" mailto with article title + "Agenda una revisión"). Course/scanner card still needs the `theme` field.

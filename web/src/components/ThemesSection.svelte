@@ -16,17 +16,13 @@
 </script>
 
 <section class="section">
-	<div class="mb-10 space-y-3">
-		<p class="eyebrow">De qué escribo</p>
-		<h2 class="section-title">Tres temas, todas las semanas</h2>
-	</div>
-	<div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-		{#each themes as theme, i}
-			<div class="card">
-				<p class="font-mono text-sm text-cyan-700 dark:text-cyan-400">0{i + 1}</p>
-				<h3 class="mt-3 text-xl font-bold text-zinc-900 dark:text-white">{theme.title}</h3>
-				<p class="mt-2 text-zinc-600 dark:text-zinc-400">{theme.text}</p>
+	<h2 class="section-title">Tres temas, todas las semanas</h2>
+	<dl class="mt-10 grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-3">
+		{#each themes as theme}
+			<div class="border-t border-zinc-300 pt-5 dark:border-zinc-700">
+				<dt class="text-xl font-bold text-zinc-900 dark:text-white">{theme.title}</dt>
+				<dd class="mt-2 text-zinc-600 dark:text-zinc-400">{theme.text}</dd>
 			</div>
 		{/each}
-	</div>
+	</dl>
 </section>

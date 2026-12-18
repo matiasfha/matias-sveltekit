@@ -1,6 +1,15 @@
 <script lang="ts">
 	import { CONTACT_EMAIL, SOCIAL } from '$lib/site';
 	import { page } from '$app/state';
+	import NewsletterBox from './NewsletterBox.svelte';
+
+	// Compact signup in the footer, except where the page itself is the signup (or private).
+	const showNewsletter = $derived(
+		page.data.newsletterEnabled &&
+			!page.error &&
+			!['/newsletter', '/escaner-ley-21719'].includes(page.url.pathname) &&
+			!page.url.pathname.startsWith('/admin')
+	);
 
 	const currentYear = new Date().getFullYear();
 
@@ -29,7 +38,7 @@
 				{ label: 'LinkedIn', href: SOCIAL.linkedin },
 				{ label: 'GitHub', href: SOCIAL.github },
 				{ label: 'YouTube', href: SOCIAL.youtube },
-				{ label: 'X', href: SOCIAL.x },
+				{ label: 'X (Twitter)', href: SOCIAL.x },
 				{ label: 'RSS', href: '/rss.xml' }
 			]
 		}
@@ -51,6 +60,9 @@
 					Ingeniería AI-native para equipos de software en LatAm. Escribo, enseño y ayudo a equipos a trabajar
 					con agentes en código de producción.
 				</p>
+				{#if showNewsletter}
+					<div class="max-w-sm pt-2"><NewsletterBox variant="compact" /></div>
+				{/if}
 			</div>
 
 			{#each columns as column}
@@ -58,7 +70,7 @@
 					<h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-900 dark:text-zinc-200">
 						{column.title}
 					</h3>
-					<ul class="space-y-2 text-sm">
+					<ul class="space-y-0.5 text-sm">
 						{#each column.links as link}
 							{@const external = link.href.startsWith('http')}
 							<li>
@@ -66,7 +78,7 @@
 									href={link.href}
 									target={external ? '_blank' : undefined}
 									rel={external ? 'noopener noreferrer' : undefined}
-									class="text-zinc-600 transition hover:text-cyan-600 dark:text-zinc-400 dark:hover:text-cyan-400"
+									class="inline-block py-1.5 text-zinc-600 transition hover:text-zinc-950 hover:underline dark:text-zinc-400 dark:hover:text-white"
 								>
 									{link.label}
 								</a>
@@ -77,7 +89,7 @@
 			{/each}
 		</div>
 
-		<div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-zinc-200/60 pt-8 text-xs text-zinc-500 dark:border-zinc-800/40 sm:flex-row">
+		<div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-zinc-200/60 pt-8 text-xs text-zinc-600 dark:border-zinc-800/40 dark:text-zinc-400 sm:flex-row">
 			<p>© {currentYear} Matías Hernández</p>
 			<p>Hecho con SvelteKit y agentes de IA, desde Talca, Chile.</p>
 		</div>
