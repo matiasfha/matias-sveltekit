@@ -1,7 +1,7 @@
 # Relaunch: map
 
 Branch `site-relaunch` (not pushed). Preview: https://matias-cqp92zvqe-matiasfhs-projects.vercel.app
-Source of intent: business plan doc https://claude.ai/artifact/F9HT4SH4exocZSkxkT4hLh ("Personal site" section).
+Source of intent: business plan doc https://claude.ai/artifact/F9HT4SH4exocZSkxkT4hLh ("Personal site" section) and the Site improvement plan https://claude.ai/artifact/BWg2bgMiQCVVfANPEsJrDX (features, design, content, checklist).
 
 ## Notes (facts a new session needs)
 - App in `web/`. SvelteKit 2 + Svelte 5, Tailwind 3.1, Drizzle on Neon (prod) / PGlite in `web/.pglite` (local, auto-migrates).
@@ -16,7 +16,12 @@ Source of intent: business plan doc https://claude.ai/artifact/F9HT4SH4exocZSkxk
 - Spanish first; /trabaja-conmigo light (free 30-min review, only diagnosis priced CLP 500k); keep /uses and old courses; Kit for newsletter.
 - Backoffice: CodeMirror markdown + live preview, scheduling, Kit draft, YouTube field, preview links. Neon Postgres.
 - No IaC (free tiers, ~10 vars): use `.env.example` + checklist instead (issue 09).
+- Every page does one of two things: get a subscriber or start a consulting conversation. One main action per page, max two CTAs in view.
+- Old content stays as an archive (English included); every existing URL keeps working.
 - Hosting: move Vercel → Cloudflare after launch polish (Vercel Hobby is non-commercial) (issue 08).
 
 ## Order
-Polish (01–03) → launch (04) → optional services (05–07, 09) → Cloudflare (08).
+1. Polish, pre-launch: 01 design, 02 copy, 03 booking, 07 archive, 11 Sobre mí, 10 post template, 12 blog, 13 trabaja conmigo, 17 SEO.
+2. Launch: 04 (blocked by 01, 02, 03, 07, 11).
+3. After launch: 16 privacy → 06 newsletter → 15 waitlists; 14 analytics; 05 Sentry; 09 .env.example.
+4. 08 Cloudflare.

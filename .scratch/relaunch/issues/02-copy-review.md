@@ -8,4 +8,4 @@ Owner: Matías
 - NDA FAQ answer in `trabaja-conmigo/+page.svelte`
 - Author bio in `web/src/routes/blog/[slug]/+page.svelte`
 - CLP 500k diagnosis price
-- Scanner page (`escaner-ley-21719`) and its illustrative output: real tool or coming soon?
+- Scanner page: real tool or waitlist (see 15)?
