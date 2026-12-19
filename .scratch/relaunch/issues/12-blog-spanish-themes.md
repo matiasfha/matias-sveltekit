@@ -17,4 +17,4 @@ Source: Site improvement plan https://claude.ai/artifact/BWg2bgMiQCVVfANPEsJrDX 
 - `/blog/archivo`: language tabs (no emoji flags) + top 8 tags with "Ver todos".
 - Cards: theme badge (falls back to first tag), date, "N min", video icon. Post header links its theme to `/blog?tema=…`; long-tail tags stay on posts.
 - Verified on the dev server with 3 posts temporarily set to current with themes (reverted).
-- Not checked visually (no screenshots this pass). Neon needs `pnpm db:migrate` for 0002.
+- Not checked visually (no screenshots this pass). Neon migrated 2026-12-19 (0002).
