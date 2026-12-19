@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { ActionData, PageData } from './$types.js';
-	import { Download, RefreshCw, CheckCircle, ArrowLeft, HardDrive, FileCode } from 'lucide-svelte';
+	import { Download, RefreshCw, CheckCircle, ArrowLeft, HardDrive } from 'lucide-svelte';
 
 	let { data, form } = $props<{ data: PageData; form: ActionData }>();
 	let isSyncing = $state(false);
@@ -62,7 +62,7 @@
 					Sync Articles to Git Workspace
 				</h3>
 				<p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-					Serializes all {data.articlesCount} articles from SQLite/Turso into YAML frontmatter + Markdown SVX files in your repository.
+					Serializes all {data.articlesCount} articles from the database into YAML frontmatter + Markdown SVX files in your repository.
 				</p>
 			</div>
 
@@ -76,29 +76,6 @@
 					<span>{isSyncing ? 'Syncing...' : 'Sync to Git Files'}</span>
 				</button>
 			</form>
-		</div>
-
-		<!-- CLI Command Info -->
-		<div
-			class="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 shadow-sm space-y-4 flex flex-col justify-between"
-		>
-			<div class="space-y-3">
-				<div
-					class="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center"
-				>
-					<FileCode class="w-6 h-6" />
-				</div>
-				<h3 class="text-lg font-bold text-zinc-900 dark:text-white">
-					CLI Terminal Export
-				</h3>
-				<p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-					You can also export posts anytime directly from terminal using your local pnpm script:
-				</p>
-			</div>
-
-			<div class="p-3.5 rounded-2xl bg-zinc-900 text-zinc-200 font-mono text-xs overflow-x-auto border border-zinc-800">
-				<code>pnpm export-posts</code>
-			</div>
 		</div>
 	</div>
 </div>

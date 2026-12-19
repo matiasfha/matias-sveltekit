@@ -35,9 +35,6 @@ importers:
       '@electric-sql/pglite':
         specifier: ^0.6.3
         version: 0.6.3
-      '@libsql/client':
-        specifier: ^0.18.0
-        version: 0.18.0
       '@octokit/rest':
         specifier: 18.12.0
         version: 18.12.0(encoding@0.1.13)
@@ -7544,10 +7541,12 @@ snapshots:
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
+    optional: true
 
   '@libsql/core@0.18.0':
     dependencies:
       js-base64: 3.9.6
+    optional: true
 
   '@libsql/darwin-arm64@0.5.29':
     optional: true
@@ -7562,6 +7561,7 @@ snapshots:
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
+    optional: true
 
   '@libsql/isomorphic-ws@0.1.5':
     dependencies:
@@ -7570,6 +7570,7 @@ snapshots:
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
+    optional: true
 
   '@libsql/linux-arm-gnueabihf@0.5.29':
     optional: true
@@ -7621,7 +7622,8 @@ snapshots:
       '@tybys/wasm-util': 0.10.5
     optional: true
 
-  '@neon-rs/load@0.0.4': {}
+  '@neon-rs/load@0.0.4':
+    optional: true
 
   '@netlify/open-api@2.63.1': {}
 
@@ -8317,6 +8319,7 @@ snapshots:
   '@types/ws@8.18.2':
     dependencies:
       '@types/node': 14.18.21
+    optional: true
 
   '@typescript-eslint/eslint-plugin@4.33.0(@typescript-eslint/parser@4.33.0(eslint@7.32.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(eslint@7.32.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)':
     dependencies:
@@ -9024,7 +9027,8 @@ snapshots:
 
   detect-indent@6.1.0: {}
 
-  detect-libc@2.0.2: {}
+  detect-libc@2.0.2:
+    optional: true
 
   detect-libc@2.1.2: {}
 
@@ -9869,7 +9873,8 @@ snapshots:
 
   jose@6.2.17: {}
 
-  js-base64@3.9.6: {}
+  js-base64@3.9.6:
+    optional: true
 
   js-tokens@4.0.0: {}
 
@@ -9967,6 +9972,7 @@ snapshots:
       '@libsql/linux-x64-gnu': 0.5.29
       '@libsql/linux-x64-musl': 0.5.29
       '@libsql/win32-x64-msvc': 0.5.29
+    optional: true
 
   lilconfig@2.1.0: {}
 
@@ -10875,7 +10881,8 @@ snapshots:
 
   progress@2.0.3: {}
 
-  promise-limit@2.7.0: {}
+  promise-limit@2.7.0:
+    optional: true
 
   property-information@6.5.0: {}
 
@@ -11848,7 +11855,8 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@8.23.0: {}
+  ws@8.23.0:
+    optional: true
 
   xml-js@1.6.11:
     dependencies:
