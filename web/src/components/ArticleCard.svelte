@@ -10,7 +10,8 @@
 		badge = null,
 		hasVideo = false,
 		banner = null,
-		lang = 'es'
+		lang = 'es',
+		readingTime = null
 	}: {
 		href: string;
 		title: string;
@@ -20,7 +21,11 @@
 		hasVideo?: boolean;
 		banner?: string | null;
 		lang?: string;
+		/** Stored as "5 min read"; shown as "5 min". */
+		readingTime?: string | null;
 	} = $props();
+
+	const minutes = $derived(readingTime?.match(/\d+/)?.[0] ?? null);
 
 	// Sanity banners are full-size PNGs (up to 4 MB); ask its CDN for a card-sized WebP.
 	const bannerSrc = $derived(
@@ -67,6 +72,7 @@
 		{/if}
 		<div class="mt-auto flex items-center gap-3 pt-2 text-xs text-zinc-600 dark:text-zinc-400">
 			{#if formatted}<time datetime={date}>{formatted}</time>{/if}
+			{#if minutes}<span>{minutes} min</span>{/if}
 			{#if hasVideo}
 				<span class="inline-flex items-center gap-1">
 					<Video class="h-3.5 w-3.5" aria-hidden="true" />

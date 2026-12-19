@@ -1,18 +1,5 @@
 <script lang="ts">
-	const themes = [
-		{
-			title: 'AI-native en producción',
-			text: 'Cómo trabajar con agentes en código real: flujos, CLAUDE.md, revisión, testing, evals y guardrails en CI.'
-		},
-		{
-			title: 'Fundamentos que importan más con IA',
-			text: 'React, TypeScript y arquitectura. Si un agente escribe el código, tú tienes que saber revisarlo.'
-		},
-		{
-			title: 'Construyendo en público',
-			text: 'El negocio, las herramientas y los errores, contados mientras pasan.'
-		}
-	];
+	import { THEMES as themes } from '$lib/site';
 </script>
 
 <section class="section">

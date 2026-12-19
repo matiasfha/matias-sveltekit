@@ -1,4 +1,5 @@
 import { fail } from '@sveltejs/kit';
+import { THEMES } from '$lib/site';
 import crypto from 'node:crypto';
 import { youtubeId } from '$lib/youtube';
 
@@ -33,6 +34,7 @@ export function parseArticleForm(data: FormData) {
 	const status = str('status') === 'published' ? 'published' : 'draft';
 	const lang = str('lang') === 'en' ? 'en' : 'es';
 	const era = str('era') === 'archivo' ? 'archivo' : 'actual';
+	const theme = THEMES.some((t) => t.slug === str('theme')) ? str('theme') : null;
 
 	return {
 		values: {
@@ -43,6 +45,7 @@ export function parseArticleForm(data: FormData) {
 			banner: str('banner') || null,
 			lang,
 			era,
+			theme,
 			status,
 			tags: JSON.stringify(
 				str('tags')

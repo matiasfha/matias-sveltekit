@@ -3,6 +3,7 @@
 	import ArticleCard from './ArticleCard.svelte';
 	import NewsletterBox from './NewsletterBox.svelte';
 	import { page } from '$app/state';
+	import { themeTitle } from '$lib/site';
 
 	interface Article {
 		slug: string;
@@ -11,6 +12,8 @@
 		banner: string | null;
 		tags: string[];
 		lang: string;
+		theme?: string | null;
+		readingTime?: string | null;
 		publishedAt: string;
 		youtubeUrl?: string | null;
 	}
@@ -66,7 +69,8 @@
 				title={article.title}
 				summary={article.description}
 				date={article.publishedAt}
-				badge={article.tags?.[0] ?? null}
+				badge={themeTitle(article.theme) ?? article.tags?.[0] ?? null}
+				readingTime={article.readingTime}
 				hasVideo={!!article.youtubeUrl}
 				banner={article.banner}
 				lang={article.lang}

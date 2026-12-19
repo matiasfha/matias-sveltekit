@@ -23,6 +23,7 @@
 	} from 'lucide-svelte';
 	import MarkdownEditor, { type MarkdownEditorApi } from './MarkdownEditor.svelte';
 	import { youtubeId } from '$lib/youtube';
+	import { THEMES } from '$lib/site';
 
 	interface ArticleData {
 		id?: string;
@@ -33,6 +34,7 @@
 		banner: string;
 		lang: 'es' | 'en' | string;
 		era?: 'actual' | 'archivo' | string;
+		theme?: string | null;
 		status: 'published' | 'draft' | string;
 		tags: string[];
 		translationId?: string | null;
@@ -57,6 +59,7 @@
 	let banner = $state(article.banner);
 	let lang = $state(article.lang === 'en' ? 'en' : 'es');
 	let era = $state(article.era === 'archivo' ? 'archivo' : 'actual');
+	let theme = $state(article.theme ?? '');
 	let status = $state(article.status === 'published' ? 'published' : 'draft');
 	let tags = $state(article.tags.join(', '));
 	let translationId = $state(article.translationId ?? '');
@@ -76,7 +79,7 @@
 
 	// --- Derived ----------------------------------------------------------
 	const snapshot = $derived(
-		JSON.stringify({ title, slug, description, content, banner, lang, era, status, tags, translationId, featured, youtubeUrl, publishedAtLocal })
+		JSON.stringify({ title, slug, description, content, banner, lang, era, theme, status, tags, translationId, featured, youtubeUrl, publishedAtLocal })
 	);
 	let savedSnapshot = $state('');
 	const dirty = $derived(savedSnapshot !== '' && snapshot !== savedSnapshot);
@@ -145,7 +148,7 @@
 	function restoreBackup() {
 		if (!backup) return;
 		const d = backup.data as Record<string, never>;
-		({ title, slug, description, content, banner, lang, era, status, tags, translationId, featured, youtubeUrl, publishedAtLocal } = d);
+		({ title, slug, description, content, banner, lang, era, theme, status, tags, translationId, featured, youtubeUrl, publishedAtLocal } = d);
 		slugTouched = true;
 		backup = null;
 	}
@@ -347,6 +350,7 @@
 		<input type="hidden" name="status" value={status} />
 		<input type="hidden" name="lang" value={lang} />
 		<input type="hidden" name="era" value={era} />
+		<input type="hidden" name="theme" value={theme} />
 		<input type="hidden" name="publishedAt" value={publishedAtIso} />
 
 		<!-- Writing area -->
@@ -488,6 +492,15 @@
 				<div>
 					<label for="tags" class={labelClass}>Tags (separados por coma)</label>
 					<input id="tags" name="tags" bind:value={tags} placeholder="AI-native, TypeScript" class={inputClass} />
+				</div>
+				<div>
+					<label for="theme" class={labelClass}>Tema</label>
+					<select id="theme" bind:value={theme} class={inputClass}>
+						<option value="">Sin tema</option>
+						{#each THEMES as t}
+							<option value={t.slug}>{t.title}</option>
+						{/each}
+					</select>
 				</div>
 				<div>
 					<label for="era" class={labelClass}>Sección</label>

@@ -14,6 +14,7 @@ export async function loadArticleList(era: Era) {
 			banner: articles.banner,
 			tags: articles.tags,
 			lang: articles.lang,
+			theme: articles.theme,
 			publishedAt: articles.publishedAt,
 			readingTime: articles.readingTime,
 			featured: articles.featured,

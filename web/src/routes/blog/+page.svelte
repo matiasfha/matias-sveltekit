@@ -16,6 +16,7 @@
 
 <ArticleList
 	{data}
+	mode="current"
 	title="Blog"
 	intro="Guías prácticas sobre desarrollo web, TypeScript, arquitectura y cómo trabajar con agentes."
 >

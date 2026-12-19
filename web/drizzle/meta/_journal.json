@@ -15,6 +15,13 @@
       "when": 1797643987219,
       "tag": "0001_archive_era",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797695469038,
+      "tag": "0002_post_theme",
+      "breakpoints": true
     }
   ]
 }

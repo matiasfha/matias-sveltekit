@@ -16,6 +16,7 @@
 
 <ArticleList
 	{data}
+	mode="archive"
 	title="Archivo"
 	intro="Artículos anteriores, en español e inglés. Algunos pueden estar desactualizados."
 >

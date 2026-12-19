@@ -16,7 +16,7 @@
 	import ArticleCard from '$components/ArticleCard.svelte';
 	import NewsletterBox from '$components/NewsletterBox.svelte';
 	import { page } from '$app/state';
-	import { BOOKING_URL, CONTACT_EMAIL, PODCAST_URL } from '$lib/site';
+	import { BOOKING_URL, CONTACT_EMAIL, PODCAST_URL, themeTitle } from '$lib/site';
 
 	const firstTag = (tags: string | string[] | null) => {
 		if (Array.isArray(tags)) return tags[0] ?? null;
@@ -168,6 +168,9 @@
 	<!-- Article Header -->
 	<header class="space-y-6 pb-8 border-b border-zinc-200 dark:border-zinc-800">
 		<div class="flex flex-wrap items-center gap-2">
+			{#if themeTitle(data.article.theme)}
+				<a href="/blog?tema={data.article.theme}" class="badge py-1.5 font-semibold hover:border-zinc-400 dark:hover:border-zinc-500">{themeTitle(data.article.theme)}</a>
+			{/if}
 			<!-- Language Badge -->
 			<span class="badge py-1.5">{data.article.lang === 'es' ? 'Español' : 'English'}</span>
 

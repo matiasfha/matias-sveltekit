@@ -36,3 +36,27 @@ export const STATS = {
 // Case studies for /trabaja-conmigo. The section stays hidden while this is empty.
 export type CaseStudy = { client: string; summary: string; result: string; href?: string };
 export const CASE_STUDIES: CaseStudy[] = [];
+
+// The three themes the blog is organised around (home section, /blog filters, post badge).
+export const THEMES = [
+	{
+		slug: 'ai-native',
+		title: 'AI-native en producción',
+		text: 'Cómo trabajar con agentes en código real: flujos, CLAUDE.md, revisión, testing, evals y guardrails en CI.'
+	},
+	{
+		slug: 'fundamentos',
+		title: 'Fundamentos que importan más con IA',
+		text: 'React, TypeScript y arquitectura. Si un agente escribe el código, tú tienes que saber revisarlo.'
+	},
+	{
+		slug: 'en-publico',
+		title: 'Construyendo en público',
+		text: 'El negocio, las herramientas y los errores, contados mientras pasan.'
+	}
+] as const;
+
+export type ThemeSlug = (typeof THEMES)[number]['slug'];
+
+export const themeTitle = (slug: string | null | undefined) =>
+	THEMES.find((t) => t.slug === slug)?.title ?? null;
