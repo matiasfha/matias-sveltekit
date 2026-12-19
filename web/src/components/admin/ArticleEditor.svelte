@@ -35,6 +35,8 @@
 		lang: 'es' | 'en' | string;
 		era?: 'actual' | 'archivo' | string;
 		theme?: string | null;
+		series?: string | null;
+		seriesPart?: number | null;
 		status: 'published' | 'draft' | string;
 		tags: string[];
 		translationId?: string | null;
@@ -60,6 +62,8 @@
 	let lang = $state(article.lang === 'en' ? 'en' : 'es');
 	let era = $state(article.era === 'archivo' ? 'archivo' : 'actual');
 	let theme = $state(article.theme ?? '');
+	let series = $state(article.series ?? '');
+	let seriesPart = $state<number | null>(article.seriesPart ?? null);
 	let status = $state(article.status === 'published' ? 'published' : 'draft');
 	let tags = $state(article.tags.join(', '));
 	let translationId = $state(article.translationId ?? '');
@@ -79,7 +83,7 @@
 
 	// --- Derived ----------------------------------------------------------
 	const snapshot = $derived(
-		JSON.stringify({ title, slug, description, content, banner, lang, era, theme, status, tags, translationId, featured, youtubeUrl, publishedAtLocal })
+		JSON.stringify({ title, slug, description, content, banner, lang, era, theme, series, seriesPart, status, tags, translationId, featured, youtubeUrl, publishedAtLocal })
 	);
 	let savedSnapshot = $state('');
 	const dirty = $derived(savedSnapshot !== '' && snapshot !== savedSnapshot);
@@ -148,7 +152,7 @@
 	function restoreBackup() {
 		if (!backup) return;
 		const d = backup.data as Record<string, never>;
-		({ title, slug, description, content, banner, lang, era, theme, status, tags, translationId, featured, youtubeUrl, publishedAtLocal } = d);
+		({ title, slug, description, content, banner, lang, era, theme, series, seriesPart, status, tags, translationId, featured, youtubeUrl, publishedAtLocal } = d);
 		slugTouched = true;
 		backup = null;
 	}
@@ -501,6 +505,16 @@
 							<option value={t.slug}>{t.title}</option>
 						{/each}
 					</select>
+				</div>
+				<div class="grid grid-cols-[1fr_5rem] gap-2">
+					<div>
+						<label for="series" class={labelClass}>Serie</label>
+						<input id="series" name="series" bind:value={series} placeholder="Ley 21.719" class={inputClass} />
+					</div>
+					<div>
+						<label for="seriesPart" class={labelClass}>Parte</label>
+						<input id="seriesPart" name="seriesPart" type="number" min="1" bind:value={seriesPart} disabled={!series} class={inputClass} />
+					</div>
 				</div>
 				<div>
 					<label for="era" class={labelClass}>Sección</label>

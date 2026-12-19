@@ -34,6 +34,9 @@ export function parseArticleForm(data: FormData) {
 	const status = str('status') === 'published' ? 'published' : 'draft';
 	const lang = str('lang') === 'en' ? 'en' : 'es';
 	const era = str('era') === 'archivo' ? 'archivo' : 'actual';
+	const series = str('series') || null;
+	const partNum = Number.parseInt(str('seriesPart'), 10);
+	const seriesPart = series && partNum > 0 ? partNum : null;
 	const theme = THEMES.some((t) => t.slug === str('theme')) ? str('theme') : null;
 
 	return {
@@ -46,6 +49,8 @@ export function parseArticleForm(data: FormData) {
 			lang,
 			era,
 			theme,
+			series,
+			seriesPart,
 			status,
 			tags: JSON.stringify(
 				str('tags')

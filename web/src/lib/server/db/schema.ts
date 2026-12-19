@@ -1,4 +1,4 @@
-import { pgTable, text, boolean, timestamp } from 'drizzle-orm/pg-core';
+import { pgTable, text, boolean, timestamp, integer } from 'drizzle-orm/pg-core';
 
 // --- Articles Table ---
 // Dates stay as ISO strings (as in the original SQLite schema) so consumers don't change.
@@ -13,6 +13,8 @@ export const articles = pgTable('articles', {
 	tags: text('tags').notNull().default('[]'), // JSON string array of tags/keywords
 	lang: text('lang').notNull().default('es'), // 'es' | 'en'
 	theme: text('theme'), // one of THEMES in $lib/site (current posts); null for the archive
+	series: text('series'), // series name shared by its posts, e.g. 'Ley 21.719'
+	seriesPart: integer('series_part'), // 1-based position in the series
 	era: text('era').notNull().default('actual'), // 'actual' | 'archivo' (historic posts, shown under /blog/archivo)
 	status: text('status').notNull().default('draft'), // 'draft' | 'published'
 	publishedAt: text('published_at').notNull(),

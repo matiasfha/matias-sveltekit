@@ -15,6 +15,7 @@
 	import Callout from '$components/Callout.svelte';
 	import ArticleCard from '$components/ArticleCard.svelte';
 	import NewsletterBox from '$components/NewsletterBox.svelte';
+	import SeriesNav from '$components/SeriesNav.svelte';
 	import { page } from '$app/state';
 	import { BOOKING_URL, CONTACT_EMAIL, PODCAST_URL, themeTitle } from '$lib/site';
 
@@ -32,6 +33,13 @@
 	let copied = $state(false);
 
 	const isArchived = $derived(data.article.era === 'archivo');
+
+	// Generated branded card for current posts; archived posts keep their banner when they have one.
+	const ogImage = $derived(
+		isArchived && data.article.banner
+			? data.article.banner
+			: `https://matiashernandez.dev/blog/${data.article.slug}/og.png`
+	);
 
 	// Old posts carry 20+ SEO tags; the header shows the first three distinct ones.
 	const headerTags = $derived.by(() => {
@@ -93,9 +101,13 @@
 	<meta name="description" content={data.article.description || data.article.title} />
 	<meta property="og:title" content={data.article.title} />
 	<meta property="og:description" content={data.article.description || data.article.title} />
-	{#if data.article.banner}
-		<meta property="og:image" content={data.article.banner} />
+	<meta property="og:image" content={ogImage} />
+	{#if ogImage.endsWith('/og.png')}
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
 	{/if}
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:image" content={ogImage} />
 	<meta property="og:type" content="article" />
 	<link rel="canonical" href={`https://matiashernandez.dev/blog/${data.article.slug}`} />
 	{#if data.translation}
@@ -281,12 +293,19 @@
 		{/if}
 	</header>
 
+	{#if data.series}
+		<div class="mt-8 max-w-[70ch]">
+			<SeriesNav {...data.series} prev={null} next={null} lang={data.article.lang} />
+		</div>
+	{/if}
+
 	<!-- Main Content Area with Sticky TOC Sidebar -->
 	<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 mt-12">
 		<!-- Article Content Column -->
 		<div class="lg:col-span-8 min-w-0">
 			{#if data.article.youtubeUrl}
-				<div class="mb-10">
+				<div class="mb-10 space-y-3">
+					<p class="eyebrow">{data.article.lang === 'es' ? 'Mira la versión en video' : 'Watch the video version'}</p>
 					<YouTubeEmbed url={data.article.youtubeUrl} title={data.article.title} />
 				</div>
 			{/if}
@@ -303,6 +322,12 @@
 			>
 				{@html data.html}
 			</article>
+
+			{#if data.series && (data.series.prev || data.series.next)}
+				<div class="mt-12 max-w-[70ch]">
+					<SeriesNav {...data.series} lang={data.article.lang} />
+				</div>
+			{/if}
 
 			{#if page.data.newsletterEnabled}
 				<div class="mt-16"><NewsletterBox /></div>
@@ -369,6 +394,17 @@
 						</a>
 					</div>
 				</div>
+
+				<!-- One related CTA, picked by theme: team posts → consulting, the rest → the scanner -->
+				{#if data.article.theme === 'ai-native'}
+					<Callout tone="accent" title="¿Tu equipo quiere trabajar así?" action={{ href: '/trabaja-conmigo', label: 'Cómo trabajo con equipos' }}>
+						<p>Diagnóstico y acompañamiento para que tu equipo entregue con agentes, con proceso y métricas.</p>
+					</Callout>
+				{:else if data.article.theme}
+					<Callout tone="accent" title="Escáner Ley 21.719" action={{ href: '/escaner-ley-21719', label: 'Ver el escáner' }}>
+						<p>Una CLI local que te muestra qué datos personales guarda tu código y a dónde los envía.</p>
+					</Callout>
+				{/if}
 			</section>
 
 			<!-- Related Articles Section -->
@@ -385,7 +421,8 @@
 								title={related.title}
 								summary={related.description}
 								date={related.publishedAt}
-								badge={firstTag(related.tags)}
+								badge={themeTitle(related.theme) ?? firstTag(related.tags)}
+								readingTime={related.readingTime}
 								hasVideo={!!related.youtubeUrl}
 								lang={related.lang}
 							/>

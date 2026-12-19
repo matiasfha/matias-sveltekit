@@ -117,14 +117,6 @@
 					<h3>😃  Thanks for reading! </h3>
 				</div>
 				<div class="flex flex-row justify-between items-center">
-					<a href="https://www.buymeacoffee.com/matiasfha"
-						><img
-							loading="lazy"
-							decoding="async"
-							alt="invite me a coffee"
-							src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=matiasfha&button_colour=FFDD00&font_colour=000000&font_family=Lato&outline_colour=000000&coffee_colour=ffffff"
-						/></a
-					>
 					<a
 						class="underlined "
 						href={`https://github.com/matiasfha/matias-sveltekit/edit/main/web/${filepath}`}

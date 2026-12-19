@@ -2,10 +2,23 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { sentrySvelteKit } from '@sentry/sveltekit/vite';
 import path from 'node:path';
 import { partytownVite } from '@builder.io/partytown/utils';
+import { readFileSync } from 'node:fs';
+
+/** `import x from './file?base64'` → the file's bytes as a base64 string, in dev and build (OG fonts + wasm). */
+const base64Import = () => ({
+	name: 'base64-import',
+	enforce: 'pre',
+	load(id) {
+		if (!id.endsWith('?base64')) return null;
+		const file = id.slice(0, -'?base64'.length);
+		return `export default ${JSON.stringify(readFileSync(file).toString('base64'))};`;
+	}
+});
 
 /** @type {import('vite').UserConfig} */
 const config = {
 	plugins: [
+		base64Import(),
 		// Uploads source maps only when SENTRY_AUTH_TOKEN is set (Vercel build).
 		sentrySvelteKit({
 			sourceMapsUploadOptions: {

@@ -56,6 +56,8 @@ export const actions: Actions = {
 				lang: article.lang || 'es',
 				era: article.era,
 				theme: article.theme || null,
+				series: article.series || null,
+				seriesPart: article.seriesPart ?? null,
 				status: article.status || 'published',
 				canonical: article.canonical || `https://matiashernandez.dev/blog/${slug}`,
 				translationId: article.translationId || null,
