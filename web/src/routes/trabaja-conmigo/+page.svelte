@@ -1,6 +1,18 @@
 <script lang="ts">
 	import Seo from '$components/Seo.svelte';
-	import { BOOKING_URL, CONTACT_EMAIL, CREDENTIALS } from '$lib/site';
+	import { BOOKING_URL, CASE_STUDIES, CONTACT_EMAIL, CREDENTIALS } from '$lib/site';
+
+	const forWho = [
+		'Equipos de cualquier tamaño que ya usan IA, pero cada persona a su manera',
+		'Trabajan con git, revisión de código y CI, en cualquier lenguaje',
+		'Quieren un flujo compartido y métricas, no solo más herramientas'
+	];
+
+	const notForWho = [
+		'Proyectos sin control de versiones o hechos solo con herramientas no-code',
+		'Quien busca que la IA reemplace al equipo en vez de potenciarlo',
+		'Quien necesita resolver un bug puntual, no cambiar la forma de trabajar'
+	];
 
 	const steps = [
 		{
@@ -36,7 +48,7 @@
 		},
 		{
 			q: '¿Para qué tamaño de equipo?',
-			a: 'Equipos de producto, agencias y empresas SaaS con entre 20 y 200 desarrolladores.'
+			a: 'Cualquiera: desde equipos pequeños hasta empresas con cientos de desarrolladores. El diagnóstico se ajusta a su tamaño.'
 		},
 		{
 			q: '¿Es remoto?',
@@ -83,6 +95,34 @@
 	</ol>
 </section>
 
+<section class="section">
+	<h2 class="section-title">Para quién es</h2>
+	<div class="mt-8 grid gap-10 md:grid-cols-2">
+		<div>
+			<h3 class="text-lg font-bold text-zinc-900 dark:text-white">Es para ti si…</h3>
+			<ul class="mt-4 space-y-3">
+				{#each forWho as item}
+					<li class="flex gap-3 text-zinc-700 dark:text-zinc-300">
+						<span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-500" aria-hidden="true"></span>
+						{item}
+					</li>
+				{/each}
+			</ul>
+		</div>
+		<div>
+			<h3 class="text-lg font-bold text-zinc-900 dark:text-white">No es para ti si…</h3>
+			<ul class="mt-4 space-y-3">
+				{#each notForWho as item}
+					<li class="flex gap-3 text-zinc-700 dark:text-zinc-300">
+						<span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-400 dark:bg-zinc-600" aria-hidden="true"></span>
+						{item}
+					</li>
+				{/each}
+			</ul>
+		</div>
+	</div>
+</section>
+
 <section class="section grid gap-10 md:grid-cols-2">
 	<div class="space-y-3">
 		<h2 class="section-title">Qué incluye el diagnóstico</h2>
@@ -99,6 +139,24 @@
 		{/each}
 	</ul>
 </section>
+
+{#if CASE_STUDIES.length > 0}
+	<section class="section">
+		<h2 class="section-title">Casos</h2>
+		<div class="mt-8 grid gap-6 md:grid-cols-2">
+			{#each CASE_STUDIES as study}
+				<article class="card">
+					<h3 class="text-xl font-bold text-zinc-900 dark:text-white">{study.client}</h3>
+					<p class="mt-3 text-zinc-600 dark:text-zinc-400">{study.summary}</p>
+					<p class="mt-3 font-semibold text-zinc-900 dark:text-white">{study.result}</p>
+					{#if study.href}
+						<a href={study.href} class="link-quiet mt-4 inline-block">Leer el caso →</a>
+					{/if}
+				</article>
+			{/each}
+		</div>
+	</section>
+{/if}
 
 <section class="section grid gap-10 md:grid-cols-2">
 	<div class="space-y-3">

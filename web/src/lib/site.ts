@@ -32,3 +32,7 @@ export const STATS = {
 	eggheadLessons: 62 as number | null,
 	podcastEpisodes: 72 as number | null
 };
+
+// Case studies for /trabaja-conmigo. The section stays hidden while this is empty.
+export type CaseStudy = { client: string; summary: string; result: string; href?: string };
+export const CASE_STUDIES: CaseStudy[] = [];
