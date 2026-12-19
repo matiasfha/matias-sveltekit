@@ -5,7 +5,7 @@ import { newsletterEnabled } from '$lib/server/kit';
 
 const SITE = 'https://matiashernandez.dev';
 
-const basePages = ['', 'blog', 'trabaja-conmigo', 'escaner-ley-21719', 'courses', 'about', 'uses'];
+const basePages = ['', 'blog', 'blog/archivo', 'trabaja-conmigo', 'escaner-ley-21719', 'courses', 'about', 'uses'];
 
 const escape = (s: string) =>
 	s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

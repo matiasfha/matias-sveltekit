@@ -21,6 +21,7 @@ Source of intent: business plan doc https://claude.ai/artifact/F9HT4SH4exocZSkxk
 - Hosting: move Vercel → Cloudflare after launch polish (Vercel Hobby is non-commercial) (issue 08).
 - /trabaja-conmigo audience: any team size, any stack with git + CI, no budget line. Case studies live in `CASE_STUDIES` (`$lib/site`), hidden while empty (issue 13).
 - Archive: `articles.era` (actual | archivo); all 97 pre-relaunch posts are archivo. /blog = current, /blog/archivo = historic. Neon needs `pnpm db:migrate` before deploy (issue 07).
+- RSS = current posts only (empty until the first new post); sitemap keeps every post; hreflang on translated pairs (issue 17).
 
 ## Order
 1. Polish, pre-launch: 01 design, 03 booking, 07 archive, 11 Sobre mí, 10 post template, 12 blog, 13 trabaja conmigo, 17 SEO, 18 home stats + footer. (02 copy done.)

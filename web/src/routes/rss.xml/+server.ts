@@ -31,6 +31,8 @@ export const GET: RequestHandler = async ({ url }) => {
 		.where(
 			and(
 				isPublic(),
+				// Current posts only; the archive has no feed.
+				eq(articles.era, 'actual'),
 				lang === 'all' ? undefined : eq(articles.lang, lang),
 				since ? gte(articles.publishedAt, since.toISOString()) : undefined
 			)
