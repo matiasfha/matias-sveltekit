@@ -31,6 +31,8 @@
 
 	let copied = $state(false);
 
+	const isArchived = $derived(data.article.era === 'archivo');
+
 	// Old posts carry 20+ SEO tags; the header shows the first three distinct ones.
 	const headerTags = $derived.by(() => {
 		const seen = new Set<string>();
@@ -113,17 +115,37 @@
 	<!-- Navigation & Breadcrumbs -->
 	<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 mb-8">
 		<a
-			href="/blog"
+			href={isArchived ? '/blog/archivo' : '/blog'}
 			class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap hover:text-zinc-950 dark:hover:text-white transition-colors"
 		>
 			<ArrowLeft class="w-4 h-4" aria-hidden="true" />
-			<span>{data.article.lang === 'es' ? 'Volver al Blog' : 'Back to Blog'}</span>
+			<span>
+				{#if isArchived}
+					{data.article.lang === 'es' ? 'Volver al archivo' : 'Back to the archive'}
+				{:else}
+					{data.article.lang === 'es' ? 'Volver al Blog' : 'Back to Blog'}
+				{/if}
+			</span>
 		</a>
 		<span class="hidden sm:inline" aria-hidden="true">/</span>
 		<span class="hidden sm:inline truncate max-w-xs md:max-w-md text-zinc-700 dark:text-zinc-300 font-medium" aria-current="page">
 			{data.article.title}
 		</span>
 	</nav>
+
+	{#if isArchived}
+		<div class="mb-4">
+			<Callout
+				action={{ href: '/blog', label: data.article.lang === 'es' ? 'Ver artículos recientes' : 'Latest posts' }}
+			>
+				<p>
+					{data.article.lang === 'es'
+						? 'Parte del archivo · Puede estar desactualizado'
+						: 'Part of the archive · May be out of date'}
+				</p>
+			</Callout>
+		</div>
+	{/if}
 
 	<!-- Bilingual Translation Notice Banner -->
 	{#if data.translation}

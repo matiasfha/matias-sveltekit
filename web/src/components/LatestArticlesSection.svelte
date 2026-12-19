@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { ArrowRight } from 'lucide-svelte';
 	import ArticleCard from './ArticleCard.svelte';
+	import NewsletterBox from './NewsletterBox.svelte';
+	import { page } from '$app/state';
 
 	interface Article {
 		slug: string;
@@ -13,7 +15,17 @@
 		youtubeUrl?: string | null;
 	}
 
-	let { articles = [] }: { articles: Article[] } = $props();
+	let {
+		articles = [],
+		archivedCount = 0,
+		nextPublication = null
+	}: { articles: Article[]; archivedCount?: number; nextPublication?: string | null } = $props();
+
+	const nextDate = $derived(
+		nextPublication
+			? new Date(nextPublication).toLocaleDateString('es-CL', { day: 'numeric', month: 'long' })
+			: null
+	);
 </script>
 
 <section class="section">
@@ -24,11 +36,28 @@
 				Guías prácticas sobre desarrollo web, TypeScript, arquitectura y cómo trabajar con agentes.
 			</p>
 		</div>
-		<a href="/blog" class="link-quiet">
-			Ver todos los artículos
-			<ArrowRight class="h-4 w-4" aria-hidden="true" />
-		</a>
+		{#if articles.length > 0}
+			<a href="/blog" class="link-quiet">
+				Ver todos los artículos
+				<ArrowRight class="h-4 w-4" aria-hidden="true" />
+			</a>
+		{/if}
 	</div>
+
+	{#if articles.length === 0}
+		<div class="space-y-6">
+			<p class="text-zinc-700 dark:text-zinc-300">
+				{#if nextDate}
+					El próximo artículo sale el {nextDate}.
+				{:else}
+					El primer artículo de esta etapa viene pronto.
+				{/if}
+			</p>
+			{#if page.data.newsletterEnabled}
+				<NewsletterBox />
+			{/if}
+		</div>
+	{/if}
 
 	<div class="grid grid-cols-1 gap-6 md:grid-cols-2">
 		{#each articles as article (article.slug)}
@@ -44,4 +73,11 @@
 			/>
 		{/each}
 	</div>
+
+	{#if archivedCount > 0}
+		<a href="/blog/archivo" class="link-quiet mt-8 inline-flex">
+			Ver el archivo ({archivedCount} artículos)
+			<ArrowRight class="h-4 w-4" aria-hidden="true" />
+		</a>
+	{/if}
 </section>

@@ -32,6 +32,7 @@ export function parseArticleForm(data: FormData) {
 
 	const status = str('status') === 'published' ? 'published' : 'draft';
 	const lang = str('lang') === 'en' ? 'en' : 'es';
+	const era = str('era') === 'archivo' ? 'archivo' : 'actual';
 
 	return {
 		values: {
@@ -41,6 +42,7 @@ export function parseArticleForm(data: FormData) {
 			content,
 			banner: str('banner') || null,
 			lang,
+			era,
 			status,
 			tags: JSON.stringify(
 				str('tags')

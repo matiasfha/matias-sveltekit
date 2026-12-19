@@ -12,6 +12,7 @@ export const articles = pgTable('articles', {
 	banner: text('banner'),
 	tags: text('tags').notNull().default('[]'), // JSON string array of tags/keywords
 	lang: text('lang').notNull().default('es'), // 'es' | 'en'
+	era: text('era').notNull().default('actual'), // 'actual' | 'archivo' (historic posts, shown under /blog/archivo)
 	status: text('status').notNull().default('draft'), // 'draft' | 'published'
 	publishedAt: text('published_at').notNull(),
 	updatedAt: text('updated_at'),

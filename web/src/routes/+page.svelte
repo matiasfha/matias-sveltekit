@@ -33,7 +33,11 @@
 	<LatestVideoSection video={data.latestVideo} />
 {/if}
 <ThemesSection />
-<LatestArticlesSection articles={data.articles} />
+<LatestArticlesSection
+	articles={data.articles}
+	archivedCount={data.archivedCount}
+	nextPublication={data.nextPublication}
+/>
 <ScannerTeaser />
 {#if data.stats}
 	<StatsSection stats={data.stats} />

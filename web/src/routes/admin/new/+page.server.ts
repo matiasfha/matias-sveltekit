@@ -13,6 +13,7 @@ export const load: PageServerLoad = async () => {
 			content: '',
 			banner: '',
 			lang: 'es' as const,
+			era: 'actual' as const,
 			status: 'draft' as const,
 			tags: [] as string[],
 			translationId: '',
