@@ -16,4 +16,4 @@ Replaces the old "English posts" question: English stays, inside the archive.
 - Archived posts: "Parte del archivo · Puede estar desactualizado" callout (English on en posts) linking to `/blog`; back link goes to the archive.
 - Home: current Spanish posts + "Ver el archivo (N artículos)"; empty state shows next scheduled date (title kept private) + newsletter box when enabled.
 - Verified locally: all 99 sitemap URLs return 200; with one post flipped to 'actual' it shows on home, /blog and RSS, and not in the archive.
-- Note: `scripts/copy-sqlite-to-pg.js` and `seed-posts.js` don't set era, so posts loaded with them after this migration become 'actual'.
+- Old SQLite import scripts (`copy-sqlite-to-pg.js`, `seed-posts.js`) deleted 2026-12-19; Neon migrated (97 archivo).

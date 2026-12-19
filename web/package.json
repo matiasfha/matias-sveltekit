@@ -12,11 +12,9 @@
     "lint": "prettier --check --plugin-search-dir=. . && eslint --ignore-path .gitignore .",
     "format": "prettier --write --plugin-search-dir=. .",
     "prebuild": "test \"$CI\" = true && npx pnpm install -r --store=node_modules/.pnpm-store || echo skipping pnpm install",
-    "seed": "node scripts/seed-posts.js",
     "export-posts": "node scripts/export-markdown.js",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "node scripts/db-migrate.js",
-    "db:copy-sqlite": "node scripts/copy-sqlite-to-pg.js"
+    "db:migrate": "node scripts/db-migrate.js"
   },
   "devDependencies": {
     "@hcaptcha/types": "1.0.2",
