@@ -96,6 +96,17 @@
 	{/if}
 	<meta property="og:type" content="article" />
 	<link rel="canonical" href={`https://matiashernandez.dev/blog/${data.article.slug}`} />
+	{#if data.translation}
+		{@const versions = [data.article, data.translation]}
+		{#each versions as v}
+			<link rel="alternate" hreflang={v.lang} href={`https://matiashernandez.dev/blog/${v.slug}`} />
+		{/each}
+		<link
+			rel="alternate"
+			hreflang="x-default"
+			href={`https://matiashernandez.dev/blog/${(versions.find((v) => v.lang === 'es') ?? data.article).slug}`}
+		/>
+	{/if}
 </svelte:head>
 
 <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 md:py-12">
