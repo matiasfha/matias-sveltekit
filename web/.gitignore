@@ -33,3 +33,4 @@ artifacts
 .pglite/
 .env*
 local.db
+!.env.example

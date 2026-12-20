@@ -13,3 +13,4 @@ studio/dist/index.html
 studio/dist/static/css/main.css
 .vercel
 .env*
+!.env.example
