@@ -90,7 +90,7 @@
 		</div>
 
 		<div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-zinc-200/60 pt-8 text-xs text-zinc-600 dark:border-zinc-800/40 dark:text-zinc-400 sm:flex-row">
-			<p>© {currentYear} Matías Hernández</p>
+			<p>© {currentYear} Matías Hernández · <a href="/privacidad" class="hover:underline">Privacidad</a></p>
 			<p>Hecho con SvelteKit y agentes de IA, desde Talca, Chile.</p>
 		</div>
 	</div>

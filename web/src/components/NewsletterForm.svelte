@@ -55,6 +55,9 @@
 			{status === 'sending' ? 'Enviando…' : buttonLabel}
 		</button>
 	</form>
+	<p class="mt-2 text-xs text-zinc-600 dark:text-zinc-400">
+		Sin spam, te das de baja con un clic. Lee la <a href="/privacidad" class="underline hover:text-zinc-900 dark:hover:text-white">política de privacidad</a>.
+	</p>
 	{#if status === 'error'}
 		<p class="mt-2 text-sm text-red-600 dark:text-red-400" role="alert">{message}</p>
 	{/if}

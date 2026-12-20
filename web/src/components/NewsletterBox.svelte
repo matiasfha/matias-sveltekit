@@ -26,7 +26,6 @@
 			</div>
 			<div class="space-y-2">
 				<NewsletterForm />
-				<p class="text-xs text-zinc-600 dark:text-zinc-400">Sin spam. Te das de baja con un clic.</p>
 			</div>
 		</div>
 	</aside>
