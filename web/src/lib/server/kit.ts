@@ -1,10 +1,35 @@
 import { env } from '$env/dynamic/private';
+import type { SignupTag } from '$lib/newsletter';
 
 const KIT_API = 'https://api.kit.com/v4';
 
 /** The newsletter UI stays hidden until Kit is configured, so the site can launch without it. */
 export function newsletterEnabled() {
 	return !!(env.KIT_API_KEY && env.KIT_FORM_ID);
+}
+
+const tagIds = new Map<string, number>();
+
+/** Finds the Kit tag by name, creating it if missing. Cached per server instance. */
+async function tagId(name: string, headers: Record<string, string>): Promise<number | null> {
+	const cached = tagIds.get(name);
+	if (cached) return cached;
+	let cursor: string | null = null;
+	do {
+		const url = `${KIT_API}/tags?per_page=1000${cursor ? `&after=${cursor}` : ''}`;
+		const res = await fetch(url, { headers });
+		if (!res.ok) return null;
+		const data = await res.json();
+		for (const t of data.tags ?? []) tagIds.set(t.name, t.id);
+		cursor = data.pagination?.has_next_page ? data.pagination.end_cursor : null;
+	} while (cursor && !tagIds.has(name));
+	if (tagIds.has(name)) return tagIds.get(name)!;
+
+	const created = await fetch(`${KIT_API}/tags`, { method: 'POST', headers, body: JSON.stringify({ name }) });
+	if (!created.ok) return null;
+	const id = (await created.json())?.tag?.id;
+	if (id) tagIds.set(name, id);
+	return id ?? null;
 }
 
 export type SubscribeResult = { ok: true } | { ok: false; reason: 'config' | 'kit' };
@@ -14,7 +39,7 @@ export type SubscribeResult = { ok: true } | { ok: false; reason: 'config' | 'ki
  * triggers the form's confirmation email in Kit. `source` is stored as the referrer
  * so we can tell blog, scanner and consulting sign-ups apart.
  */
-export async function subscribe(email: string, source: string): Promise<SubscribeResult> {
+export async function subscribe(email: string, source: string, tag: SignupTag): Promise<SubscribeResult> {
 	const apiKey = env.KIT_API_KEY;
 	const formId = env.KIT_FORM_ID;
 	if (!apiKey || !formId) {
@@ -44,6 +69,17 @@ export async function subscribe(email: string, source: string): Promise<Subscrib
 		console.error('Newsletter: Kit add to form failed', added.status, await added.text());
 		return { ok: false, reason: 'kit' };
 	}
+
+	// The signup already worked; a missing tag only costs us the placement stat.
+	const id = await tagId(tag, headers);
+	const tagged = id
+		? await fetch(`${KIT_API}/tags/${id}/subscribers`, {
+				method: 'POST',
+				headers,
+				body: JSON.stringify({ email_address: email })
+			})
+		: null;
+	if (!tagged?.ok) console.error('Newsletter: Kit tag failed', tag, tagged?.status);
 
 	return { ok: true };
 }

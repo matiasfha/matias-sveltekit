@@ -44,7 +44,7 @@
 					<p class="text-sm font-medium text-zinc-800 dark:text-zinc-200">
 						Se lanza en marzo. Suscríbete y te aviso el día del lanzamiento.
 					</p>
-					<NewsletterForm source="/escaner-ley-21719" buttonLabel="Avísame" />
+					<NewsletterForm source="/escaner-ley-21719" buttonLabel="Avísame" tag="scanner-waitlist" />
 				{:else}
 					<p class="text-sm font-medium text-zinc-800 dark:text-zinc-200">
 						Se lanza en marzo. Sígueme en LinkedIn para enterarte del lanzamiento.

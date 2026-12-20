@@ -8,6 +8,7 @@
 	import StatsSection from '$components/StatsSection.svelte';
 	import WorkWithMeTeaser from '$components/WorkWithMeTeaser.svelte';
 	import LatestVideoSection from '$components/LatestVideoSection.svelte';
+	import NewsletterBox from '$components/NewsletterBox.svelte';
 
 	let { data }: { data: PageData } = $props();
 </script>
@@ -33,6 +34,9 @@
 	<LatestVideoSection video={data.latestVideo} />
 {/if}
 <ThemesSection />
+{#if data.newsletterEnabled}
+	<section class="section"><NewsletterBox tag="home" /></section>
+{/if}
 <LatestArticlesSection
 	articles={data.articles}
 	archivedCount={data.archivedCount}

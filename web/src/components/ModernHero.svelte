@@ -24,7 +24,7 @@
 					<p class="text-sm font-medium text-zinc-800 dark:text-zinc-200">
 						Recibe cada semana lo que aprendo trabajando con agentes en código real.
 					</p>
-					<NewsletterForm source="/home-hero" />
+					<NewsletterForm source="/home-hero" tag="home" />
 					<a href="/trabaja-conmigo" class="link-quiet">
 						¿Buscas ayuda para tu equipo? Trabaja conmigo
 						<ArrowRight class="h-4 w-4" aria-hidden="true" />

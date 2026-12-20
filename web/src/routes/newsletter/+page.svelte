@@ -34,6 +34,6 @@
 	</ul>
 
 	<div class="card mt-10">
-		<NewsletterForm source="/newsletter" />
+		<NewsletterForm source="/newsletter" tag="newsletter" />
 	</div>
 </section>

@@ -1,8 +1,6 @@
 <script lang="ts">
 	import { ArrowRight } from 'lucide-svelte';
 	import ArticleCard from './ArticleCard.svelte';
-	import NewsletterBox from './NewsletterBox.svelte';
-	import { page } from '$app/state';
 	import { themeTitle } from '$lib/site';
 
 	interface Article {
@@ -56,9 +54,6 @@
 					El primer artículo de esta etapa viene pronto.
 				{/if}
 			</p>
-			{#if page.data.newsletterEnabled}
-				<NewsletterBox />
-			{/if}
 		</div>
 	{/if}
 

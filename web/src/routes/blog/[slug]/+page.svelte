@@ -330,7 +330,7 @@
 			{/if}
 
 			{#if page.data.newsletterEnabled}
-				<div class="mt-16"><NewsletterBox /></div>
+				<div class="mt-16"><NewsletterBox tag="post" /></div>
 			{/if}
 
 			<!-- Post-Article Community & Support -->

@@ -265,6 +265,6 @@
 	{/if}
 
 	{#if page.data.newsletterEnabled}
-		<NewsletterBox />
+		<NewsletterBox tag="blog" />
 	{/if}
 </div>

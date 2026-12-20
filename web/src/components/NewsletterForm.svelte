@@ -1,12 +1,20 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
+	import type { SignupTag } from '$lib/newsletter';
 
 	let {
 		source = page.url.pathname,
 		buttonLabel = 'Suscribirme',
-		compact = false
-	}: { source?: string; buttonLabel?: string; compact?: boolean } = $props();
+		compact = false,
+		tag
+	}: {
+		source?: string;
+		buttonLabel?: string;
+		compact?: boolean;
+		/** Kit tag for this placement. */
+		tag: SignupTag;
+	} = $props();
 
 	let status = $state<'idle' | 'sending' | 'done' | 'error'>('idle');
 	let message = $state('');
@@ -38,6 +46,7 @@
 		}}
 	>
 		<input type="hidden" name="source" value={source} />
+		<input type="hidden" name="tag" value={tag} />
 		<div class="hidden" aria-hidden="true">
 			<label>No llenar <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
 		</div>

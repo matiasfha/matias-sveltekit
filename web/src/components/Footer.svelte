@@ -61,7 +61,7 @@
 					con agentes en código de producción.
 				</p>
 				{#if showNewsletter}
-					<div class="max-w-sm pt-2"><NewsletterBox variant="compact" /></div>
+					<div class="max-w-sm pt-2"><NewsletterBox variant="compact" tag="footer" /></div>
 				{/if}
 			</div>
 
