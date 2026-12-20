@@ -25,6 +25,7 @@ Source of intent: business plan doc https://claude.ai/artifact/F9HT4SH4exocZSkxk
 - Blog themes: `articles.theme` (THEMES in `$lib/site`); /blog filters by theme with a featured post, archive filters by language + tag (issue 12).
 - Post template: series fields + SeriesNav, CTA by theme, generated OG image at /blog/[slug]/og.png (issue 10). Shorts not done.
 
+- Privacy page at /privacidad; consent line built into every newsletter form (issue 16).
 ## Order
 1. Polish, pre-launch: 01 design, 03 booking, 07 archive, 11 Sobre mí, 10 post template, 12 blog, 13 trabaja conmigo, 17 SEO, 18 home stats + footer. (02 copy done.)
 2. Launch: 04 (blocked by 01, 02, 03, 07, 11).

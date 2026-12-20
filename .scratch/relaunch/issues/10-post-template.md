@@ -23,4 +23,4 @@ Done (2026-12-18): question block after author box ("Escríbeme →" mailto with
 - OG image: `/blog/[slug]/og.png` (satori + resvg-wasm, Poppins 900/600 bundled from Google Fonts, OFL). Label = series, theme, or "Archivo". Used for current posts and archived posts without a banner; archived posts with a banner keep it. Fonts/wasm embedded via a `?base64` Vite plugin (`vite.config.js`) so it works on Cloudflare too; the endpoint chunk is ~3.7 MB (check Worker size limits in 08).
 - Buy Me a Coffee: removed from `PostLayout.svelte` (still compiled for old .svx files, whose URLs redirect). Deleted unused `writeToDevTo.ts` / `writeToHashnode.ts`. `[slug]/+page.svelte` (Sanity /about) still maps `buymeacoffee`; goes with issue 11.
 - Not done: a place for shorts (needs a decision on format: list of URLs? vertical embeds?).
-- Verified on dev with 2 posts as a series + 1 themed (reverted); OG PNG checked visually; `vite build` passes. Neon needs `pnpm db:migrate` for 0003.
+- Verified on dev with 2 posts as a series + 1 themed (reverted); OG PNG checked visually; `vite build` passes. Neon migrated for 0003 (2026-12-20).
