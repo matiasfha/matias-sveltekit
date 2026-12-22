@@ -2,6 +2,7 @@
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
 	import type { SignupTag } from '$lib/newsletter';
+	import { track } from '$lib/analytics';
 
 	let {
 		source = page.url.pathname,
@@ -35,6 +36,7 @@
 			return async ({ result }) => {
 				if (result.type === 'success') {
 					status = 'done';
+					track('Signup', { tag });
 				} else {
 					status = 'error';
 					message =

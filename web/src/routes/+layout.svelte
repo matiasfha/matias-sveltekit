@@ -2,9 +2,12 @@
 	import '../app.css';
 	import NavBar from '$components/NavBar.svelte';
 	import Footer from '$components/Footer.svelte';
+	import { trackLinkClick } from '$lib/analytics';
 
 	let { children } = $props();
 </script>
+
+<svelte:document onclick={trackLinkClick} />
 
 <div class="min-h-screen flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors">
 	<NavBar />
