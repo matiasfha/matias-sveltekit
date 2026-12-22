@@ -42,6 +42,7 @@
 		translationId?: string | null;
 		featured?: boolean | null;
 		youtubeUrl?: string | null;
+		shortUrl?: string | null;
 		publishedAt: string;
 		previewToken?: string | null;
 		kitBroadcastId?: string | null;
@@ -69,6 +70,7 @@
 	let translationId = $state(article.translationId ?? '');
 	let featured = $state(!!article.featured);
 	let youtubeUrl = $state(article.youtubeUrl ?? '');
+	let shortUrl = $state(article.shortUrl ?? '');
 	let publishedAtLocal = $state(toLocalInput(article.publishedAt));
 	let slugTouched = $state(!isNew);
 
@@ -83,7 +85,7 @@
 
 	// --- Derived ----------------------------------------------------------
 	const snapshot = $derived(
-		JSON.stringify({ title, slug, description, content, banner, lang, era, theme, series, seriesPart, status, tags, translationId, featured, youtubeUrl, publishedAtLocal })
+		JSON.stringify({ title, slug, description, content, banner, lang, era, theme, series, seriesPart, status, tags, translationId, featured, youtubeUrl, shortUrl, publishedAtLocal })
 	);
 	let savedSnapshot = $state('');
 	const dirty = $derived(savedSnapshot !== '' && snapshot !== savedSnapshot);
@@ -152,7 +154,7 @@
 	function restoreBackup() {
 		if (!backup) return;
 		const d = backup.data as Record<string, never>;
-		({ title, slug, description, content, banner, lang, era, theme, series, seriesPart, status, tags, translationId, featured, youtubeUrl, publishedAtLocal } = d);
+		({ title, slug, description, content, banner, lang, era, theme, series, seriesPart, status, tags, translationId, featured, youtubeUrl, shortUrl, publishedAtLocal } = d);
 		slugTouched = true;
 		backup = null;
 	}
@@ -473,6 +475,8 @@
 				{:else if youtubeUrl}
 					<p class="text-xs text-red-600">No reconozco ese enlace de YouTube.</p>
 				{/if}
+				<input name="shortUrl" bind:value={shortUrl} placeholder="Short: https://youtube.com/shorts/…" aria-label="YouTube Short" class={inputClass} />
+				<p class="text-xs text-zinc-500">El Short aparece al final del artículo y en /links.</p>
 			</section>
 
 			<section class="space-y-3 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800">

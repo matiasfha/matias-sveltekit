@@ -81,6 +81,27 @@
 	</div>
 </section>
 
+<section class="section">
+	<h2 class="section-title">Para tu equipo</h2>
+	<div class="mt-8 grid gap-6 md:grid-cols-2">
+		<div class="card space-y-3">
+			<h3 class="text-lg font-bold text-zinc-900 dark:text-white">Licencias del curso y la cohorte</h3>
+			<p class="text-zinc-600 dark:text-zinc-400">
+				Para más de 5 personas, armo un precio por equipo y, si quieren, una sesión sobre su propio código.
+			</p>
+			<a href="mailto:{CONTACT_EMAIL}?subject={encodeURIComponent('Licencias para mi equipo')}" class="link-quiet">Escríbeme →</a>
+		</div>
+		<div class="card space-y-3">
+			<h3 class="text-lg font-bold text-zinc-900 dark:text-white">Acompañamiento con tu equipo</h3>
+			<p class="text-zinc-600 dark:text-zinc-400">
+				Si necesitas cambiar cómo trabaja el equipo completo, empezamos por una revisión gratuita y un diagnóstico.
+			</p>
+			<a href="#como-funciona" class="link-quiet">Cómo funciona ↓</a>
+		</div>
+	</div>
+	<p class="mt-4 text-sm text-zinc-600 dark:text-zinc-400"><a href="/cursos" class="underline">Ver cursos y talleres</a></p>
+</section>
+
 <section id="como-funciona" class="section">
 	<h2 class="section-title">Cómo funciona</h2>
 	<ol class="mt-10 grid gap-6 md:grid-cols-3">

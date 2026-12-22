@@ -22,6 +22,7 @@ export const load: PageServerLoad = async () => {
 			translationId: '',
 			featured: false,
 			youtubeUrl: '',
+			shortUrl: '',
 			publishedAt: new Date().toISOString(),
 			previewToken: null,
 			kitBroadcastId: null

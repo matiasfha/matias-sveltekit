@@ -24,6 +24,7 @@ export const articles = pgTable('articles', {
 	translationId: text('translation_id'), // shared id between translated versions
 	featured: boolean('featured').default(false),
 	youtubeUrl: text('youtube_url'), // the week's video, shown at the top of the post
+	shortUrl: text('short_url'), // the post's YouTube Short, shown on the post and on /links
 	previewToken: text('preview_token'), // secret for the shareable draft preview link
 	kitBroadcastId: text('kit_broadcast_id') // Kit draft created from this post
 });

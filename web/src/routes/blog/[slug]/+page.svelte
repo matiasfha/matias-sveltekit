@@ -323,6 +323,13 @@
 				{@html data.html}
 			</article>
 
+			{#if data.article.shortUrl}
+				<div class="mt-12 space-y-3">
+					<p class="eyebrow">{data.article.lang === 'es' ? 'En un minuto' : 'In one minute'}</p>
+					<YouTubeEmbed url={data.article.shortUrl} title="{data.article.title} (Short)" vertical />
+				</div>
+			{/if}
+
 			{#if data.series && (data.series.prev || data.series.next)}
 				<div class="mt-12 max-w-[70ch]">
 					<SeriesNav {...data.series} lang={data.article.lang} />

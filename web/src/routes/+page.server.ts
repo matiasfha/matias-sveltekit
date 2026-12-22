@@ -2,6 +2,8 @@ import type { PageServerLoad } from './$types';
 import { db, articles, isPublic } from '$lib/server/db/index.js';
 import { and, asc, desc, eq, gt, isNotNull, ne, sql } from 'drizzle-orm';
 import { countArchived } from '$lib/server/articleList.js';
+import { loadSeries } from '$lib/server/series';
+import { FEATURED_SERIES, seriesSlug } from '$lib/series';
 
 // A post with a real video: not null and not an empty string left by the editor.
 const hasVideo = () => and(isNotNull(articles.youtubeUrl), ne(articles.youtubeUrl, ''));
@@ -27,6 +29,7 @@ async function loadStats() {
 
 export const load: PageServerLoad = async () => {
 	const statsP = loadStats();
+	const seriesP = loadSeries(seriesSlug(FEATURED_SERIES)).catch(() => null);
 	try {
 		const latestArticles = await db
 			.select()
@@ -62,6 +65,7 @@ export const load: PageServerLoad = async () => {
 
 		return {
 			stats: await statsP,
+			series: { name: FEATURED_SERIES, parts: (await seriesP)?.parts ?? [] },
 			latestVideo,
 			archivedCount,
 			nextPublication: next?.publishedAt ?? null,
@@ -72,7 +76,14 @@ export const load: PageServerLoad = async () => {
 		};
 	} catch (e) {
 		console.error('Error loading home data:', e);
-		return { articles: [], latestVideo: null, archivedCount: 0, nextPublication: null, stats: await statsP };
+		return {
+			articles: [],
+			latestVideo: null,
+			archivedCount: 0,
+			nextPublication: null,
+			stats: await statsP,
+			series: { name: FEATURED_SERIES, parts: [] }
+		};
 	}
 };
 

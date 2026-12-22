@@ -1,5 +1,6 @@
 <script lang="ts">
-	// "Serie: Ley 21.719 · parte 2 de 6" with prev/next. Data fields arrive with issue 10.
+	// "Serie: Ley 21.719 · parte 2 de 6" with prev/next; the series name links to its hub.
+	import { seriesHref } from '$lib/series';
 	type Link = { href: string; title: string } | null;
 	let {
 		name,
@@ -14,7 +15,9 @@
 
 <nav aria-label={es ? 'Serie' : 'Series'} class="rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800">
 	<p class="eyebrow">
-		{es ? 'Serie' : 'Series'}: {name} · {es ? 'parte' : 'part'} {part} {es ? 'de' : 'of'} {total}
+		{es ? 'Serie' : 'Series'}: <a href={seriesHref(name)} class="underline-offset-2 hover:underline">{name}</a> · {es
+			? 'parte'
+			: 'part'} {part} {es ? 'de' : 'of'} {total}
 	</p>
 	{#if prev || next}
 		<div class="mt-3 grid gap-3 sm:grid-cols-2">

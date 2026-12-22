@@ -1,3 +1,5 @@
+import { PRODUCTS } from '$lib/products';
+import { FEATURED_SERIES, seriesHref } from '$lib/series';
 import type { RequestHandler } from './$types';
 import { desc } from 'drizzle-orm';
 import { db, articles, isPublic } from '$lib/server/db/index.js';
@@ -5,7 +7,7 @@ import { newsletterEnabled } from '$lib/server/kit';
 
 const SITE = 'https://matiashernandez.dev';
 
-const basePages = ['', 'blog', 'blog/archivo', 'trabaja-conmigo', 'escaner-ley-21719', 'courses', 'about', 'uses', 'privacidad'];
+const basePages = ['', 'blog', 'blog/archivo', 'trabaja-conmigo', 'escaner-ley-21719', 'cursos', 'links', 'about', 'uses', 'privacidad'];
 
 const escape = (s: string) =>
 	s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -25,7 +27,12 @@ export const GET: RequestHandler = async () => {
 	// Posts whose canonical URL lives on another site (cross-posts) are left to that site.
 	const own = posts.filter((p) => !p.canonical || p.canonical.includes('matiashernandez.dev'));
 
-	const pages = newsletterEnabled() ? [...basePages, 'newsletter'] : basePages;
+	const pages = [
+		...basePages,
+		...(newsletterEnabled() ? ['newsletter'] : []),
+		...PRODUCTS.map((p) => `cursos/${p.slug}`),
+		seriesHref(FEATURED_SERIES).slice(1)
+	];
 
 	const urls = [
 		...pages.map((page) => `<url><loc>${SITE}/${page}</loc></url>`),

@@ -19,7 +19,8 @@
 			links: [
 				{ label: 'Blog', href: '/blog' },
 				{ label: 'Escáner Ley 21.719', href: '/escaner-ley-21719' },
-				{ label: 'Cursos publicados', href: '/courses' },
+				{ label: 'Cursos y talleres', href: '/cursos' },
+				{ label: 'Links', href: '/links' },
 				{ label: 'Newsletter', href: '/newsletter' },
 				{ label: 'Usos', href: '/uses' }
 			]

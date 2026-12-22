@@ -1,21 +1,8 @@
-<script lang="ts">
-	import { BOOKING_URL } from '$lib/site';
-</script>
-
+<!-- Consulting is inbound only: one quiet line on the home, never the main action. -->
 <section class="section">
-	<div class="grid gap-8 md:grid-cols-12 md:items-center">
-		<div class="space-y-4 md:col-span-8">
-			<h2 class="section-title">¿Tu equipo ya usa agentes, pero sin proceso ni métricas?</h2>
-			<p class="max-w-2xl text-zinc-600 dark:text-zinc-400">
-				Reviso tu repositorio y tu forma de trabajar, y te entrego un plan de 6 semanas para que tu equipo
-				entregue con agentes y lo pueda demostrar con números.
-			</p>
-		</div>
-		<div class="flex flex-col gap-3 md:col-span-4 md:items-end">
-			<a href={BOOKING_URL} class="btn-primary">Agenda una revisión gratuita</a>
-			<a href="/trabaja-conmigo" class="link-quiet">
-				Cómo funciona →
-			</a>
-		</div>
-	</div>
+	<p class="text-zinc-600 dark:text-zinc-400">
+		<strong class="text-zinc-900 dark:text-white">¿Tu equipo?</strong> Licencias para equipos y acompañamiento para
+		trabajar con agentes con proceso y métricas.
+		<a href="/trabaja-conmigo" class="font-semibold text-zinc-900 underline-offset-2 hover:underline dark:text-white">Trabaja conmigo →</a>
+	</p>
 </section>

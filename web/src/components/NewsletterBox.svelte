@@ -3,8 +3,8 @@
 	import type { SignupTag } from '$lib/newsletter';
 
 	let {
-		title = 'Ingeniería AI-native, cada semana',
-		description = 'Un correo a la semana sobre cómo trabajar con agentes en código de producción: flujos reales, errores, métricas y lo que sí funciona. En español.',
+		title = 'Una guía práctica por semana',
+		description = 'Una guía práctica por semana sobre IA para developers, en español. Sin humo.',
 		variant = 'full',
 		tag
 	}: { title?: string; description?: string; variant?: 'full' | 'compact'; tag: SignupTag } = $props();
@@ -14,7 +14,7 @@
 {#if variant === 'compact'}
 	<div class="space-y-3" aria-labelledby="{id}-title">
 		<p id="{id}-title" class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Newsletter semanal</p>
-		<p class="text-sm text-zinc-600 dark:text-zinc-400">Lo que aprendo trabajando con agentes, en tu correo.</p>
+		<p class="text-sm text-zinc-600 dark:text-zinc-400">Una guía práctica por semana sobre IA para developers. Sin humo.</p>
 		<NewsletterForm compact source="/footer" {tag} />
 	</div>
 {:else}

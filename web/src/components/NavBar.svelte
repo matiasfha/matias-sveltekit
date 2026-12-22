@@ -5,16 +5,14 @@
 
 	let mobileOpen = $state(false);
 
-	const allLinks = [
+	// Developer-first: the highlighted button is the newsletter; consulting is a plain link.
+	const links = [
 		{ label: 'Blog', href: '/blog' },
+		{ label: 'Cursos y talleres', href: '/cursos' },
 		{ label: 'Escáner', href: '/escaner-ley-21719' },
-		{ label: 'Cursos', href: '/courses' },
-		{ label: 'Newsletter', href: '/newsletter' },
+		{ label: 'Trabaja conmigo', href: '/trabaja-conmigo' },
 		{ label: 'Sobre mí', href: '/about' }
 	];
-	const links = $derived(
-		allLinks.filter((l) => l.href !== '/newsletter' || page.data.newsletterEnabled)
-	);
 </script>
 
 <header class="sticky top-0 z-50 w-full backdrop-blur-md bg-white/80 dark:bg-zinc-950/80 border-b border-zinc-200/60 dark:border-zinc-800/40 transition-colors">
@@ -45,9 +43,11 @@
 				</a>
 			{/each}
 
-			<a href="/trabaja-conmigo" class="ml-2 rounded-lg bg-zinc-900 px-3.5 py-1.5 text-sm font-semibold text-white transition hover:bg-zinc-700 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200">
-				Trabaja conmigo
+			{#if page.data.newsletterEnabled}
+			<a href="/newsletter" class="ml-2 rounded-lg bg-zinc-900 px-3.5 py-1.5 text-sm font-semibold text-white transition hover:bg-zinc-700 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200">
+				Suscríbete
 			</a>
+			{/if}
 
 			<div class="ml-2 pl-2 border-l border-zinc-200 dark:border-zinc-800/60 flex items-center">
 				<ThemeToggle />
@@ -84,13 +84,15 @@
 					{link.label}
 				</a>
 			{/each}
+			{#if page.data.newsletterEnabled}
 			<a
-				href="/trabaja-conmigo"
+				href="/newsletter"
 				onclick={() => (mobileOpen = false)}
 				class="mt-2 block rounded-md bg-zinc-900 px-3 py-2 text-base font-semibold text-white dark:bg-white dark:text-zinc-950"
 			>
-				Trabaja conmigo
+				Suscríbete
 			</a>
+			{/if}
 		</nav>
 	{/if}
 </header>

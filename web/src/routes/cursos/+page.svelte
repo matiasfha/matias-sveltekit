@@ -1,24 +1,39 @@
 <script lang="ts">
 	import type { PageData } from './$types';
 	import Seo from '$components/Seo.svelte';
+	import ProductCard from '$components/ProductCard.svelte';
+	import { PRODUCTS } from '$lib/products';
 
 	let { data }: { data: PageData } = $props();
 </script>
 
 <Seo
-	title="Cursos publicados"
-	keywords={['Cursos', 'JavaScript', 'TypeScript', 'React', 'egghead.io', 'Escuela Frontend']}
-	description="Cursos que he publicado en egghead.io, Escuela Frontend y por correo sobre JavaScript, TypeScript y React."
-	canonical="https://matiashernandez.dev/courses"
+	title="Cursos y talleres"
+	keywords={['Cursos', 'Talleres', 'Agentes de IA', 'Claude Code', 'egghead.io', 'Escuela Frontend']}
+	description="Kit, taller, curso y cohorte en español para trabajar con agentes de IA en código de producción. Más los cursos que publiqué en egghead.io y Escuela Frontend."
+	canonical="https://matiashernandez.dev/cursos"
 />
 
 <section class="max-w-3xl py-12 md:py-16">
-	<h1 class="text-4xl font-black tracking-tight text-zinc-900 dark:text-white md:text-5xl">
-		Enseñar es parte de cómo trabajo.
-	</h1>
+	<h1 class="text-4xl font-black tracking-tight text-zinc-900 dark:text-white md:text-5xl">Cursos y talleres</h1>
 	<p class="mt-5 text-lg text-zinc-600 dark:text-zinc-300">
-		Estos son cursos que he publicado sobre JavaScript, TypeScript y React en egghead.io y otras plataformas.
-		Siguen disponibles en cada plataforma.
+		Material en español para trabajar con agentes de IA como ingeniero: de un kit de plantillas a una cohorte de
+		cuatro semanas.
+	</p>
+</section>
+
+<section class="section">
+	<div class="grid gap-6 sm:grid-cols-2">
+		{#each PRODUCTS as product (product.slug)}
+			<ProductCard {product} />
+		{/each}
+	</div>
+</section>
+
+<section class="section">
+	<h2 class="section-title">Cursos publicados</h2>
+	<p class="mt-3 max-w-2xl text-zinc-600 dark:text-zinc-400">
+		Cursos sobre JavaScript, TypeScript y React en egghead.io y otras plataformas. Siguen disponibles en cada una.
 	</p>
 </section>
 

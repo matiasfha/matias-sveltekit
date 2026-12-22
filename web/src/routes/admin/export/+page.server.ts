@@ -61,7 +61,9 @@ export const actions: Actions = {
 				status: article.status || 'published',
 				canonical: article.canonical || `https://matiashernandez.dev/blog/${slug}`,
 				translationId: article.translationId || null,
-				featured: Boolean(article.featured)
+				featured: Boolean(article.featured),
+				youtubeUrl: article.youtubeUrl || null,
+				shortUrl: article.shortUrl || null
 			};
 
 			const yamlStr = yaml.dump(fmData, { lineWidth: -1 });

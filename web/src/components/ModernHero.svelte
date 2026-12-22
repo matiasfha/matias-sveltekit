@@ -3,6 +3,7 @@
 	import NewsletterForm from './NewsletterForm.svelte';
 	import { CREDENTIALS } from '$lib/site';
 	import { page } from '$app/state';
+	import { FEATURED_SERIES, seriesHref } from '$lib/series';
 </script>
 
 <section class="pt-2 pb-16 md:pt-12 md:pb-20">
@@ -10,29 +11,28 @@
 		<div class="space-y-5 lg:col-span-7">
 
 			<h1 class="rise text-[2rem] font-black leading-[1.1] tracking-tight text-zinc-900 dark:text-white sm:text-5xl lg:text-6xl">
-				Ingeniería AI-native para equipos de software en LatAm.
+				Aprende a trabajar con IA como ingeniero, no como usuario de chat.
 			</h1>
 
 			<p style="--i:1" class="rise max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-lg lg:text-xl">
-				Llevo casi dos décadas construyendo software en producción y enseñando a otros desarrolladores. Hoy ayudo a
-				equipos a trabajar con agentes como Claude Code, con procesos, evals y métricas que se pueden mostrar.
+				Llevo casi dos décadas construyendo software en producción. Cada semana publico una guía práctica, en
+				español, para developers que ya usan IA y quieren entender y dominar lo que hay detrás.
 			</p>
 
 			<!-- One primary action + one quiet link. Must stay above the fold on a phone. -->
 			<div style="--i:2" class="rise max-w-xl space-y-4 pt-1">
 				{#if page.data.newsletterEnabled}
-					<p class="text-sm font-medium text-zinc-800 dark:text-zinc-200">
-						Recibe cada semana lo que aprendo trabajando con agentes en código real.
-					</p>
-					<NewsletterForm source="/home-hero" tag="home" />
-					<a href="/trabaja-conmigo" class="link-quiet">
-						¿Buscas ayuda para tu equipo? Trabaja conmigo
+					<NewsletterForm source="/home-hero" tag="home" buttonLabel="Suscríbete" />
+					<a href={seriesHref(FEATURED_SERIES)} class="link-quiet">
+						Empieza por la serie
 						<ArrowRight class="h-4 w-4" aria-hidden="true" />
 					</a>
 				{:else}
 					<div class="flex flex-wrap items-center gap-x-6 gap-y-3">
-						<a href="/trabaja-conmigo" class="btn-primary">Trabaja conmigo</a>
-						<a href="/blog" class="link-quiet">Lee el blog <ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
+						<a href="/blog" class="btn-primary">Lee el blog</a>
+						<a href={seriesHref(FEATURED_SERIES)} class="link-quiet">
+							Empieza por la serie <ArrowRight class="h-4 w-4" aria-hidden="true" />
+						</a>
 					</div>
 				{/if}
 			</div>

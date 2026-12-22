@@ -39,7 +39,8 @@ export const load: PageServerLoad = async ({ params }) => {
 			tags,
 			banner: article.banner || '',
 			translationId: article.translationId || '',
-			youtubeUrl: article.youtubeUrl || ''
+			youtubeUrl: article.youtubeUrl || '',
+			shortUrl: article.shortUrl || ''
 		},
 		kitConfigured: !!env.KIT_API_KEY
 	};

@@ -6,8 +6,13 @@ export const SIGNUP_TAGS = [
 	'footer',
 	'newsletter',
 	'about',
+	'series',
+	'links',
 	'scanner-waitlist',
-	'product-waitlist'
+	'kit-waitlist',
+	'workshop-waitlist',
+	'course-waitlist',
+	'cohort-waitlist'
 ] as const;
 export type SignupTag = (typeof SIGNUP_TAGS)[number];
 

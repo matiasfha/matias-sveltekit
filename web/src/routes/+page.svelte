@@ -2,7 +2,8 @@
 	import type { PageData } from './$types';
 	import Seo from '$components/Seo.svelte';
 	import ModernHero from '$components/ModernHero.svelte';
-	import ThemesSection from '$components/ThemesSection.svelte';
+	import SeriesSection from '$components/SeriesSection.svelte';
+	import ProductSection from '$components/ProductSection.svelte';
 	import ScannerTeaser from '$components/ScannerTeaser.svelte';
 	import LatestArticlesSection from '$components/LatestArticlesSection.svelte';
 	import StatsSection from '$components/StatsSection.svelte';
@@ -14,7 +15,7 @@
 </script>
 
 <Seo
-	title="Matías Hernández — Ingeniería AI-native para equipos de software"
+	title="Matías Hernández — Trabaja con IA como ingeniero"
 	keywords={[
 		'Matías Hernández',
 		'AI-native',
@@ -25,7 +26,7 @@
 		'React',
 		'Ley 21.719'
 	]}
-	description="Ayudo a equipos de software en LatAm a trabajar con agentes de IA con procesos, evals y métricas. Artículos, videos y consultoría."
+	description="Una guía práctica por semana, en español, para developers que ya usan IA y quieren ir más allá del chat. Artículos, videos, cursos y talleres."
 	canonical="https://matiashernandez.dev"
 />
 
@@ -33,15 +34,16 @@
 {#if data.latestVideo?.youtubeUrl}
 	<LatestVideoSection video={data.latestVideo} />
 {/if}
-<ThemesSection />
-{#if data.newsletterEnabled}
-	<section class="section"><NewsletterBox tag="home" /></section>
-{/if}
+<SeriesSection name={data.series.name} parts={data.series.parts} />
 <LatestArticlesSection
 	articles={data.articles}
 	archivedCount={data.archivedCount}
 	nextPublication={data.nextPublication}
 />
+{#if data.newsletterEnabled}
+	<section class="section"><NewsletterBox tag="home" /></section>
+{/if}
+<ProductSection />
 <ScannerTeaser />
 {#if data.stats}
 	<StatsSection stats={data.stats} />

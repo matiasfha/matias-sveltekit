@@ -20,6 +20,7 @@ export function parseArticleForm(data: FormData) {
 	const slug = str('slug');
 	const content = String(data.get('content') ?? '');
 	const youtubeUrl = str('youtubeUrl') || null;
+	const shortUrl = str('shortUrl') || null;
 	const publishedAtRaw = str('publishedAt');
 	const publishedAt = publishedAtRaw ? new Date(publishedAtRaw) : new Date();
 
@@ -29,6 +30,7 @@ export function parseArticleForm(data: FormData) {
 	if (!content.trim()) errors.push('Content is required');
 	if (Number.isNaN(publishedAt.getTime())) errors.push('Publish date is not valid');
 	if (youtubeUrl && !youtubeId(youtubeUrl)) errors.push('That YouTube link is not valid');
+	if (shortUrl && !youtubeId(shortUrl)) errors.push('That YouTube Short link is not valid');
 	if (errors.length) return { error: fail(400, { message: errors.join('. ') }) } as const;
 
 	const status = str('status') === 'published' ? 'published' : 'draft';
@@ -61,6 +63,7 @@ export function parseArticleForm(data: FormData) {
 			translationId: str('translationId') || null,
 			featured: data.get('featured') === 'on',
 			youtubeUrl,
+			shortUrl,
 			publishedAt: publishedAt.toISOString(),
 			readingTime: readingTimeFor(content),
 			updatedAt: new Date().toISOString()
