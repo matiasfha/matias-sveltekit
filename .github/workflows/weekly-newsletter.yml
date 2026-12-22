@@ -1,0 +1,73 @@
+# Every Wednesday morning (Chile) the site builds the week's newsletter as a Kit draft,
+# then this workflow opens an issue that mentions Matías with the review checklist.
+# Nothing is sent: Matías reviews and sends from Kit (Thursday 9:00).
+name: Weekly newsletter draft
+
+on:
+  schedule:
+    - cron: '0 12 * * 3' # Wednesday 12:00 UTC = 9:00 Chile summer time, 8:00 winter time
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only report which posts would go in (no Kit draft, no issue)'
+        type: boolean
+        default: false
+
+permissions:
+  issues: write
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build the Kit draft
+        id: build
+        env:
+          PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: |
+          status=$(curl -sS -o result.json -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $PUBLISH_TOKEN" \
+            "https://matiashernandez.dev/admin/api/newsletter/weekly?dryRun=$DRY_RUN")
+          cat result.json
+          echo "http=$status" >> "$GITHUB_OUTPUT"
+
+      - name: Open an issue for Matías
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HTTP: ${{ steps.build.outputs.http }}
+        run: |
+          week=$(date -u +%Y-%m-%d)
+          result=$(jq -r '.status // "error"' result.json)
+          if [ "$HTTP" != "200" ] || [ "$result" = "error" ]; then
+            title="Newsletter $week: the draft failed"
+            body="@matiasfha the weekly job could not build the Kit draft (HTTP $HTTP).
+
+          \`\`\`
+          $(cat result.json)
+          \`\`\`
+
+          Run it again from Actions → Weekly newsletter draft → Run workflow, or use the \"Kit draft\" button in /admin."
+          elif [ "$result" = "skipped" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "Newsletter $week: skipped (no new posts)" \
+              --body "@matiasfha no post went out this week, so there is no draft and no email. Nothing to do." \
+              | xargs -I{} gh issue close {} --repo "$GITHUB_REPOSITORY" --reason "not planned"
+            exit 0
+          else
+            subject=$(jq -r '.subject' result.json)
+            posts=$(jq -r '.posts[] | "- https://matiashernandez.dev/blog/\(.slug) — \(.title)"' result.json)
+            title="Newsletter $week: draft ready — $subject"
+            body="@matiasfha the weekly draft is in Kit: https://app.kit.com/campaigns
+
+          **Subject:** $subject
+
+          **Posts in it:**
+          $posts
+
+          Before Thursday 9:00:
+          - [ ] Replace the bracketed intro with 2–3 lines in your voice
+          - [ ] Check subject, preview text and links
+          - [ ] Send (or schedule) from Kit, then close this issue"
+          fi
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"

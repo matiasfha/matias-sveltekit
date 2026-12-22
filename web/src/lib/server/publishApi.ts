@@ -6,7 +6,7 @@ import { youtubeId } from '$lib/youtube';
 const SITE = 'https://matiashernandez.dev';
 
 /** Paths an agent may call with `Authorization: Bearer <PUBLISH_TOKEN>` instead of the GitHub login. */
-export const PUBLISH_API_PATHS = ['/admin/api/articles', '/admin/api/upload'];
+export const PUBLISH_API_PATHS = ['/admin/api/articles', '/admin/api/upload', '/admin/api/newsletter/weekly'];
 
 /** Constant-time check of the bearer token. False when PUBLISH_TOKEN is unset, so the API stays closed. */
 export function hasPublishToken(request: Request) {
