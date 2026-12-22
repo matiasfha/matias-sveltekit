@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { PageData } from './$types.js';
+	import { coverSrc as coverSrcFor } from '$lib/cover';
 	import {
 		Calendar,
 		Clock,
@@ -33,6 +34,7 @@
 	let copied = $state(false);
 
 	const isArchived = $derived(data.article.era === 'archivo');
+	const coverSrc = $derived(coverSrcFor(data.article.banner, 1600));
 
 	// Generated branded card for current posts; archived posts keep their banner when they have one.
 	const ogImage = $derived(
@@ -281,15 +283,29 @@
 
 		<!-- Featured Banner Image -->
 		{#if data.article.banner}
-			<div
-				class="relative w-full aspect-video rounded-3xl overflow-hidden border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-900 mt-6"
-			>
-				<img
-					src={data.article.banner}
-					alt=""
-					class="w-full h-full object-cover"
-				/>
-			</div>
+			<figure class="mt-8">
+				<div class="relative aspect-[2/1] w-full overflow-hidden rounded-2xl bg-zinc-900">
+					<img
+						src={coverSrc}
+						alt=""
+						width="1600"
+						height="800"
+						fetchpriority="high"
+						decoding="async"
+						class="h-full w-full object-cover"
+					/>
+				</div>
+				{#if data.article.bannerCredit}
+					<figcaption class="mt-3 text-right text-xs text-zinc-500 dark:text-zinc-400">
+						{data.article.lang === 'es' ? 'Foto' : 'Photo'}:
+						{#if data.article.bannerCreditUrl}
+							<a href={data.article.bannerCreditUrl} target="_blank" rel="noopener noreferrer" class="underline decoration-zinc-400/60 underline-offset-2 hover:text-zinc-900 dark:hover:text-white">{data.article.bannerCredit}</a>
+						{:else}
+							{data.article.bannerCredit}
+						{/if}
+					</figcaption>
+				{/if}
+			</figure>
 		{/if}
 	</header>
 

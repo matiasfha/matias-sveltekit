@@ -38,6 +38,8 @@ export const load: PageServerLoad = async ({ params }) => {
 			...article,
 			tags,
 			banner: article.banner || '',
+			bannerCredit: article.bannerCredit || '',
+			bannerCreditUrl: article.bannerCreditUrl || '',
 			translationId: article.translationId || '',
 			youtubeUrl: article.youtubeUrl || '',
 			shortUrl: article.shortUrl || ''

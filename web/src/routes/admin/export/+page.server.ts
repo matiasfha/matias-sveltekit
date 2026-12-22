@@ -52,6 +52,8 @@ export const actions: Actions = {
 				date: article.publishedAt,
 				description: article.description,
 				banner: article.banner || null,
+				bannerCredit: article.bannerCredit || null,
+				bannerCreditUrl: article.bannerCreditUrl || null,
 				keywords: tags,
 				lang: article.lang || 'es',
 				era: article.era,

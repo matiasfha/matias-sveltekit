@@ -36,6 +36,13 @@
       "when": 1797953519534,
       "tag": "0004_post_short",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797962116230,
+      "tag": "0005_post_banner_credit",
+      "breakpoints": true
     }
   ]
 }

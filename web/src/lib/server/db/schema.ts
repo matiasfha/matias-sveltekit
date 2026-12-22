@@ -10,6 +10,8 @@ export const articles = pgTable('articles', {
 	description: text('description').notNull().default(''),
 	content: text('content').notNull(),
 	banner: text('banner'),
+	bannerCredit: text('banner_credit'), // who made the cover photo, e.g. 'Jane Doe en Unsplash'
+	bannerCreditUrl: text('banner_credit_url'), // link to the photo's page, for the credit
 	tags: text('tags').notNull().default('[]'), // JSON string array of tags/keywords
 	lang: text('lang').notNull().default('es'), // 'es' | 'en'
 	theme: text('theme'), // one of THEMES in $lib/site (current posts); null for the archive

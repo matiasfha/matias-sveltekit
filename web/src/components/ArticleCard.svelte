@@ -1,6 +1,7 @@
 <script lang="ts">
 	// Standard post card: theme badge, title, one-line summary, date, video icon.
 	import { Video } from 'lucide-svelte';
+	import { coverSrc } from '$lib/cover';
 
 	let {
 		href,
@@ -27,12 +28,7 @@
 
 	const minutes = $derived(readingTime?.match(/\d+/)?.[0] ?? null);
 
-	// Sanity banners are full-size PNGs (up to 4 MB); ask its CDN for a card-sized WebP.
-	const bannerSrc = $derived(
-		banner && banner.includes('cdn.sanity.io') && !banner.includes('?')
-			? `${banner}?w=800&auto=format&q=75`
-			: banner
-	);
+	const bannerSrc = $derived(coverSrc(banner, 800));
 
 	const formatted = $derived.by(() => {
 		const d = new Date(date);

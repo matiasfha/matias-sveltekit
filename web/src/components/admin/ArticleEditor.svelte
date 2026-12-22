@@ -32,6 +32,8 @@
 		description: string;
 		content: string;
 		banner: string;
+		bannerCredit?: string | null;
+		bannerCreditUrl?: string | null;
 		lang: 'es' | 'en' | string;
 		era?: 'actual' | 'archivo' | string;
 		theme?: string | null;
@@ -60,6 +62,8 @@
 	let description = $state(article.description);
 	let content = $state(article.content);
 	let banner = $state(article.banner);
+	let bannerCredit = $state(article.bannerCredit ?? '');
+	let bannerCreditUrl = $state(article.bannerCreditUrl ?? '');
 	let lang = $state(article.lang === 'en' ? 'en' : 'es');
 	let era = $state(article.era === 'archivo' ? 'archivo' : 'actual');
 	let theme = $state(article.theme ?? '');
@@ -85,7 +89,7 @@
 
 	// --- Derived ----------------------------------------------------------
 	const snapshot = $derived(
-		JSON.stringify({ title, slug, description, content, banner, lang, era, theme, series, seriesPart, status, tags, translationId, featured, youtubeUrl, shortUrl, publishedAtLocal })
+		JSON.stringify({ title, slug, description, content, banner, bannerCredit, bannerCreditUrl, lang, era, theme, series, seriesPart, status, tags, translationId, featured, youtubeUrl, shortUrl, publishedAtLocal })
 	);
 	let savedSnapshot = $state('');
 	const dirty = $derived(savedSnapshot !== '' && snapshot !== savedSnapshot);
@@ -154,7 +158,7 @@
 	function restoreBackup() {
 		if (!backup) return;
 		const d = backup.data as Record<string, never>;
-		({ title, slug, description, content, banner, lang, era, theme, series, seriesPart, status, tags, translationId, featured, youtubeUrl, shortUrl, publishedAtLocal } = d);
+		({ title, slug, description, content, banner, bannerCredit = '', bannerCreditUrl = '', lang, era, theme, series, seriesPart, status, tags, translationId, featured, youtubeUrl, shortUrl, publishedAtLocal } = d);
 		slugTouched = true;
 		backup = null;
 	}
@@ -488,6 +492,9 @@
 				{#if banner}
 					<img src={banner} alt="Portada" class="aspect-video w-full rounded-lg object-cover" />
 				{/if}
+				<input name="bannerCredit" bind:value={bannerCredit} placeholder="Crédito: Jane Doe en Unsplash" aria-label="Crédito de la foto" class={inputClass} />
+				<input name="bannerCreditUrl" bind:value={bannerCreditUrl} placeholder="Enlace del crédito: https://unsplash.com/photos/…" aria-label="Enlace del crédito" class={inputClass} />
+				<p class="text-xs text-zinc-500">Se muestra bajo la portada. Las fotos de Unsplash piden crédito al autor.</p>
 			</section>
 
 			<section class="space-y-3 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800">

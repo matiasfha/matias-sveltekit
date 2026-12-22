@@ -6,7 +6,7 @@ import { youtubeId } from '$lib/youtube';
 const SITE = 'https://matiashernandez.dev';
 
 /** Paths an agent may call with `Authorization: Bearer <PUBLISH_TOKEN>` instead of the GitHub login. */
-export const PUBLISH_API_PATHS = ['/admin/api/articles', '/admin/api/upload', '/admin/api/newsletter/weekly'];
+export const PUBLISH_API_PATHS = ['/admin/api/articles', '/admin/api/upload', '/admin/api/newsletter/weekly', '/admin/api/covers'];
 
 /** Constant-time check of the bearer token. False when PUBLISH_TOKEN is unset, so the API stays closed. */
 export function hasPublishToken(request: Request) {
@@ -36,6 +36,9 @@ export type ArticleFields = Partial<{
 	publishedAt: string;
 	youtubeUrl: string | null;
 	shortUrl: string | null;
+	banner: string | null;
+	bannerCredit: string | null;
+	bannerCreditUrl: string | null;
 	lang: 'es' | 'en';
 }>;
 
@@ -89,5 +92,12 @@ export function parseArticleJson(body: Input): { fields: ArticleFields } | { err
 		if (v && !youtubeId(v)) errors.push(`${k} is not a YouTube link`);
 		else fields[k] = v;
 	}
+	for (const k of ['banner', 'bannerCreditUrl'] as const) {
+		if (!has(k)) continue;
+		const v = text(k) || null;
+		if (v && !/^https:\/\/\S+$/.test(v)) errors.push(`${k} must be an https URL`);
+		else fields[k] = v;
+	}
+	if (has('bannerCredit')) fields.bannerCredit = text('bannerCredit') || null;
 	return errors.length ? { errors } : { fields };
 }

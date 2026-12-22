@@ -48,6 +48,8 @@ export function parseArticleForm(data: FormData) {
 			description: str('description'),
 			content,
 			banner: str('banner') || null,
+			bannerCredit: (str('banner') && str('bannerCredit')) || null,
+			bannerCreditUrl: (str('banner') && str('bannerCreditUrl')) || null,
 			lang,
 			era,
 			theme,
