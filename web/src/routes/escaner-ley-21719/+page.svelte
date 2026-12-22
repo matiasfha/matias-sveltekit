@@ -42,12 +42,12 @@
 			<div class="max-w-xl space-y-2">
 				{#if page.data.newsletterEnabled}
 					<p class="text-sm font-medium text-zinc-800 dark:text-zinc-200">
-						En desarrollo. En el newsletter cuento cómo lo construyo.
+						Se lanza en marzo. Déjame tu correo y te aviso el día del lanzamiento.
 					</p>
-					<NewsletterForm source="/escaner-ley-21719" buttonLabel="Suscríbete" tag="scanner" />
+					<NewsletterForm source="/escaner-ley-21719" buttonLabel="Avísame" tag="scanner-waitlist" />
 				{:else}
 					<p class="text-sm font-medium text-zinc-800 dark:text-zinc-200">
-						En desarrollo. Sígueme en LinkedIn para ver cómo avanza.
+						Se lanza en marzo. Sígueme en LinkedIn para enterarte del lanzamiento.
 					</p>
 					<a href={SOCIAL.linkedin} target="_blank" rel="noopener noreferrer" class="btn-secondary">Seguir en LinkedIn</a>
 				{/if}

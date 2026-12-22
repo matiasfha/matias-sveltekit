@@ -14,7 +14,7 @@ Source of intent: business plan doc https://claude.ai/artifact/F9HT4SH4exocZSkxk
 
 ## Decisions so far
 - Tracking moved to GitHub issues (label `relaunch`, #44–#51); this file keeps decisions only (2026-12-22).
-- Waitlists (products and scanner) stay closed until that work starts; /cursos shows past courses only; scanner page offers the regular newsletter (tag `scanner`) (#48, #49).
+- Product waitlists stay closed until that work starts; /cursos shows past courses only (#48). Scanner keeps its "Avísame" waitlist (tag `scanner-waitlist`) (#49).
 - Booking: https://cal.com/matiasfh/consultoria (#47). Sobre mí at /sobre-mi; Clevertech is now Lumenalta.
 - Spanish first; /trabaja-conmigo light (free 30-min review, only diagnosis priced "Desde CLP 400.000"); keep /uses and old courses; Kit for newsletter.
 - Backoffice: CodeMirror markdown + live preview, scheduling, Kit draft, YouTube field, preview links. Neon Postgres.
