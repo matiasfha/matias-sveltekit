@@ -7,7 +7,7 @@ export function newPreviewToken() {
 	return crypto.randomBytes(24).toString('base64url');
 }
 
-function readingTimeFor(content: string) {
+export function readingTimeFor(content: string) {
 	const words = content.trim().split(/\s+/).filter(Boolean).length;
 	return `${Math.max(1, Math.ceil(words / 200))} min read`;
 }

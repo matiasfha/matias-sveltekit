@@ -1,9 +1,9 @@
 import { error } from '@sveltejs/kit';
-import { productBySlug } from '$lib/products';
+import { PRODUCTS_LIVE, productBySlug } from '$lib/products';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = ({ params }) => {
-	const product = productBySlug(params.slug);
+	const product = PRODUCTS_LIVE ? productBySlug(params.slug) : null;
 	if (!product) error(404, 'No encontrado');
 	return { product };
 };

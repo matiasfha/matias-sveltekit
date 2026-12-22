@@ -4,6 +4,7 @@
 	import { page } from '$app/state';
 	import { SOCIAL } from '$lib/site';
 	import { youtubeId } from '$lib/youtube';
+	import { PRODUCTS_LIVE } from '$lib/products';
 
 	let { data } = $props();
 </script>
@@ -60,7 +61,7 @@
 	{/if}
 
 	<nav class="grid gap-2 text-center" aria-label="Más">
-		<a href="/cursos" class="btn-secondary">Cursos y talleres</a>
+		<a href="/cursos" class="btn-secondary">{PRODUCTS_LIVE ? 'Cursos y talleres' : 'Cursos'}</a>
 		<a href="/trabaja-conmigo" class="link-quiet justify-center">Trabaja conmigo</a>
 		<a href={SOCIAL.youtube} target="_blank" rel="noopener noreferrer" class="link-quiet justify-center">YouTube</a>
 	</nav>

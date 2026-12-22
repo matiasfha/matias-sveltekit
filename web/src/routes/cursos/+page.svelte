@@ -2,32 +2,51 @@
 	import type { PageData } from './$types';
 	import Seo from '$components/Seo.svelte';
 	import ProductCard from '$components/ProductCard.svelte';
-	import { PRODUCTS } from '$lib/products';
+	import WaitlistBlock from '$components/WaitlistBlock.svelte';
+	import { PRODUCTS, PRODUCTS_LIVE } from '$lib/products';
 
 	let { data }: { data: PageData } = $props();
 </script>
 
 <Seo
-	title="Cursos y talleres"
+	title={PRODUCTS_LIVE ? 'Cursos y talleres' : 'Cursos'}
 	keywords={['Cursos', 'Talleres', 'Agentes de IA', 'Claude Code', 'egghead.io', 'Escuela Frontend']}
 	description="Kit, taller, curso y cohorte en español para trabajar con agentes de IA en código de producción. Más los cursos que publiqué en egghead.io y Escuela Frontend."
 	canonical="https://matiashernandez.dev/cursos"
 />
 
 <section class="max-w-3xl py-12 md:py-16">
-	<h1 class="text-4xl font-black tracking-tight text-zinc-900 dark:text-white md:text-5xl">Cursos y talleres</h1>
+	<h1 class="text-4xl font-black tracking-tight text-zinc-900 dark:text-white md:text-5xl">
+		{PRODUCTS_LIVE ? 'Cursos y talleres' : 'Cursos'}
+	</h1>
 	<p class="mt-5 text-lg text-zinc-600 dark:text-zinc-300">
-		Material en español para trabajar con agentes de IA como ingeniero: de un kit de plantillas a una cohorte de
-		cuatro semanas.
+		{#if PRODUCTS_LIVE}
+			Material en español para trabajar con agentes de IA como ingeniero: de un kit de plantillas a una cohorte de
+			cuatro semanas.
+		{:else}
+			Estoy preparando material en español para trabajar con agentes de IA como ingeniero. Mientras, aquí están los
+			cursos que ya publiqué.
+		{/if}
 	</p>
 </section>
 
 <section class="section">
-	<div class="grid gap-6 sm:grid-cols-2">
-		{#each PRODUCTS as product (product.slug)}
-			<ProductCard {product} />
-		{/each}
-	</div>
+	{#if PRODUCTS_LIVE}
+		<div class="grid gap-6 sm:grid-cols-2">
+			{#each PRODUCTS as product (product.slug)}
+				<ProductCard {product} />
+			{/each}
+		</div>
+	{:else}
+		<div class="max-w-xl">
+			<WaitlistBlock
+				name="Próximamente: kit, taller y cohorte en español"
+				expected="2027"
+				tag="kit-waitlist"
+				source="/cursos"
+			/>
+		</div>
+	{/if}
 </section>
 
 <section class="section">

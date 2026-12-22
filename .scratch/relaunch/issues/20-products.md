@@ -11,3 +11,6 @@ Source: Site improvement plan (Product pages and checkout, Cursos y talleres).
 
 ## Answer
 `$lib/products.ts`: kit (USD 19, Ene 2027), taller (49, May), curso (79, Jun), cohorte (249, Oct). Copy drafted from the plans: Matías to review. Team option = "Para tu equipo, más de 5 personas → Escríbeme" (no invented team price). /cursos = product cards + past courses; /courses 301 → /cursos. /cursos/[slug] template (outcome, lo que podrás hacer, qué incluye, para quién, price block, FAQ); waitlist block tagged kit/workshop/course/cohort-waitlist until `checkoutUrl` is set. /gracias?producto=slug (noindex): access note, newsletter, next product. Plausible `Checkout` event on buy clicks (`$lib/analytics`). Open: pick merchant of record, paste checkout URLs, set its success URL to /gracias?producto=<slug>, and tag buyers in Kit (webhook, once the provider is chosen).
+
+## Update (2026-12-22)
+Not selling yet: `PRODUCTS_LIVE = false` in `$lib/products.ts` hides product pages (404), the home product block, team licenses on /trabaja-conmigo, /gracias and sitemap entries; nav says "Cursos". Flip it to true when the first checkout URL exists.

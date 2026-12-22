@@ -12,13 +12,20 @@ export const load: PageServerLoad = async () => {
 				slug: articles.slug,
 				title: articles.title,
 				shortUrl: articles.shortUrl,
+				youtubeUrl: articles.youtubeUrl,
 				publishedAt: articles.publishedAt
 			})
 			.from(articles)
 			.where(and(isPublic(), eq(articles.era, 'actual'), eq(articles.lang, 'es')))
 			.orderBy(desc(articles.publishedAt))
 			.limit(6);
-		return { posts };
+		// A Short pasted in the video field counts too.
+		return {
+			posts: posts.map(({ youtubeUrl, ...p }) => ({
+				...p,
+				shortUrl: p.shortUrl || (youtubeUrl?.includes('/shorts/') ? youtubeUrl : null)
+			}))
+		};
 	} catch (e) {
 		console.error('Error loading /links:', e);
 		return { posts: [] };

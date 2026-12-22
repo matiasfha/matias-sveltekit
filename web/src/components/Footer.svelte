@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { CONTACT_EMAIL, SOCIAL } from '$lib/site';
 	import { page } from '$app/state';
+	import { PRODUCTS_LIVE } from '$lib/products';
 	import NewsletterBox from './NewsletterBox.svelte';
 
 	// Compact signup in the footer, except where the page itself is the signup (or private).
@@ -19,7 +20,7 @@
 			links: [
 				{ label: 'Blog', href: '/blog' },
 				{ label: 'Escáner Ley 21.719', href: '/escaner-ley-21719' },
-				{ label: 'Cursos y talleres', href: '/cursos' },
+				{ label: PRODUCTS_LIVE ? 'Cursos y talleres' : 'Cursos', href: '/cursos' },
 				{ label: 'Links', href: '/links' },
 				{ label: 'Newsletter', href: '/newsletter' },
 				{ label: 'Usos', href: '/uses' }
@@ -29,7 +30,7 @@
 			title: 'Trabajo',
 			links: [
 				{ label: 'Trabaja conmigo', href: '/trabaja-conmigo' },
-				{ label: 'Sobre mí', href: '/about' },
+				{ label: 'Sobre mí', href: '/sobre-mi' },
 				{ label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` }
 			]
 		},

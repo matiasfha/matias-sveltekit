@@ -15,3 +15,7 @@ Today /about comes from Sanity via `[slug]`. Move it into the repo (or DB) as a 
 
 ## Plan update (2026-12-18)
 The site improvement plan now has ready-to-use "Experiencia" and "Enseñanza" sections (Mozio, Modus Create, Clevertech, Gun.io, WillDom, Toptal, Flexiana, g2i). Matías to confirm roles and Clevertech's current name before publishing.
+
+## Progress (2026-12-22)
+Built `/sobre-mi` (Spanish, in the repo, no Sanity): one line, short story (from the old page), Experiencia (plan copy), "Por qué IA, y por qué ahora" (draft), Enseñanza, Lo que estoy construyendo, Reconocimientos 2020, newsletter (tag `about`), quiet Trabaja conmigo link. `/about` → 301 `/sobre-mi`; nav, footer, sitemap updated. Buy Me a Coffee and the English company list are gone.
+Matías before launch: confirm the role lines (Clevertech sub-team, Gun.io/WillDom, Toptal/Flexiana/g2i), Clevertech's current name, and rewrite "Por qué IA, y por qué ahora" in your own words. Current employer is not named.

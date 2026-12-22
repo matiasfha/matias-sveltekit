@@ -2,16 +2,17 @@
 	import ThemeToggle from './ThemeToggle.svelte';
 	import { Menu, X } from 'lucide-svelte';
 	import { page } from '$app/state';
+	import { PRODUCTS_LIVE } from '$lib/products';
 
 	let mobileOpen = $state(false);
 
 	// Developer-first: the highlighted button is the newsletter; consulting is a plain link.
 	const links = [
 		{ label: 'Blog', href: '/blog' },
-		{ label: 'Cursos y talleres', href: '/cursos' },
+		{ label: PRODUCTS_LIVE ? 'Cursos y talleres' : 'Cursos', href: '/cursos' },
 		{ label: 'Escáner', href: '/escaner-ley-21719' },
 		{ label: 'Trabaja conmigo', href: '/trabaja-conmigo' },
-		{ label: 'Sobre mí', href: '/about' }
+		{ label: 'Sobre mí', href: '/sobre-mi' }
 	];
 </script>
 

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Seo from '$components/Seo.svelte';
 	import { BOOKING_URL, CASE_STUDIES, CONTACT_EMAIL, CREDENTIALS } from '$lib/site';
+	import { PRODUCTS_LIVE } from '$lib/products';
 
 	const forWho = [
 		'Equipos de cualquier tamaño que ya usan IA, pero cada persona a su manera',
@@ -81,6 +82,7 @@
 	</div>
 </section>
 
+{#if PRODUCTS_LIVE}
 <section class="section">
 	<h2 class="section-title">Para tu equipo</h2>
 	<div class="mt-8 grid gap-6 md:grid-cols-2">
@@ -101,6 +103,7 @@
 	</div>
 	<p class="mt-4 text-sm text-zinc-600 dark:text-zinc-400"><a href="/cursos" class="underline">Ver cursos y talleres</a></p>
 </section>
+{/if}
 
 <section id="como-funciona" class="section">
 	<h2 class="section-title">Cómo funciona</h2>
@@ -186,7 +189,7 @@
 			Soy Matías Hernández. Llevo casi dos décadas construyendo software en producción y enseñando a otros
 			desarrolladores en cursos, artículos y podcasts.
 		</p>
-		<a href="/about" class="link-quiet">Más sobre mí →</a>
+		<a href="/sobre-mi" class="link-quiet">Más sobre mí →</a>
 	</div>
 	<ul class="space-y-3">
 		{#each CREDENTIALS as item}

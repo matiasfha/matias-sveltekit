@@ -5,6 +5,7 @@ import { sequence } from '@sveltejs/kit/hooks';
 import * as Sentry from '@sentry/sveltekit';
 import { building, dev } from '$app/environment';
 import { env } from '$env/dynamic/private';
+import { PUBLISH_API_PATHS, hasPublishToken } from '$lib/server/publishApi';
 
 const appHandle: Handle = async ({ event, resolve }) => {
 	const session = await auth.api.getSession({
@@ -32,7 +33,9 @@ const appHandle: Handle = async ({ event, resolve }) => {
 	const path = event.url.pathname;
 	if (path === '/admin' || path.startsWith('/admin/')) {
 		const isLogin = path === '/admin/login';
-		if (!isLogin && !isAdmin(event.locals.user)) {
+		// Agents publish with a bearer token (PUBLISH_TOKEN) instead of the GitHub login.
+		const agent = PUBLISH_API_PATHS.includes(path) && hasPublishToken(event.request);
+		if (!isLogin && !agent && !isAdmin(event.locals.user)) {
 			if (event.request.method === 'GET') {
 				redirect(303, `/admin/login?redirectTo=${encodeURIComponent(path)}`);
 			}

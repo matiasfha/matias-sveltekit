@@ -17,7 +17,8 @@ Source of intent: business plan doc https://claude.ai/artifact/F9HT4SH4exocZSkxk
 - Backoffice: CodeMirror markdown + live preview, scheduling, Kit draft, YouTube field, preview links. Neon Postgres.
 - No IaC (free tiers, ~10 vars): use `.env.example` + checklist instead (issue 09).
 - Sentry project matiashernandez-dev; no Session Replay (privacy promise) (issue 05).
-- Products in `$lib/products.ts`, waitlist until a checkout URL is set; /cursos = Cursos y talleres (issue 20). Series hubs at /blog/serie/[slug] (21). /links + `short_url` on posts (22). "Para tu equipo" on /trabaja-conmigo (23). Developer-first home/header (19).
+- Products in `$lib/products.ts`, waitlist until a checkout URL is set; /cursos = Cursos y talleres (issue 20). Series hubs at /blog/serie/[slug] (21). /links + `short_url` on posts (22). "Para tu equipo" on /trabaja-conmigo (23). Developer-first home/header (19). Products hidden until `PRODUCTS_LIVE` (20).
+- Publishing API: POST/PATCH /admin/api/articles + upload with Bearer PUBLISH_TOKEN (issue 24). /sobre-mi replaces Sanity /about (11, roles to confirm).
 - Developer-first audience (decided 2026-12-22). Every page does one of three things, in order: get a subscriber, sell a product, start a consulting conversation (inbound only, never the main CTA). One main action per page, max two CTAs in view. Diagnosis stays "Desde CLP 400.000".
 - Old content stays as an archive (English included); every existing URL keeps working.
 - Hosting: move Vercel → Cloudflare after launch polish (Vercel Hobby is non-commercial) (issue 08).

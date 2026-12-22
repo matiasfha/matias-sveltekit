@@ -3,6 +3,12 @@
 // Checkout runs on a merchant of record (Lemon Squeezy, Gumroad or Hotmart, not chosen yet): paste its URL here.
 import type { SignupTag } from './newsletter';
 
+/**
+ * Off until the first product is ready to sell: hides product pages, the home product block,
+ * team licenses and /gracias. /cursos then shows past courses plus one "Próximamente" waitlist.
+ */
+export const PRODUCTS_LIVE = false;
+
 export type Product = {
 	slug: string;
 	name: string;
