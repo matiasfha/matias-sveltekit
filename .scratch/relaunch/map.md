@@ -16,6 +16,7 @@ Source of intent: business plan doc https://claude.ai/artifact/F9HT4SH4exocZSkxk
 - Spanish first; /trabaja-conmigo light (free 30-min review, only diagnosis priced "Desde CLP 400.000"); keep /uses and old courses; Kit for newsletter.
 - Backoffice: CodeMirror markdown + live preview, scheduling, Kit draft, YouTube field, preview links. Neon Postgres.
 - No IaC (free tiers, ~10 vars): use `.env.example` + checklist instead (issue 09).
+- Sentry project matiashernandez-dev; no Session Replay (privacy promise) (issue 05).
 - Every page does one of two things: get a subscriber or start a consulting conversation. One main action per page, max two CTAs in view.
 - Old content stays as an archive (English included); every existing URL keeps working.
 - Hosting: move Vercel → Cloudflare after launch polish (Vercel Hobby is non-commercial) (issue 08).
