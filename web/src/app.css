@@ -122,11 +122,16 @@
 	/* Browser surfaces carry the palette too. */
 	:root {
 		--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+		/* Prose links and inline code (tailwind.config.cjs typography). */
+		--prose-link: #0e7490; /* cyan-700, 5.4:1 on white */
+		--prose-code: #0e7490;
 		accent-color: #0891b2;
 		caret-color: #0891b2;
 		scrollbar-color: #d4d4d8 transparent;
 	}
 	.dark {
+		--prose-link: #22d3ee; /* cyan-400, 11:1 on zinc-950 */
+		--prose-code: #67e8f9;
 		accent-color: #22d3ee;
 		caret-color: #22d3ee;
 		scrollbar-color: #3f3f46 transparent;

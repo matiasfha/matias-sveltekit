@@ -33,30 +33,29 @@ module.exports = {
 				'blueGray': '#94a3b8'
 			},
 			typography: theme => {
-				const fontSize = size => {
-					const result = theme(`fontSize.${size}`)
-					return Array.isArray(result) ? result[0] : result
-				}
 				return {
 					DEFAULT: {
 						css: [
 							{
+								// Colours come from variables so `dark:prose-invert` (and prose-zinc) can swap them.
+								// Fixed colours here stayed zinc-900 in dark mode: dark headings on a dark page.
 								a: {
 									textDecoration: 'none',
 									whiteSpace: 'pre-wrap',
-									color: '#0e7490' // cyan-700: 5.4:1 on white (AA)
+									color: 'var(--prose-link)' // app.css: cyan-700 light (5.4:1), cyan-400 dark
 								},
 								hr: { borderColor: theme('colors.zinc.200') },
-								'strong, h1, h2, h3, h4, h5, h6': {
-									color: theme('colors.zinc.900')
-								},
 								'h1, h2, h3, h4, h5, h6': {
-									margin: '0 auto',
+									color: 'var(--tw-prose-headings)',
 									whiteSpace: 'pre-wrap'
 								},
+								// Bold is emphasis, not a size change.
+								// More space above a heading than below it (the old 0 margin glued it to the text).
+								h2: { marginTop: '2em', marginBottom: '0.5em' },
+								h3: { marginTop: '1.75em', marginBottom: '0.5em' },
 								strong: {
-									fontWeight: theme('fontWeight.bold'),
-									fontSize: fontSize('lg'),
+									color: 'var(--tw-prose-bold)',
+									fontWeight: theme('fontWeight.bold')
 								},
 								pre: {
 									backgroundColor: theme('colors.zinc.900')
@@ -67,13 +66,13 @@ module.exports = {
 									padding: '4.5px 6px',
 									margin: '1px -1px',
 									borderRadius: '3px',
-									color: '#0e7490',
+									color: 'var(--prose-code)',
 									fontStyle: 'normal'
 								},
 								'code::before': { content: 'none' },
 								'code::after': { content: 'none' },
 								th: {
-									color: theme('colors.zinc.900')
+									color: 'var(--tw-prose-headings)'
 								}
 							}
 						]
