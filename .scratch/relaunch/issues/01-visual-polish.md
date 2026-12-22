@@ -1,6 +1,6 @@
 # Design pass: hierarchy, components, reading, a11y
 Type: task
-Status: open
+Status: moved
 Owner: Matías reviews, Claude implements
 Source: Site improvement plan https://claude.ai/artifact/BWg2bgMiQCVVfANPEsJrDX (section 2)
 
@@ -61,3 +61,6 @@ Claude has only checked status codes, never the visuals. Matías: add findings u
 - Tap targets: footer links ~32px tall ("X" → "X (Twitter)"); post share/copy buttons 44px; post tag chips + lang badge 30px.
 - Prism comment colour #637777 → #8a9b9b (4.2:1 → 6.9:1 on #09090b).
 - Remaining from that review belong to issue 12: /blog English chrome, "All (97)" vs home "87" (translations counted twice), long tag cloud on mobile (show top 8 + "Ver todos").
+
+## Moved
+Tracked in GitHub issue #45 (2026-12-22).

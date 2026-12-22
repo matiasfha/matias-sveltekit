@@ -15,10 +15,10 @@
 - Modern **Minimalist Tech Creator UI**: Inspired by Kent C. Dodds and James Q. Quick, featuring dedicated podcast players (*Café con Tech*, *Control Remoto*), courses showcase, and *MicroBytes* newsletter capture.
 
 ## Current effort
-- Site relaunch: start at `.scratch/relaunch/map.md` (facts, decisions, task order). Earlier notes below may be outdated.
+- Site relaunch: open work is in GitHub issues (label `relaunch`); decisions in `.scratch/relaunch/map.md`. Earlier notes below may be outdated.
 
 ## Issue tracker
-- Local markdown under `.scratch/<feature>/`. See `docs/agents/issue-tracker.md`.
+- GitHub issues (hard rule: all tracking goes there). See `docs/agents/issue-tracker.md`.
 
 ## Domain docs
 - `GLOSSARY.md` and `docs/adr/`. See `docs/agents/domain.md`.

@@ -2,7 +2,6 @@
 	import type { PageData } from './$types';
 	import Seo from '$components/Seo.svelte';
 	import ProductCard from '$components/ProductCard.svelte';
-	import WaitlistBlock from '$components/WaitlistBlock.svelte';
 	import { PRODUCTS, PRODUCTS_LIVE } from '$lib/products';
 
 	let { data }: { data: PageData } = $props();
@@ -24,37 +23,30 @@
 			Material en español para trabajar con agentes de IA como ingeniero: de un kit de plantillas a una cohorte de
 			cuatro semanas.
 		{:else}
-			Estoy preparando material en español para trabajar con agentes de IA como ingeniero. Mientras, aquí están los
-			cursos que ya publiqué.
+			Cursos que he publicado sobre JavaScript, TypeScript y React en egghead.io y otras plataformas. Siguen
+			disponibles en cada una.
 		{/if}
 	</p>
 </section>
 
-<section class="section">
-	{#if PRODUCTS_LIVE}
+{#if PRODUCTS_LIVE}
+	<section class="section">
 		<div class="grid gap-6 sm:grid-cols-2">
 			{#each PRODUCTS as product (product.slug)}
 				<ProductCard {product} />
 			{/each}
 		</div>
-	{:else}
-		<div class="max-w-xl">
-			<WaitlistBlock
-				name="Próximamente: kit, taller y cohorte en español"
-				expected="2027"
-				tag="kit-waitlist"
-				source="/cursos"
-			/>
-		</div>
-	{/if}
-</section>
+	</section>
+{/if}
 
+{#if PRODUCTS_LIVE}
 <section class="section">
 	<h2 class="section-title">Cursos publicados</h2>
 	<p class="mt-3 max-w-2xl text-zinc-600 dark:text-zinc-400">
 		Cursos sobre JavaScript, TypeScript y React en egghead.io y otras plataformas. Siguen disponibles en cada una.
 	</p>
 </section>
+{/if}
 
 <section class="section">
 	{#if data.courses.length}

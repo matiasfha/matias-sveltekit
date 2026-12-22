@@ -8,20 +8,20 @@
 	const experience = [
 		{ company: 'Mozio', role: 'lideré equipos de desarrollo.' },
 		{ company: 'Modus Create', role: 'lideré equipos de desarrollo.' },
-		{ company: 'Clevertech', role: 'lideré un sub-equipo.' },
-		{ company: 'Gun.io y WillDom', role: 'desarrollo de software para clientes en EE.UU.' },
-		{ company: 'Toptal, Flexiana y g2i', role: 'proyectos para distintos clientes.' }
+		{ company: 'Lumenalta (antes Clevertech)', role: 'lideré un sub-equipo.' },
+		{ company: 'Gun.io', role: 'desarrollo de software para clientes en EE.UU.' },
+		{ company: 'WillDom', role: 'desarrollo de software para clientes en EE.UU.' },
+		{ company: 'Toptal', role: 'proyectos para distintos clientes.' },
+		{ company: 'Flexiana', role: 'proyectos para distintos clientes.' },
+		{ company: 'g2i', role: 'proyectos para distintos clientes.' }
 	];
 	const teaching = [
 		{ label: 'Instructor en egghead.io', href: 'https://egghead.io/instructors/matias-francisco-hernandez-arellano' },
 		{ label: 'Autor en Escuela Frontend', href: 'https://www.escuelafrontend.com' },
 		{ label: 'Creador del podcast Café con Tech', href: PODCAST_URL }
 	];
-	const recognition = [
-		'Instructor en egghead.io (2020)',
-		'Auth0 Ambassador (2020)',
-		'Autor en freeCodeCamp, en español e inglés (2020)',
-		'Cloudinary Media Developer Expert (2020)'
+	const teachingMore = [
+		{ label: 'Autor en freeCodeCamp, en español e inglés', href: 'https://www.freecodecamp.org/espanol/news/author/matias-hernandez/' }
 	];
 </script>
 
@@ -83,7 +83,7 @@
 
 	<h2>Enseñanza</h2>
 	<ul>
-		{#each teaching as item}
+		{#each [...teaching, ...teachingMore] as item}
 			<li><a href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a></li>
 		{/each}
 	</ul>
@@ -95,12 +95,6 @@
 		<li><a href="/cursos">Cursos</a> que publiqué en egghead.io y otras plataformas.</li>
 	</ul>
 
-	<h2>Reconocimientos</h2>
-	<ul>
-		{#each recognition as item}
-			<li>{item}</li>
-		{/each}
-	</ul>
 </div>
 
 {#if page.data.newsletterEnabled}

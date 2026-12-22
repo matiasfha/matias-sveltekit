@@ -1,6 +1,6 @@
 # Newsletter: Kit, tags, placements, welcome email
 Type: task
-Status: open
+Status: moved
 Blocked by: 16
 Source: Site improvement plan https://claude.ai/artifact/BWg2bgMiQCVVfANPEsJrDX (Newsletter, Newsletter copy)
 
@@ -19,3 +19,6 @@ Code done:
 - Consent line in every form (issue 16). Home empty-state box removed (would sit next to the new box).
 - Checked with a fake Kit API (create tag on first use, cache reuse) and in dev (each page renders the right tag).
 Left for Matías in Kit: API key + form id in Vercel, double opt-in on the form, Spanish welcome email. Then one test signup per placement to close.
+
+## Moved
+Tracked in GitHub issue #46 (2026-12-22).

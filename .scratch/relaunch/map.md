@@ -13,6 +13,9 @@ Source of intent: business plan doc https://claude.ai/artifact/F9HT4SH4exocZSkxk
 - Design rules: root `DESIGN.md`. Product direction: root `PRODUCT.md`.
 
 ## Decisions so far
+- Tracking moved to GitHub issues (label `relaunch`, #44–#51); this file keeps decisions only (2026-12-22).
+- Waitlists (products and scanner) stay closed until that work starts; /cursos shows past courses only; scanner page offers the regular newsletter (tag `scanner`) (#48, #49).
+- Booking: https://cal.com/matiasfh/consultoria (#47). Sobre mí at /sobre-mi; Clevertech is now Lumenalta.
 - Spanish first; /trabaja-conmigo light (free 30-min review, only diagnosis priced "Desde CLP 400.000"); keep /uses and old courses; Kit for newsletter.
 - Backoffice: CodeMirror markdown + live preview, scheduling, Kit draft, YouTube field, preview links. Neon Postgres.
 - No IaC (free tiers, ~10 vars): use `.env.example` + checklist instead (issue 09).

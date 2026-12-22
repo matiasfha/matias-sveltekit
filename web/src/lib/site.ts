@@ -2,8 +2,8 @@
 
 export const CONTACT_EMAIL = 'hola@matiashernandez.dev';
 
-// TODO: replace with the real booking link (Cal.com, SavvyCal…) for the free 30-minute review.
-export const BOOKING_URL = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Revisión gratuita de 30 minutos')}`;
+// Free 30-minute review on Cal.com. The email stays visible on /trabaja-conmigo as a fallback.
+export const BOOKING_URL = 'https://cal.com/matiasfh/consultoria';
 
 // Set once the scanner repo is public (planned for March 2027).
 export const SCANNER_REPO_URL: string | null = null;
@@ -21,7 +21,7 @@ export const PODCAST_URL = 'https://podcasters.spotify.com/pod/show/cafecontech'
 // Home hero strip + "Quién soy" on /trabaja-conmigo. Copy from the site improvement plan (2026-12-18).
 export const CREDENTIALS = [
 	'Casi dos décadas en software de producción',
-	'Equipos en EE.UU.: Mozio, Modus Create, Clevertech, Gun.io y WillDom',
+	'Equipos en EE.UU.: Mozio, Modus Create, Lumenalta, Gun.io y WillDom',
 	'Lideré equipos en Mozio y Modus Create',
 	'Instructor en egghead.io · Creador de Café con Tech'
 ];

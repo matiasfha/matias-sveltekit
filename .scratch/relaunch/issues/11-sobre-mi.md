@@ -1,6 +1,6 @@
 # Rewrite "Sobre mí" in Spanish
 Type: task
-Status: open
+Status: resolved
 Owner: Matías writes, Claude builds
 Source: Site improvement plan https://claude.ai/artifact/BWg2bgMiQCVVfANPEsJrDX (Sobre mí)
 
@@ -19,3 +19,6 @@ The site improvement plan now has ready-to-use "Experiencia" and "Enseñanza" se
 ## Progress (2026-12-22)
 Built `/sobre-mi` (Spanish, in the repo, no Sanity): one line, short story (from the old page), Experiencia (plan copy), "Por qué IA, y por qué ahora" (draft), Enseñanza, Lo que estoy construyendo, Reconocimientos 2020, newsletter (tag `about`), quiet Trabaja conmigo link. `/about` → 301 `/sobre-mi`; nav, footer, sitemap updated. Buy Me a Coffee and the English company list are gone.
 Matías before launch: confirm the role lines (Clevertech sub-team, Gun.io/WillDom, Toptal/Flexiana/g2i), Clevertech's current name, and rewrite "Por qué IA, y por qué ahora" in your own words. Current employer is not named.
+
+## Answer
+Companies listed separately; Clevertech → Lumenalta (also in the credentials strip). Recognitions: only current ones kept (egghead instructor, freeCodeCamp author, under Enseñanza); Auth0 and Cloudinary dropped. "Por qué IA" copy review → GitHub #45.

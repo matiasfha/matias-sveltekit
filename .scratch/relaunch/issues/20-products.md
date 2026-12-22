@@ -14,3 +14,6 @@ Source: Site improvement plan (Product pages and checkout, Cursos y talleres).
 
 ## Update (2026-12-22)
 Not selling yet: `PRODUCTS_LIVE = false` in `$lib/products.ts` hides product pages (404), the home product block, team licenses on /trabaja-conmigo, /gracias and sitemap entries; nav says "Cursos". Flip it to true when the first checkout URL exists.
+
+## Moved
+Tracked in GitHub issue #48 (2026-12-22).
