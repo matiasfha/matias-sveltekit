@@ -35,8 +35,8 @@ async function tagId(name: string, headers: Record<string, string>): Promise<num
 export type SubscribeResult = { ok: true } | { ok: false; reason: 'config' | 'kit' };
 
 /**
- * Creates (or updates) the subscriber and adds them to the newsletter form, which
- * triggers the form's confirmation email in Kit. `source` is stored as the referrer
+ * Creates (or updates) the subscriber as active (single opt-in: the API skips the form's
+ * confirmation email) and adds them to the newsletter form. `source` is stored as the referrer
  * so we can tell blog, scanner and consulting sign-ups apart.
  */
 export async function subscribe(email: string, source: string, tag: SignupTag): Promise<SubscribeResult> {

@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import type { SignupTag } from '$lib/newsletter';
 	import { track } from '$lib/analytics';
+	import { FEATURED_SERIES, seriesHref } from '$lib/series';
 
 	let {
 		source = page.url.pathname,
@@ -24,7 +25,8 @@
 
 {#if status === 'done'}
 	<p class="rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-3 text-sm text-zinc-800 dark:text-zinc-200" role="status">
-		Listo. Revisa tu correo y confirma la suscripción.
+		Listo, ya estás suscrito. Mientras llega el primer correo, empieza por
+		<a href={seriesHref(FEATURED_SERIES)} class="font-semibold underline">la serie</a>.
 	</p>
 {:else}
 	<form
