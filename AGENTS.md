@@ -20,5 +20,8 @@
 ## Issue tracker
 - GitHub issues (hard rule: all tracking goes there). See `docs/agents/issue-tracker.md`.
 
+## Publishing posts
+- Publishing API, and how to pick each post's cover photo: `docs/agents/publishing.md`.
+
 ## Domain docs
 - `GLOSSARY.md` and `docs/adr/`. See `docs/agents/domain.md`.
