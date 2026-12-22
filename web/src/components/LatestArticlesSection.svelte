@@ -57,7 +57,7 @@
 		</div>
 	{/if}
 
-	<div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+	<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
 		{#each articles as article (article.slug)}
 			<ArticleCard
 				href="/blog/{article.slug}"

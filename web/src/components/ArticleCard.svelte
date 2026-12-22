@@ -49,9 +49,9 @@
 	class="group relative flex flex-col overflow-hidden rounded-2xl border border-zinc-200/80 bg-zinc-50/50 transition hover:border-zinc-300 hover:shadow-lg dark:border-zinc-800/80 dark:bg-zinc-900/50 dark:hover:border-zinc-700"
 >
 	{#if banner}
-		<div class="aspect-video w-full overflow-hidden bg-zinc-100 dark:bg-zinc-900">
+		<div class="aspect-[2/1] w-full overflow-hidden bg-zinc-100 dark:bg-zinc-900">
 			<!-- Decorative: the title below is the accessible name of the link. -->
-			<img src={bannerSrc} alt="" width="800" height="450" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+			<img src={bannerSrc} alt="" width="800" height="400" loading="lazy" decoding="async" class="h-full w-full object-cover" />
 		</div>
 	{/if}
 	<div class="flex flex-1 flex-col gap-3 p-5">
