@@ -2,7 +2,7 @@
 title: ¿Cómo pluralizar un string basado en el lenguaje en Javascript?
 date: '2022-09-18T22:37:42.000Z'
 description: La pluralización de textos es otra tarea que se puede complejizar cuando tu aplicación soporta más y diferentes lenguajes, pero Javascript ofrece una solución. Intl.PluralRules.
-banner: https://cdn.sanity.io/images/cyypawp1/production/0454dba88957b4b63d8e49ddb774288404ec172c-1280x710.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049876/sanity/0454dba88957b4b63d8e49ddb774288404ec172c-1280x710.png
 keywords:
   - Intl
   - Intl Javascript

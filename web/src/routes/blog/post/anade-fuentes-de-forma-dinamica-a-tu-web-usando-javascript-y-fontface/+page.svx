@@ -2,7 +2,7 @@
 title: 'Javascript y FontFace: Añade fuentes de forma dinámica'
 date: '2022-07-31T17:03:50.000Z'
 description: Sabías que puedes renderizar texto con fuentes personalizadas subidas por tus usuarios?. Utilizando la API FontFace puedes agregar nuevas fuentes de forma dinámica a tu web.
-banner: https://cdn.sanity.io/images/cyypawp1/production/c1979c830e67b18f2153fd1577ff8fc2dad96fea-1280x710.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049937/sanity/c1979c830e67b18f2153fd1577ff8fc2dad96fea-1280x710.png
 keywords:
   - Javascript
   - FontFace

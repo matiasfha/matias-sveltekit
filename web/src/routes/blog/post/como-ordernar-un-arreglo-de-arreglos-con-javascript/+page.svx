@@ -2,7 +2,7 @@
 title: ¿Cómo ordernar un Arreglo de arreglos con Javascript?
 date: '2022-07-25T00:37:26.000Z'
 description: Un arreglo puede contener cualquier tipo de elemento, incluso otro arreglo. ¿Cómo ordenas un arreglo de arreglos basado en algún valor del arreglo interno?
-banner: https://cdn.sanity.io/images/cyypawp1/production/c1dc566e4e0a878e0f6c5ef13747567a754b429d-1280x710.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049938/sanity/c1dc566e4e0a878e0f6c5ef13747567a754b429d-1280x710.png
 keywords:
   - Array sort
   - ordernar arreglo

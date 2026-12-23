@@ -2,7 +2,7 @@
 title: What are the basic types in Typescript?
 date: '2023-01-03T13:11:51.000Z'
 description: In the types language the data you will work with are the types themselves. Typescript offers several basic types that will allow you to shape your requirements. What basic types are available?
-banner: https://cdn.sanity.io/images/cyypawp1/production/7ee2a838dd8e7093db97b6b79e9201fce9ff7427-1280x710.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049917/sanity/7ee2a838dd8e7093db97b6b79e9201fce9ff7427-1280x710.png
 keywords:
   - Typescript
   - Types

@@ -2,7 +2,7 @@
 title: 'React: Manejando formularios con useRef - Componentes no controlados'
 date: '2022-09-28T13:05:28.000Z'
 description: React define dos formas de trabajar con estos elementos. Componentes controlados y no-controlados. Los no-controlados son aquellos manejados mediante el uso del hook useRef.
-banner: https://cdn.sanity.io/images/cyypawp1/production/6e0ce6df5cbf36909b6fc2676d4c425ba103c1bf-1280x710.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049914/sanity/6e0ce6df5cbf36909b6fc2676d4c425ba103c1bf-1280x710.png
 keywords:
   - React
   - React useRef

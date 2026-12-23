@@ -4,7 +4,7 @@ date: '2022-11-04T18:14:14.000Z'
 description: |-
   ¿Qué es lo primero que te sorprende al ver un componente React cuando recién estás comenzando? WTF!! es ese código como HTML dentro de Javascript!!!
   Sip, eso es JSX, pero, ¿por que existe?,¿Para qué es? ¿Y cómo funciona?
-banner: https://cdn.sanity.io/images/cyypawp1/production/aa3d66aff6a811d464a4693f4042306a22870ecd-1280x710.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049929/sanity/aa3d66aff6a811d464a4693f4042306a22870ecd-1280x710.png
 keywords:
   - JSX
   - React

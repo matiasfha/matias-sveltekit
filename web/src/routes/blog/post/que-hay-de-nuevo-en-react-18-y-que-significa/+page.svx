@@ -2,7 +2,7 @@
 title: ¿Qué hay de nuevo en React 18? ¿Y que significa?
 date: '2022-08-08T10:36:39.000Z'
 description: 'La nueva versión de React trae consigo varios cambios y mejoras como por ejemplo:  procesamiento por lotes automático (automatic batching), nuevas API como startTransition, streaming SSR y un nuevo soporte para Suspense, ¿Qué significa todo esto?'
-banner: https://cdn.sanity.io/images/cyypawp1/production/e6045cce8e5a79665c0e304dc77c0dd94917d42a-1280x710.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049949/sanity/e6045cce8e5a79665c0e304dc77c0dd94917d42a-1280x710.png
 keywords:
   - React 18
   - Suspense
@@ -41,7 +41,7 @@ Concurrencia singnifica que dos o más tareas puede sobreponerse, imagina una ll
 
 O como lo pone Dan Abramov en la siguiente imagen:
 
-![concurrent react example](https://cdn.sanity.io/images/cyypawp1/production/db0e186c07d99ba7898eb259169e70ab9d34caa3-1580x590.png)
+![concurrent react example](https://res.cloudinary.com/matiasfha/image/upload/v1798049946/sanity/db0e186c07d99ba7898eb259169e70ab9d34caa3-1580x590.png)
 
 
 Este ejemplo sirve para inmediatamente descartar y aclarar que concurrencia no significa que puedes desarrollar dos o más tareas al mismo tiempo, si no, que en cualquier momento dado puedes estar atendiendo dos o más tareas (llamadas en el ejemplo), elijiendo cual ejecutar.

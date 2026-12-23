@@ -2,7 +2,7 @@
 title: Javascript `structuredClone` para clonar objetos
 date: '2023-01-29T14:22:35.000Z'
 description: En este artículo, exploraremos el método nativo para la clonación profunda de un objeto en JavaScript. También discutiremos la diferencia entre copia superficial y profunda en JavaScript.
-banner: https://cdn.sanity.io/images/cyypawp1/production/3f0fbeab2094df6e5fa50c9298dc57e12426fd11-1280x710.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049896/sanity/3f0fbeab2094df6e5fa50c9298dc57e12426fd11-1280x710.png
 keywords:
   - Javascript
   - Javascript clone

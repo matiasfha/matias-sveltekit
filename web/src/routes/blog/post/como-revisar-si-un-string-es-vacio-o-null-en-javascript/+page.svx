@@ -2,7 +2,7 @@
 title: ¿Cómo revisar si un string es vacío o null en Javascript?
 date: '2022-07-17T21:00:51.000Z'
 description: 'Saber si un string está vació o incluso si es `null` es importante para varias operaciones en una aplicación web, por ejemplo: Revisar los datos provenientes de una API externa, caja de texto o incluso tu base de datos. ¿Cómo identificas un string null o vació en Javascript?'
-banner: https://cdn.sanity.io/images/cyypawp1/production/886c6356519ca42ab1019caa2f2b37e3efa5ca5c-1280x710.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049919/sanity/886c6356519ca42ab1019caa2f2b37e3efa5ca5c-1280x710.png
 keywords:
   - string empty o null
   - string vacio

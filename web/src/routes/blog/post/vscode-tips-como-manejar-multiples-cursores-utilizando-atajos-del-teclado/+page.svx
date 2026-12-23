@@ -2,7 +2,7 @@
 title: 'VScode: Cómo manejar múltiples cursores con el teclado'
 date: '2022-08-01T16:19:44.000Z'
 description: VSCode es quizá el editor de código mas utilizado. ¿Pero sabes sacarle todo el potencial? Puedes utilizar sus múltiples atajos de teclado para manejar diferentes situaciones como por ejemplo. Múltiples cursores.
-banner: https://cdn.sanity.io/images/cyypawp1/production/e4229b1d6218ecc3df1b3f36dc90348d7f3a33cb-1280x710.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049949/sanity/e4229b1d6218ecc3df1b3f36dc90348d7f3a33cb-1280x710.png
 keywords:
   - VSCode
   - VSCode Tips
@@ -27,7 +27,7 @@ Es un tema común entre desarrolladores: Usar atajos del teclado "mejora tu prod
 
 
 
-![Múltiples cursores en VSCode](https://cdn.sanity.io/images/cyypawp1/production/4eebcbebc356dd8fbcb29233f9fceacd52a656ce-588x337.gif)
+![Múltiples cursores en VSCode](https://res.cloudinary.com/matiasfha/image/upload/v1798049904/sanity/4eebcbebc356dd8fbcb29233f9fceacd52a656ce-588x337.gif)
 
 Tener múltiples cursores te permite editar código más rápido y hacerlo con el teclado sería mucho más rápido y cómodo ¿no?
 

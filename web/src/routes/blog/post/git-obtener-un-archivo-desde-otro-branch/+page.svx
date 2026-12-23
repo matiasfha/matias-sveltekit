@@ -2,7 +2,7 @@
 title: 'Git: Cómo Obtener un archivo desde otro branch'
 date: '2022-08-25T22:00:57.000Z'
 description: Es muy común que al estar trabajando en tu proyecto necesites obtener un archivo que existe otro branch. Por suerte Git ofrece herramientas para obtenerlo.
-banner: https://cdn.sanity.io/images/cyypawp1/production/2935c65c98d7be0cfa1edec4623124aa28fb5b6c-1280x710.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049888/sanity/2935c65c98d7be0cfa1edec4623124aa28fb5b6c-1280x710.png
 keywords:
   - git
   - git branch

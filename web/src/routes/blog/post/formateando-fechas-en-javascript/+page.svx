@@ -2,7 +2,7 @@
 title: Formateando fechas en Javascript
 date: '2022-09-08T14:24:14.000Z'
 description: Trabajar con fechas en Javascript no siempre es divertido, y darle diferentes formatos puede ser un problema. ¿Sabías que puedes lograrlo sin necesitar una librería externa?. Bienvenido Intl.DateTimeFormat
-banner: https://cdn.sanity.io/images/cyypawp1/production/de4d4119cd7db75b2942e534acf5e67b16d0a7a3-1708x948.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049948/sanity/de4d4119cd7db75b2942e534acf5e67b16d0a7a3-1708x948.png
 keywords:
   - Javascript Intl
   - Javascript DateTimeFormat

@@ -2,7 +2,7 @@
 title: ¿Que són los Type Predicates en Typescript?
 date: '2023-02-24T00:00:00.000Z'
 description: Aprende sobre los predicados de tipo en TypeScript, una herramienta poderosa para reducir tipos. Descubre los beneficios, riesgos y cómo usarlos en tu código.
-banner: https://cdn.sanity.io/images/cyypawp1/production/9590986164039cb59dfbd03b616568dc2d63759e-1280x710.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049923/sanity/9590986164039cb59dfbd03b616568dc2d63759e-1280x710.png
 keywords:
   - Typescript
   - Typescript Predicates
