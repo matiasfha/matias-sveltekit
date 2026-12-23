@@ -2,7 +2,7 @@
 title: 'Método de Arreglos: Array.every y Array.some'
 date: '2022-09-26T19:03:14.000Z'
 description: Existen varios métodos de arreglos que te permiten obtener información valiosa. Dos de estos métodos son `Array.every` y `Array.some` que retornan un valor boolean si todos o alguno de los elementos cumplen con una función de prueba.
-banner: https://cdn.sanity.io/images/cyypawp1/production/7dd30234f60d0009c94cad0a237c9797df8fbdee-1280x710.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049916/sanity/7dd30234f60d0009c94cad0a237c9797df8fbdee-1280x710.png
 keywords:
   - Javascript Array
   - Array

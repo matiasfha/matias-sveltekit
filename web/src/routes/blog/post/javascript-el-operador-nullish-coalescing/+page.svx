@@ -2,7 +2,7 @@
 title: 'Javascript: El operador nullish-coalescing'
 date: '2022-12-09T09:57:03.000Z'
 description: Javascript evoluciona año a año y nuevas características son añadidas y adoptados rápidamente. Una de estas características es el operador fusión nula o nullish coalescing, que permite crear nuevas operaciones al escribir tu código.
-banner: https://cdn.sanity.io/images/cyypawp1/production/2b2112f53a26578255723e15a6eaf361a04c3d82-1280x710.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049889/sanity/2b2112f53a26578255723e15a6eaf361a04c3d82-1280x710.png
 keywords:
   - Javascript
   - Typescript
@@ -25,7 +25,7 @@ El operador **nullish coalescing** fue agregado recientemente a Javascript (ES20
 
 
 
-![undefined](https://cdn.sanity.io/images/cyypawp1/production/545d5e100276a9b763f92e09106d4d0319279748-1382x370.png)
+![undefined](https://res.cloudinary.com/matiasfha/image/upload/v1798049907/sanity/545d5e100276a9b763f92e09106d4d0319279748-1382x370.png)
 
 > Por cierto, puedes aprender más sobre ¿Qué es Babel y cómo funciona? en [este artículo en FreeCodeCamp en español](https://www.freecodecamp.org/espanol/news/que-es-babel/)
 

@@ -2,7 +2,7 @@
 title: Entendiendo async y await en Javascript
 date: '2022-10-11T19:26:35.000Z'
 description: async/await es parte de ese azucar sintáctico que javascript a ido incorporando para dar entregar una mejor experiencia de desarrollo, pero que es realmente async/await y como ocupar sus características?
-banner: https://cdn.sanity.io/images/cyypawp1/production/5c3a4f158548e32701414d254f2e4a4287e8c034-1280x710.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049909/sanity/5c3a4f158548e32701414d254f2e4a4287e8c034-1280x710.png
 keywords:
   - Javascript async
   - Javascript await

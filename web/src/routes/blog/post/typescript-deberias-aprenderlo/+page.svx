@@ -2,7 +2,7 @@
 title: Deberias aprender Typescript? Por donde comenzar?
 date: '2023-01-22T01:48:44.000Z'
 description: Aprender Typescript puede resultar desalentador al principio. ¿Por qué deberías conocerlo? O mejor aún, ¿cómo aprenderlo?
-banner: https://cdn.sanity.io/images/cyypawp1/production/5f050c1a0b5b52639f297a23f5e174a6073b49ce-1280x710.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049910/sanity/5f050c1a0b5b52639f297a23f5e174a6073b49ce-1280x710.png
 keywords:
   - Typescript
   - Learn Typescript

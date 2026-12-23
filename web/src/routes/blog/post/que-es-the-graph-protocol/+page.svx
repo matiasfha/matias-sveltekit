@@ -2,7 +2,7 @@
 title: ¿Qué es The Graph Protocol?
 date: '2022-06-27T23:54:37.000Z'
 description: The Graph es un protocolo de indexación y consulta que permite crear APIs eficientes para acceder a los datos de cualquier smart contract.
-banner: https://cdn.sanity.io/images/cyypawp1/production/0766fe61d97fb0068cbbd8c52823d4168746fb19-1280x710.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049877/sanity/0766fe61d97fb0068cbbd8c52823d4168746fb19-1280x710.png
 keywords:
   - Graph
   - Web3
@@ -41,7 +41,7 @@ Indexado se refiere al proceso de transformar datos no ordenados en un set de da
 
 > Puedes leer más sobre que es el proceso de Indexado en [este artículo](https://pcweb.info/que-es-la-indexacion-en-bases-de-datos-definicion-significado-concepto/)
 
-![Ecosistema The Graph](https://cdn.sanity.io/images/cyypawp1/production/0e3dd4aa288c381704dbff9d2b8a41a55e715530-1195x289.png)
+![Ecosistema The Graph](https://res.cloudinary.com/matiasfha/image/upload/v1798049878/sanity/0e3dd4aa288c381704dbff9d2b8a41a55e715530-1195x289.png)
 
 The Graph, es además un ecosistema en donde participan varios actores para asegurar que el proceso de indexado se mantenga descentralizado. Developers, Indexers, Delegators y Curators son los distintos roles.
 
@@ -78,7 +78,7 @@ Ambas opciones rompen la idea de descentralización de una blockchain y consumen
 
 #### En esta situación es en donde The Graph entra en juego.
 
-![Como funciona The Graph](https://cdn.sanity.io/images/cyypawp1/production/129cfabf033caecfa995dd30e7f05ee47849c0ad-1300x686.png)
+![Como funciona The Graph](https://res.cloudinary.com/matiasfha/image/upload/v1798049882/sanity/129cfabf033caecfa995dd30e7f05ee47849c0ad-1300x686.png)
 
 Todos pueden usar el protocolo para indexar las transacciones que quieran para así ponerlas a disposición de usuarios por medio de consultas, esto se logra mediante la creación "subgraphs"
 

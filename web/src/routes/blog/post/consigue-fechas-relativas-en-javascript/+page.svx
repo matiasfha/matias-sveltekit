@@ -2,7 +2,7 @@
 title: Consigue fechas relativas en Javascript
 date: '2022-09-13T13:56:48.000Z'
 description: Hace X días. Es una forma diferente de desplegar la fechas del contenido de tu aplicación web. ¿Cómo puedes mostrar fechas relativas? Usando Intl.RelativeTimeFormat
-banner: https://cdn.sanity.io/images/cyypawp1/production/603c8cd24f17e427d1cc7c068c3ec86baf63dade-1280x710.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049910/sanity/603c8cd24f17e427d1cc7c068c3ec86baf63dade-1280x710.png
 keywords:
   - Intl
   - Intl Javascript

@@ -2,7 +2,7 @@
 title: ¿Qué es serverless?
 date: '2022-08-15T10:14:06.000Z'
 description: Funciones lambda, funciones serverless, funciones como servicio o serverless frameworks ¿Qué significa todo esto? en este artículo encontrarás un breve análisis sobre estos conceptos.
-banner: https://cdn.sanity.io/images/cyypawp1/production/c916e9d5946503a8db5b5818d0b2e606f6cfeb63-1280x710.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049941/sanity/c916e9d5946503a8db5b5818d0b2e606f6cfeb63-1280x710.png
 keywords:
   - Serverless
   - que es serverless
@@ -121,7 +121,7 @@ Pero no sólo los gigantes ofrecen estos servicios, también otro tipo de provee
 
 
 
-![undefined](https://cdn.sanity.io/images/cyypawp1/production/0085c7f86ec4d241ca6e40c92f3418d64dbc0b8c-1368x1115.png)
+![undefined](https://res.cloudinary.com/matiasfha/image/upload/v1798049874/sanity/0085c7f86ec4d241ca6e40c92f3418d64dbc0b8c-1368x1115.png)
 
   
 

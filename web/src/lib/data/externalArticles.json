@@ -6,7 +6,7 @@
 		"tag": "egghead",
 		"featured": null,
 		"description": "Forms are an essential part of every web application, they are the “native” way to capture user information and perform data mutation.\n\nThe form element is the way to denote that the page will have a list of form controls. This element can use some attributes to describe the form behavior.\n\naction This attribute defines the location where the form will send the collected data.\nmethod Is the way to define what HTTP method will be used to send the data to the action location.\nSvelteKit uses this as the default way to handle communication between front-end and back-end. SvelteKit defines the concept as Form Actions",
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/d8d7ed5c3794c77fa3ef417dad71d3cdddcd0dfa-1980x720.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049945/sanity/d8d7ed5c3794c77fa3ef417dad71d3cdddcd0dfa-1980x720.png"
 	},
 	{
 		"url": "https://egghead.io/blog/learn-sveltekit-part-3-unidirectional-data-loading",
@@ -15,7 +15,7 @@
 		"tag": "egghead",
 		"featured": null,
 		"description": "The next concept or feature that we need to review is the process of data loading, or how SvelteKit injects data into the pages.\n\nRemember, each route folder can have a +page.svelte file that defines the page to be rendered, but at the same time it can have a +page.js file. This file is in charge of defining the required logic to retrieve some data and to export a well-known function named load.\n\n",
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/ef0f8a3636e75a808b242a4ea1638ed0753fcd16-3840x2160.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049956/sanity/ef0f8a3636e75a808b242a4ea1638ed0753fcd16-3840x2160.png"
 	},
 	{
 		"url": "https://egghead.io/blog/learn-sveltekit-part-2-routing-in-sveltekit",
@@ -24,7 +24,7 @@
 		"tag": "egghead",
 		"featured": null,
 		"description": "Routing is essential on any web application. It’s how the application organizes the code to make it work for the web world that is based on URL routes.\n\nIn this chapter we will dive a bit deeper onto the routing system used by Svelte, will learn about the different files available, how they work and what uses cases each them have. At the same time we will start building the TODO application along the way.",
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/3b918c1eed413b643f289d55f4017eecf415460d-3840x2160.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049968/sanity/3b918c1eed413b643f289d55f4017eecf415460d-3840x2160.png"
 	},
 	{
 		"url": "https://egghead.io/blog/learn-svelte-part-1-svelte-project-setup-and-core-concepts",
@@ -33,7 +33,7 @@
 		"tag": "egghead",
 		"featured": null,
 		"description": "SvelteKit is a robust web application framework that offers a modern, component-based approach to building web applications.\n\nSvelteKit can be considered the Next.js of Svelte.\n\nIn this guide, we'll take you through the basics of SvelteKit and show you how to build your own full-stack web applications from scratch. Whether you're a seasoned developer or just getting started in web development, this guide will provide you with everything you need to know to get up and running with SvelteKit.",
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/4e75ca6454adfee7641513569d2c0468700a073a-3840x2160.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049903/sanity/4e75ca6454adfee7641513569d2c0468700a073a-3840x2160.png"
 	},
 	{
 		"url": "https://egghead.io/blog/using-branded-types-in-typescript",
@@ -42,7 +42,7 @@
 		"tag": "egghead",
 		"featured": null,
 		"description": "You already know that in order to get more reliability and safety in your codebase you can use Typescript, but even with it there is room for improvement!\n\nOne concept that can increase that reliability is Branded Types.\n\nThey provide a way to create deeper specificity and uniqueness for modeling your data beyond that basic types primitives.\n\nIn this article we’ll explore what branded types are, how to used, some use cases for them and a challenge to ensure the learnings.",
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/e6112dabefa3bbcffb1b6e55ae9cfd2a6d41e581-3840x2160.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049950/sanity/e6112dabefa3bbcffb1b6e55ae9cfd2a6d41e581-3840x2160.png"
 	},
 	{
 		"url": "https://egghead.io/blog/3-effective-type-narrowing-techniques-in-typescript",
@@ -51,7 +51,7 @@
 		"tag": "egghead",
 		"featured": null,
 		"description": "What do you do when you need to check the type of a certain variable or value? The process of knowing the type of a variable is known as type narrowing, which is a way to assert the type to act based on the result.",
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/a14b32ba7f80ab8f4b04704118c623523a946192-2048x1024.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049927/sanity/a14b32ba7f80ab8f4b04704118c623523a946192-2048x1024.png"
 	},
 	{
 		"url": "https://egghead.io/blog/an-introduction-to-typescript-generics",
@@ -60,7 +60,7 @@
 		"tag": "egghead",
 		"featured": true,
 		"description": "Every programming language needs to be able to encapsulate functionality to be shared across the codebase. Typescript is no different in that, but it implements this feature in a slightly different way than your usual runtime language.\n\nTypeScript uses Generics.",
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/c1bbfc44cd05a0e10236d738159394e38f41405d-1720x900.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049938/sanity/c1bbfc44cd05a0e10236d738159394e38f41405d-1720x900.png"
 	},
 	{
 		"url": "https://egghead.io/blog/typescript-s-powerful-type-inference-with-conditional-types-and-string-literals",
@@ -69,7 +69,7 @@
 		"tag": "egghead",
 		"featured": true,
 		"description": "Let's explore how you can use Typescript’s conditional types and template literals to create type algorithms.\n\nIn the last article, we laid the groundwork by:\n\ncreating type annotations for your function arguments and return types\nusing native utility types to perform type transformations to accommodate your personal requirements\ngot a handle of Typescript Generics.\nIt's time to go to the next level!\n\nBy the end, you'll be well on your way to writing your own powerful branching logic on the type-level.",
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/15d440a6bf7b59094795a4d2ccce97cb387bb498-1720x900.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049883/sanity/15d440a6bf7b59094795a4d2ccce97cb387bb498-1720x900.png"
 	},
 	{
 		"url": "https://egghead.io/blog/learn-the-key-concepts-of-typescript-s-powerful-generic-and-mapped-types?af=4cexzz",
@@ -78,7 +78,7 @@
 		"tag": "Egghead",
 		"featured": true,
 		"description": "Unlock the full potential of TypeScript with the keyof operator, the extends and never keywords, and generics.",
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/c23277d3314ddf4c804caae9099f74a23b1f3f44-1720x900.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049939/sanity/c23277d3314ddf4c804caae9099f74a23b1f3f44-1720x900.png"
 	},
 	{
 		"url": "https://egghead.io/blog/understanding-the-intl-javascript-api?af=4cexzz",
@@ -87,7 +87,7 @@
 		"tag": "egghead",
 		"featured": true,
 		"description": "As your app grows, you may want to display your content in different formats and even different languages. Javascript offers an API for this purpose, the **Intl** object.",
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/51f992174c635846e76271f5ec6c4b14070f0859-3440x1800.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049905/sanity/51f992174c635846e76271f5ec6c4b14070f0859-3440x1800.png"
 	},
 	{
 		"url": "https://www.escuelafrontend.com/articulos/guia-practica-de-graphql",
@@ -96,7 +96,7 @@
 		"tag": "escuelafrontend",
 		"featured": true,
 		"description": "GraphQL permite el uso de \"declarative data fetching\" (obtención de datos declarativa), es decir, el cliente es quien define y específica que datos necesita exactamente.",
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/d63a21ce7959a6176a53260b8346d6b8c37691dc-2630x1224.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049944/sanity/d63a21ce7959a6176a53260b8346d6b8c37691dc-2630x1224.png"
 	},
 	{
 		"url": "https://www.escuelafrontend.com/articulos/css-el-modelo-de-caja",
@@ -105,7 +105,7 @@
 		"tag": "escuelafrontend",
 		"featured": null,
 		"description": "CSS es un lenguaje que a muchos les trae dolores de cabeza, mientras otros, simplemente lo dejan como un actor secundario de su trabajo, pero como desarrolladores web CSS es una parte esencial de nuestro trabajo ¿Qué sería de la web sin CSS?",
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/4ddc78baf1e77d46b280b0c7cda53cfa8cffaea8-2832x1322.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049900/sanity/4ddc78baf1e77d46b280b0c7cda53cfa8cffaea8-2832x1322.png"
 	},
 	{
 		"url": "https://clevertech.biz/insights/why-x-state-is-the-state-management-tool",
@@ -114,7 +114,7 @@
 		"tag": "Clevertech",
 		"featured": null,
 		"description": "Why XState is THE state management tool that you're missing out.\n\nYou'll find description about what is xstate and what can it done for you and the different problems that xstate just eliminate for you.\n\nCheck the article and the codesandbox demos here",
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/3055b36d101610e9b82396b94bc42108af09f7b5-1416x797.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049890/sanity/3055b36d101610e9b82396b94bc42108af09f7b5-1416x797.png"
 	},
 	{
 		"url": "https://www.escuelafrontend.com/articulos/como-crear-una-aplicacion-en-react",
@@ -123,7 +123,7 @@
 		"tag": "escuelafrontend",
 		"featured": null,
 		"description": "¿Cómo creo o configuro una aplicación React desde cero?\n\nEn este artículo revisaremos diferentes formas de crear una aplicación con React, desde lo más sencillo hasta formas destinadas a crear aplicaciones en producción.",
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/422482e1c5537080f59c82305e43b370643b448e-1200x630.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049896/sanity/422482e1c5537080f59c82305e43b370643b448e-1200x630.png"
 	},
 	{
 		"url": "https://mediajams.dev/post/Embed-media-components-using-MDX-and-SvelteKit",
@@ -132,7 +132,7 @@
 		"tag": "MediaJam",
 		"featured": true,
 		"description": "In this article, you'll learn how to effectively use this new authoring media to embed rich media components into your SvelteKit site while keeping the simplicity of markdown format for writing your content.\n\nTo accomplish this goal, through the article you'll learn:\n\n- What is MDX and MDsveX\n- How to set up an SvelteKit app\n- How yo create your own media components to use in the markdown",
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/15f33f155d12f35f4a5ddbbffef07d8191ba816a-2400x1258.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049884/sanity/15f33f155d12f35f4a5ddbbffef07d8191ba816a-2400x1258.png"
 	},
 	{
 		"url": "https://mediajams.dev/post/Featured-Image-with-MDX-and-Gatsby",
@@ -141,7 +141,7 @@
 		"tag": "MediaJam",
 		"featured": null,
 		"description": null,
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/4cf60ad68c799674834977eba00187f34295088f-1200x627.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049898/sanity/4cf60ad68c799674834977eba00187f34295088f-1200x627.png"
 	},
 	{
 		"url": "https://mediajams.dev/post/Setup-a-Developer-Blog-with-Social-Images-using-Sveltekit",
@@ -150,7 +150,7 @@
 		"tag": "MediaJam",
 		"featured": true,
 		"description": "In general words, SvelteKit is a tool to take your Svelte code and transform it into a node app or static files. You can consider Svelte as the underlying language and SvelteKit the set that brings the server-side and some options about how an application should be architected.",
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/e7a6c8e3b03c341eaf906e1d252e7d422ae09fab-1200x800.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049951/sanity/e7a6c8e3b03c341eaf906e1d252e7d422ae09fab-1200x800.png"
 	},
 	{
 		"url": "https://mediajams.dev/post/Automatically-Generate-Social-Sharing-Images",
@@ -159,7 +159,7 @@
 		"tag": "MediaJam",
 		"featured": null,
 		"description": null,
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/f6a5258262d97c11d992b574f7d659d1be97bcee-1200x627.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049957/sanity/f6a5258262d97c11d992b574f7d659d1be97bcee-1200x627.png"
 	},
 	{
 		"url": "https://www.freecodecamp.org/news/what-are-react-server-components/",
@@ -168,7 +168,7 @@
 		"tag": "FreeCodeCamp",
 		"featured": null,
 		"description": null,
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/7eb64b9d815f194a2a63f312733cbed9e6419731-1400x538.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049917/sanity/7eb64b9d815f194a2a63f312733cbed9e6419731-1400x538.png"
 	},
 	{
 		"url": "https://www.freecodecamp.org/news/closures-in-javascript/",
@@ -177,7 +177,7 @@
 		"tag": "FreeCodeCamp",
 		"featured": null,
 		"description": null,
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/8d812d6f2bbac197e0467a6df04a9b4c0a8992a0-1400x438.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049921/sanity/8d812d6f2bbac197e0467a6df04a9b4c0a8992a0-1400x438.png"
 	},
 	{
 		"url": "https://www.freecodecamp.org/espanol/news/que-son-react-server-components/",
@@ -186,7 +186,7 @@
 		"tag": "FreeCodeCamp",
 		"featured": null,
 		"description": null,
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/ab6eae570f3fc6fb18887e68f2ac701ffaf46c75-1500x500.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049930/sanity/ab6eae570f3fc6fb18887e68f2ac701ffaf46c75-1500x500.png"
 	},
 	{
 		"url": "https://www.freecodecamp.org/espanol/news/que-es-un-closure-en-javascript/",
@@ -195,7 +195,7 @@
 		"tag": "FreeCodeCamp",
 		"featured": null,
 		"description": null,
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/035d6e4c4613fb9146ee4eae43e5fa799aeb734f-1500x500.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049875/sanity/035d6e4c4613fb9146ee4eae43e5fa799aeb734f-1500x500.png"
 	},
 	{
 		"url": "https://www.freecodecamp.org/espanol/news/que-es-linting-y-eslint/",
@@ -204,7 +204,7 @@
 		"tag": "FreeCodeCamp",
 		"featured": null,
 		"description": null,
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/1df073ca730185677711cd01789b38758581fbcb-1400x438.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049886/sanity/1df073ca730185677711cd01789b38758581fbcb-1400x438.png"
 	},
 	{
 		"url": "https://www.freecodecamp.org/espanol/news/que-es-npm/",
@@ -213,7 +213,7 @@
 		"tag": "FreeCodeCamp",
 		"featured": null,
 		"description": null,
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/7662dbdb00659e784d1eeafcbcf78cd5394962c6-1400x438.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049915/sanity/7662dbdb00659e784d1eeafcbcf78cd5394962c6-1400x438.png"
 	},
 	{
 		"url": "https://www.freecodecamp.org/espanol/news/que-es-babel/",
@@ -222,7 +222,7 @@
 		"tag": "FreeCodeCamp",
 		"featured": null,
 		"description": null,
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/c3e53702e080ed3ad56624eb37fc9da96e7a1427-1400x438.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049940/sanity/c3e53702e080ed3ad56624eb37fc9da96e7a1427-1400x438.png"
 	},
 	{
 		"url": "https://www.freecodecamp.org/espanol/news/que-es-inmutabilidad-en-javascript/",
@@ -231,7 +231,7 @@
 		"tag": "FreeCodeCamp",
 		"featured": null,
 		"description": null,
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/1f328610fc7525d6e50b10a7e2905f085e9e7999-1400x438.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049887/sanity/1f328610fc7525d6e50b10a7e2905f085e9e7999-1400x438.png"
 	},
 	{
 		"url": "https://www.freecodecamp.org/espanol/news/que-es-jamstack/",
@@ -240,7 +240,7 @@
 		"tag": "FreeCodeCamp",
 		"featured": null,
 		"description": null,
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/b0090cd09795a6e0f26e4dca3b187414c5467735-1400x438.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049932/sanity/b0090cd09795a6e0f26e4dca3b187414c5467735-1400x438.png"
 	},
 	{
 		"url": "https://escuelafrontend.com/articulos/arrow-functions",
@@ -249,7 +249,7 @@
 		"tag": "Escuela Frontend",
 		"featured": null,
 		"description": null,
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/8055cd2f7cf64be77e731a50506f7d0e490aeb14-1200x628.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049918/sanity/8055cd2f7cf64be77e731a50506f7d0e490aeb14-1200x628.png"
 	},
 	{
 		"url": "https://escuelafrontend.com/articulos/metodos-de-arreglos",
@@ -258,7 +258,7 @@
 		"tag": "Escuela Frontend",
 		"featured": null,
 		"description": null,
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/526374f1a3eaa2bb6852d99537570faaa66b4bb8-1200x628.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049906/sanity/526374f1a3eaa2bb6852d99537570faaa66b4bb8-1200x628.png"
 	},
 	{
 		"url": "https://escuelafrontend.com/articulos/como-funciona-la-prop-key-en-react",
@@ -267,7 +267,7 @@
 		"tag": "Escuela Frontend",
 		"featured": null,
 		"description": null,
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/125e9e5a5598482f605e535f51f08e4b0a519df2-1200x628.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049881/sanity/125e9e5a5598482f605e535f51f08e4b0a519df2-1200x628.png"
 	},
 	{
 		"url": "https://escuelafrontend.com/articulos/las-diferencias-entre-componentes-controlados-y-no-controlados-en-react",
@@ -276,7 +276,7 @@
 		"tag": "Escuela Frontend",
 		"featured": null,
 		"description": null,
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/b88275caee0d9dd82344671dc8a6d825a909c9a9-1200x628.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049935/sanity/b88275caee0d9dd82344671dc8a6d825a909c9a9-1200x628.png"
 	},
 	{
 		"url": "https://draft.dev/learn/hugo-vs-gatsby",
@@ -285,7 +285,7 @@
 		"tag": "Draft.dev",
 		"featured": null,
 		"description": null,
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/3889b0d615a3d7cd0d5ea119d0e824db84d1c0b9-978x512.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049894/sanity/3889b0d615a3d7cd0d5ea119d0e824db84d1c0b9-978x512.png"
 	},
 	{
 		"url": "https://clevertech.biz/insights/why-we-choose-react-query-as-a-server-state-management-solution",
@@ -294,7 +294,7 @@
 		"tag": "Clevertech",
 		"featured": null,
 		"description": null,
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/0eca22b2545a476b19a4ebbd3aadf83bb948e56f-1920x1280.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049880/sanity/0eca22b2545a476b19a4ebbd3aadf83bb948e56f-1920x1280.png"
 	},
 	{
 		"url": "https://clevertech.biz/insights/why-we-choose-typescript-all-the-way-through",
@@ -303,6 +303,6 @@
 		"tag": "Clevertech",
 		"featured": null,
 		"description": null,
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/8e0c532c91dfbff4d4046c8ae308a78a19b5c7ae-2000x1105.png"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/v1798049922/sanity/8e0c532c91dfbff4d4046c8ae308a78a19b5c7ae-2000x1105.png"
 	}
 ]

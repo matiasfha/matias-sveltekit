@@ -2,7 +2,7 @@
 title: Has Lazy loading de tus imágenes simple y rápido
 date: '2022-07-22T13:28:16.000Z'
 description: Lazy loading es una optimización que permite cargar ciertas partes de tu web a medida son requeridas por el usuario, por ejemplo las imágenes de tu web.
-banner: https://cdn.sanity.io/images/cyypawp1/production/99b7cfbfeafcd8c5434a341568b83c60a0ba9d82-4894x3263.jpg
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049924/sanity/99b7cfbfeafcd8c5434a341568b83c60a0ba9d82-4894x3263.jpg
 keywords:
   - Lazy Loading images html
   - lazy loading imagenes
@@ -67,4 +67,4 @@ El atributo `onload` es parte de la API, permite ejecutar una función `callback
 
 Cómo siempre, esto es algo a tener en cuenta ya que no todos los navegadores pueden soportar nuevos atributos, la situación actual es la de la siguiente imágen
 
-![Table que muestra el soporte de navegadores para el atributo loading](https://cdn.sanity.io/images/cyypawp1/production/9c7bcf7e46f4283f3347949b79c62ef6bf52f9cb-1475x699.png)
+![Table que muestra el soporte de navegadores para el atributo loading](https://res.cloudinary.com/matiasfha/image/upload/v1798049925/sanity/9c7bcf7e46f4283f3347949b79c62ef6bf52f9cb-1475x699.png)

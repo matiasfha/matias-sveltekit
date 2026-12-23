@@ -12,7 +12,7 @@
 		"featured": null,
 		"url": "https://egghead.io/courses/javascript-internationalization-object-b62d898e?af=4cexzz",
 		"description": null,
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/4d0ccd541aae4e4f9e9db6ea194a8285e9551491-1200x628.png?w=365&h=181&fit=crop&q=90&auto=format"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/c_fill,w_365,h_181,q_90,f_auto/v1798049899/sanity/4d0ccd541aae4e4f9e9db6ea194a8285e9551491-1200x628.png"
 	},
 	{
 		"title": "Full Stack Web3 and Blockchain Development on Ethereum with SvelteKit",
@@ -27,7 +27,7 @@
 		"featured": null,
 		"url": "https://egghead.io/courses/full-stack-web3-and-blockchain-development-on-ethereum-with-sveltekit-f522ceec?af=4cexzz",
 		"description": null,
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/d613738d4a4ce7732e1f468f13c3dd3590816ac2-1200x630.png?w=365&h=181&fit=crop&q=90&auto=format"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/c_fill,w_365,h_181,q_90,f_auto/v1798049944/sanity/d613738d4a4ce7732e1f468f13c3dd3590816ac2-1200x630.png"
 	},
 	{
 		"title": "Manipulación Eficiente de Arreglos con Javascript",
@@ -42,7 +42,7 @@
 		"featured": null,
 		"url": "https://egghead.io/courses/manipulacion-eficiente-de-arreglos-con-javascript-1e17fc6f?af=4cexzz",
 		"description": null,
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/ee0bfbeb4e692c5fa022ad5d100d49d97f1b3fb3-1200x628.png?w=365&h=181&fit=crop&q=90&auto=format"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/c_fill,w_365,h_181,q_90,f_auto/v1798049952/sanity/ee0bfbeb4e692c5fa022ad5d100d49d97f1b3fb3-1200x628.png"
 	},
 	{
 		"title": " Nuevas Características de ES2020 en JavaScript",
@@ -57,7 +57,7 @@
 		"featured": null,
 		"url": "https://egghead.io/courses/nuevas-caracteristicas-de-es2020-en-javascript-dd47b252?af=4cexzz",
 		"description": null,
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/670c180c59ba154913ec2dfcc5a0c3706cc3af29-1200x628.png?w=365&h=181&fit=crop&q=90&auto=format"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/c_fill,w_365,h_181,q_90,f_auto/v1798049912/sanity/670c180c59ba154913ec2dfcc5a0c3706cc3af29-1200x628.png"
 	},
 	{
 		"title": "Efficient JavaScript Array Manipulation",
@@ -72,7 +72,7 @@
 		"featured": null,
 		"url": "https://egghead.io/courses/efficient-javascript-array-manipulation-da4e?af=4cexzz",
 		"description": null,
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/9ddc391515760da910fb7622b4ab01bc0395b0b7-1200x628.png?w=365&h=181&fit=crop&q=90&auto=format"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/c_fill,w_365,h_181,q_90,f_auto/v1798049926/sanity/9ddc391515760da910fb7622b4ab01bc0395b0b7-1200x628.png"
 	},
 	{
 		"title": "Build Advanced Components with React Hooks",
@@ -87,7 +87,7 @@
 		"featured": true,
 		"url": "https://egghead.io/courses/build-advanced-components-with-react-hooks-810906cc??af=4cexzz",
 		"description": "<p>In this course, you will find a step-by-step guide to build a complex component using different design patterns implemented with the Hooks API.\n</p>\n\n<p>\nWe will start with a simple component <code>Wizard</code> that uses the useState hook and in each lesson, we will be improving the implementation by using different strategies.\n</p>",
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/cb4dd55d65eff444f767a0bf304af9b3175a52ac-2400x1260.png?w=365&h=181&fit=crop&q=90&auto=format"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/c_fill,w_365,h_181,q_90,f_auto/v1798049942/sanity/cb4dd55d65eff444f767a0bf304af9b3175a52ac-2400x1260.png"
 	},
 	{
 		"title": "Construye Componentes Avanzados con React Hooks y Patrones de Diseño",
@@ -102,7 +102,7 @@
 		"featured": true,
 		"url": "https://egghead.io/courses/hooks-3d62?af=4cexzz",
 		"description": "<p>En esta colección encontrarás un paso a paso para construir un componente complejo utilizando diferentes patrones de diseño implementados gracias al uso de la API Hooks.\n</p>\n<p>\nComenzaremos con un sencillo componente <code>Wizard</code> que hace uso del hook useState y en cada lección iremos mejorando la implementación mediante el uso de diferentes estrategias.\n</p>",
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/383bc0517fff5e39f8160126a8d5568445a5d652-1200x628.png?w=365&h=181&fit=crop&q=90&auto=format"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/c_fill,w_365,h_181,q_90,f_auto/v1798049892/sanity/383bc0517fff5e39f8160126a8d5568445a5d652-1200x628.png"
 	},
 	{
 		"title": "Creación de un plugin de Gatsby desde cero",
@@ -117,7 +117,7 @@
 		"featured": null,
 		"url": "https://egghead.io/courses/creacion-de-un-plugin-de-gatsby-desde-cero-5c8b?af=4cexzz",
 		"description": null,
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/071a17d3b98c67fa8867aa2a5ec17b5f3f002081-1200x628.png?w=365&h=181&fit=crop&q=90&auto=format"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/c_fill,w_365,h_181,q_90,f_auto/v1798049876/sanity/071a17d3b98c67fa8867aa2a5ec17b5f3f002081-1200x628.png"
 	},
 	{
 		"title": "Creating a Gatsby Source Plugin",
@@ -132,6 +132,6 @@
 		"featured": null,
 		"url": "https://egghead.io/courses/creating-a-gatsby-source-plugin-3f01?af=4cexzz",
 		"description": null,
-		"image": "https://cdn.sanity.io/images/cyypawp1/production/33bc2f1d858005f1b0128ca6063b58725f7cd2ca-1200x628.png?w=365&h=181&fit=crop&q=90&auto=format"
+		"image": "https://res.cloudinary.com/matiasfha/image/upload/c_fill,w_365,h_181,q_90,f_auto/v1798049891/sanity/33bc2f1d858005f1b0128ca6063b58725f7cd2ca-1200x628.png"
 	}
 ]

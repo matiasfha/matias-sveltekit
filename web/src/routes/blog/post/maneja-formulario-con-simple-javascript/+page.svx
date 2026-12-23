@@ -2,7 +2,7 @@
 title: Maneja formulario con simple Javascript
 date: '2023-03-29T18:41:36.000Z'
 description: ¿Te has preguntado alguna vez cómo manejar un formulario utilizando JavaScript puro?
-banner: https://cdn.sanity.io/images/cyypawp1/production/dce0dba613bd9b026419c2a418559e223aa15224-1280x720.jpg
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049947/sanity/dce0dba613bd9b026419c2a418559e223aa15224-1280x720.jpg
 keywords:
   - JavaScript
   - FormData

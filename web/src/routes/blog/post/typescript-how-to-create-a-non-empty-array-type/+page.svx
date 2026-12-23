@@ -2,7 +2,7 @@
 title: 'Typescript: How to create a non empty array Type'
 date: '2022-11-08T17:58:06.000Z'
 description: We are always working with arrays and in Typescript this is no exception. How can you be sure that an array is not empty just by checking its type?
-banner: https://cdn.sanity.io/images/cyypawp1/production/ee49f3e5e2e4cef1c7880aa6da2583b9de67d782-1280x710.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049954/sanity/ee49f3e5e2e4cef1c7880aa6da2583b9de67d782-1280x710.png
 keywords:
   - Typescript
   - Typescript Array

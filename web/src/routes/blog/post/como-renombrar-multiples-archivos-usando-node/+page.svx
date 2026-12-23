@@ -2,7 +2,7 @@
 title: Como renombrar múltiples archivos usando Node
 date: '2022-10-12T08:45:03.000Z'
 description: Renombrar archivos es una operación común  con node. Y para esto Node.js ofrece varias opciones, desde el uso de Stream hasta un método específicamente creado con el objetivo de renombrar `fs.rename`
-banner: https://cdn.sanity.io/images/cyypawp1/production/6ff1ffec4dac12aeeee97778b19454c59270874d-1280x710.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049914/sanity/6ff1ffec4dac12aeeee97778b19454c59270874d-1280x710.png
 keywords:
   - node fs
   - Nodejs fs

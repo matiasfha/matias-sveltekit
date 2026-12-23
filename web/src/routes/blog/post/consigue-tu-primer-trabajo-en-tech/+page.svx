@@ -2,7 +2,7 @@
 title: 10 ideas para conseguir tu primer trabajo en Tech
 date: '2022-07-06T21:06:54.000Z'
 description: Revisaremos 10 poderosas estrategias que te ayudarán a obtener un trabajo en tecnología durante este año 2022.
-banner: https://cdn.sanity.io/images/cyypawp1/production/1eb73bc1928743f5c46db0e2dade67e12050fa5e-5184x3456.jpg
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049886/sanity/1eb73bc1928743f5c46db0e2dade67e12050fa5e-5184x3456.jpg
 keywords:
   - Trabajo
   - Conseguir Trabajo

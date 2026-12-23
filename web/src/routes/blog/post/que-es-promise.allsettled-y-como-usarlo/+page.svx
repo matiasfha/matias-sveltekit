@@ -2,7 +2,7 @@
 title: ¿Qué es Promise.allSettled y como usarlo?
 date: '2023-03-23T13:51:15.000Z'
 description: Promise.allSettled es un método agregado el 2021 que permite ejecutar promesas de forma concurrente pero a diferencia de Promise.all,. espera por todas las promesas sin importar si estas fallan o se resuelven.
-banner: https://cdn.sanity.io/images/cyypawp1/production/a95581c3631012517930e5bf3de3d86282964551-1280x710.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049928/sanity/a95581c3631012517930e5bf3de3d86282964551-1280x710.png
 keywords:
   - Promise.allSettled
   - allSettled

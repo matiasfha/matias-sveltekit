@@ -4,7 +4,7 @@ date: '2022-10-03T14:23:09.000Z'
 description: |-
   ¿Qué son las Uniones Discriminadas o como crear argumentos opcionales y dependientes?. Es común tener componentes o funciones que aceptan argumentos que dependen entre sí, dónde una puede estar presente y la otra no.
   ¿Sabías que con Typescript puedes asegurarte de que este comportamiento se cumpla correctamente?
-banner: https://cdn.sanity.io/images/cyypawp1/production/b5c0c63a6a2cfb57d1cb1a6d5a6665565cb04fd3-1280x710.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049934/sanity/b5c0c63a6a2cfb57d1cb1a6d5a6665565cb04fd3-1280x710.png
 keywords:
   - Typescript
   - Typescript Unions

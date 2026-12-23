@@ -2,7 +2,7 @@
 title: ¿Cómo leer todos los archivos de un directorio con Node?
 date: '2022-07-26T14:09:28.000Z'
 description: Un directorio puede contener no solo archivos, si no, también múltiples directorios anidados. ¿Cómo puedes obtener un listado de todos los archivos existentes en un directorio dado utilizando Nodejs?
-banner: https://cdn.sanity.io/images/cyypawp1/production/4c0c29d5aa0868caf2cadb45378eb974c56042bd-1280x710.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049897/sanity/4c0c29d5aa0868caf2cadb45378eb974c56042bd-1280x710.png
 keywords:
   - leer directorio
   - read folder
@@ -56,7 +56,7 @@ const files = await fs.promises.readdir('./mi-directorio')
 
 Pero esto solo retornará la lista de archivos y directorios del "primer nivel", es decir, si tienes un estructura de directorio como:
 
-[!undefined](https://cdn.sanity.io/images/cyypawp1/production/b91ee49cf2ad62712750880e2b1dc611fb3b23fb-480x370.png)
+[!undefined](https://res.cloudinary.com/matiasfha/image/upload/v1798049936/sanity/b91ee49cf2ad62712750880e2b1dc611fb3b23fb-480x370.png)
 
 El resultado será:
 

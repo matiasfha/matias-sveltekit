@@ -2,7 +2,7 @@
 title: ¿Cómo usar la api de Dev.to para escribir un post?
 date: '2022-07-25T12:23:09.000Z'
 description: La republicación de contenido puede ayudar a llegar a más lectores, pero puede ser tedioso, ¿como mejoras el proceso? Automatizando los pasos, y para ello puedes usar las API de los servicios como dev.to
-banner: https://cdn.sanity.io/images/cyypawp1/production/547eea5e9a48f28957adbad0eb3345eb453d55d5-1280x710.png
+banner: https://res.cloudinary.com/matiasfha/image/upload/v1798049908/sanity/547eea5e9a48f28957adbad0eb3345eb453d55d5-1280x710.png
 keywords:
   - javascript api
   - dev.to api
@@ -52,4 +52,4 @@ Para obtener tu `ApiKey` debes, en tu cuenta de dev.to ingresar en `Settings -> 
 
 
 
-![dev.to settings](https://cdn.sanity.io/images/cyypawp1/production/8b2594b6a53ad981a6683df5c9c2f1a19eb83592-3070x1574.png)
+![dev.to settings](https://res.cloudinary.com/matiasfha/image/upload/v1798049920/sanity/8b2594b6a53ad981a6683df5c9c2f1a19eb83592-3070x1574.png)
