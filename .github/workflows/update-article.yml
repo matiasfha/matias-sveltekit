@@ -1,0 +1,37 @@
+# Sends publishing/<slug>.md to an existing post through the publishing API.
+# Run by hand only. PATCH changes just the content: cover, video, date and status stay as they are.
+name: Update article content
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 'Post slug; the text comes from publishing/<slug>.md'
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Patch the post
+        env:
+          PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
+          SLUG: ${{ inputs.slug }}
+        run: |
+          [[ "$SLUG" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo "Invalid slug"; exit 1; }
+          file="publishing/$SLUG.md"
+          [ -s "$file" ] || { echo "$file is missing or empty"; exit 1; }
+          jq -Rs --arg slug "$SLUG" '{slug: $slug, content: .}' "$file" > body.json
+          status=$(curl -sS -o result.json -w '%{http_code}' -X PATCH \
+            -H "Authorization: Bearer $PUBLISH_TOKEN" \
+            -H 'Content-Type: application/json' \
+            --data-binary @body.json \
+            https://matiashernandez.dev/admin/api/articles)
+          echo "HTTP $status"
+          if [ "$status" != "200" ]; then jq -r '.message // "no message"' result.json || true; exit 1; fi

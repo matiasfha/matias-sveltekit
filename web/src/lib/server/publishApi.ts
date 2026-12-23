@@ -10,7 +10,7 @@ export const PUBLISH_API_PATHS = ['/admin/api/articles', '/admin/api/upload', '/
 
 /** Constant-time check of the bearer token. False when PUBLISH_TOKEN is unset, so the API stays closed. */
 export function hasPublishToken(request: Request) {
-	const expected = env.PUBLISH_TOKEN;
+	const expected = env.PUBLISH_TOKEN?.trim();
 	const header = request.headers.get('authorization') ?? '';
 	if (!expected || !header.startsWith('Bearer ')) return false;
 	// Hash both so the comparison is constant-time whatever the lengths.
