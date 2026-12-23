@@ -10,9 +10,30 @@ The real work is in three places:
 
 1. **The database client.** The module-level postgres.js singleton in `src/lib/server/db/index.ts` cannot hold TCP connections across requests on Workers. Better Auth's module-level `auth` instance holds that client.
 2. **Sentry.** `instrumentation.server.ts` calls `Sentry.init`, which is `undefined` in the Workers build. The hooks need `initCloudflareSentryHandle`.
-3. **The ISR replacement.** There are 8 routes with `config.isr`. **Workers Cache** (launched July 2026) is the direct equivalent: it sits in front of the Worker, honours `Cache-Control` including `stale-while-revalidate`, and can purge by tag or path prefix from inside the Worker. The root layout's `Set-Cookie: lang=…` would currently turn the cache off on every page.
+3. **The ISR replacement.** There are 8 routes with `config.isr`. **Workers Cache** (launched July 2026) is the direct equivalent: it sits in front of the Worker, honours `Cache-Control` including `stale-while-revalidate`, and can purge by tag or path prefix from inside the Worker. The root layout's `Set-Cookie: lang=…` used to turn the cache off on every page. It is gone since #54.
 
 **Plan choice:** use **Workers Paid ($5/mo)**, not Free. OG rendering measured 20 ms CPU warm and about 100 ms cold on an M-series Mac, above the Free plan's 10 ms per request. Both plans allow commercial use. Vercel Hobby does not.
+
+## Pros and cons of moving
+
+Compared with staying on Vercel. The sources are the findings below.
+
+**Pros**
+- **Commercial use is allowed.** Vercel Hobby is "personal or non-commercial use" only (Q8), and the site sells consulting and will sell products. Staying on Vercel legally means Vercel Pro (USD 20/month per seat). Cloudflare Workers Paid costs USD 5/month.
+- **One provider.** DNS and email routing are already on Cloudflare (Q7). Hosting, DNS, certificates and cache move under one dashboard and one account.
+- **Explicit caching with purge on publish.** Workers Cache honours `Cache-Control` and `stale-while-revalidate`, and can purge by tag (Q3). Today ISR waits up to 60–300 s after a publish. With purge, a new post shows up at once.
+- **Room to grow on the same platform.** Cron Triggers could replace the GitHub Actions cron, and R2, KV and Queues are there if needed (Q9).
+- **No size worries.** The 64 MiB limit is far above the 18.3 MiB bundle (Q2).
+
+**Cons**
+- **Migration work and risk.** Four code changes before the switch: the database driver (Q4), Sentry (Q5), the ISR replacement (Q3) and the Node-only admin code (Q9). Vercel needs none of them.
+- **CPU limits.** The Free plan's 10 ms CPU is too little for OG images, so in practice it's Workers Paid (Q8). Vercel's serverless functions don't have a per-request CPU cap this tight.
+- **Less tested ground.** adapter-cloudflare has to stay pinned at ^7 on Kit 2, Workers Cache is new (July 2026), and Cloudinary's SDK is untested on Workers (open risks 2, 6, 7).
+- **Slower database queries.** With the Neon HTTP driver, each query is its own HTTP round trip (open risk 5).
+- **The cache starts cold after each deploy**, so every deploy sends a burst of requests to Neon (open risk 2).
+- **Two runtimes to test.** Local dev stays on Node, and Workers behaviour needs `wrangler dev` or a preview deploy (open risk 9).
+
+**Bottom line:** the main reason to move is the license. The alternative is Vercel Pro at about 4× the price with no migration work. If USD 20/month is acceptable, staying on Vercel Pro is the lower-effort option. If not, Cloudflare Workers Paid is the cheapest commercial option, at the cost of about a day of migration work.
 
 ## Recommended plan
 
@@ -23,7 +44,7 @@ The real work is in three places:
 5. **Caching (ISR replacement).** Remove the `config.isr` exports and set headers per route with `setHeaders`:
    - public pages: `public, max-age=0, s-maxage=60, stale-while-revalidate=…` plus `Cache-Tag: posts` or `post:<slug>`;
    - `/admin`, preview and auth: `private, no-store`.
-   Stop setting the `lang` cookie on cached pages (see Q3). On publish, edit or delete in `/admin` and the publishing API, call `cache.purge({ tags: [...] })` from `cloudflare:workers`.
+   On publish, edit or delete in `/admin` and the publishing API, call `cache.purge({ tags: [...] })` from `cloudflare:workers`.
 6. **Node-only code.**
    - `admin/export` `syncToDisk` uses `fs` → limit it to dev.
    - `admin/api/upload` uses the Cloudinary Node SDK `upload_stream` → replace it with a signed `fetch` to Cloudinary's upload REST endpoint, or test it under `nodejs_compat`.
@@ -184,7 +205,7 @@ No nameserver change or DNSSEC dance is needed. The full-setup steps, including 
 
 1. **Workers Cache on the Free plan:** with caching on, static-asset requests are billed as Worker requests. The docs do not say whether they count toward the 100k/day Free cap. Another reason to go Paid.
 2. **Workers Cache is new** (July 2026). Every deploy and version starts cold (partitioned by version) unless `cross_version_cache` is set. The purge rate limit is always the Free tier's (purge page). Expect an origin-load spike after each deploy, which hits Neon.
-3. **Language handling vs shared cache:** the `lang` cookie on every response disables caching. Fixing it means product decisions: a client-side cookie, or the language in the URL.
+3. **Language handling vs shared cache:** resolved in #54. The `lang` cookie is gone and the site is Spanish-only.
 4. **CPU on Cloudflare hardware is unmeasured.** The OG and SSR numbers are local. Validate with Workers Logs on a preview deploy.
 5. **Neon HTTP driver latency:** each query is its own HTTP round trip, and pages with several sequential queries pay for that. Hyperdrive (Option B) is faster but costs a per-request refactor.
 6. **Cloudinary SDK under nodejs_compat is untested.** Plan for the REST rewrite.
