@@ -1,47 +1,9 @@
-import z from 'zod';
-import { client, builder } from '$lib/utils/sanityClient';
+// Guest articles on other sites, snapshotted from the retired Sanity CMS on 2026-12-23.
+// The images still live on cdn.sanity.io.
+import articles from '$lib/data/externalArticles.json';
 
-const Article = z.object({
-	url: z.string(),
-	title: z.string(),
-	image: z.object({
-		asset: z.object({
-			_ref: z.string()
-		})
-	}),
-	published_at: z.string().nullable(),
-	tag: z.string(),
-	featured: z.boolean().nullable(),
-	description: z.string().nullable()
-});
+export type ExternalArticle = (typeof articles)[number];
 
-export const Articles = z.array(Article);
-
-const getQuery = () => {
-	return `*[_type == "external-articles"] | order(_createdAt desc){
-			url, title, image, published_at, tag, featured, description
-		}`;
-};
-export default async function getArticles(lang?: string) {
-	try {
-		const articles = await client.fetch(getQuery(lang)).then((result) => {
-			return Articles.parse(result);
-		});
-
-		return articles.map((item) => {
-			return {
-				...item,
-				image: builder.image(item.image).url()
-			};
-		});
-	} catch (e) {
-		console.error(e);
-		return [];
-	}
-}
-
-export async function getLatestArticle() {
-	const query = getQuery();
-	const article = await client.fetch(`${query}[0]`).then((result) => Article.parse(result));
-	return { ...article, image: builder.image(article.image).url() };
+export default async function getArticles(): Promise<ExternalArticle[]> {
+	return articles;
 }

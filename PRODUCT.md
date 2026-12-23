@@ -30,7 +30,7 @@ Since Dec 2026 the site is also the home of an AI-native engineering consulting 
 - **Active repository & deploy target:** `/Users/matias/Development/matiasfha/matias-sveltekit` (`web/` root directory, SvelteKit 2 + Svelte 5 Runes + Tailwind CSS + `@sveltejs/adapter-vercel`, deployed on Vercel).
 - **SEO & URL continuity:** Preserve existing `/blog/post/<slug>` URLs alongside `/blog/<slug>` routes and existing article metadata/Cloudinary assets.
 - **Unified bilingual feed:** Articles exist in `es` and `en` without requiring strict 1:1 translation parity; paired articles link via `translation_id`.
-- **Publishing constraints:** `/admin` (Turso + Drizzle + Better Auth + Markdown export) is the sole content management path; legacy `studio/` Sanity references are not the active publishing flow.
+- **Publishing constraints:** `/admin` (Turso + Drizzle + Better Auth + Markdown export) is the sole content management path. Some old images are still served from cdn.sanity.io.
 - **Newsletter:** Kit (formerly ConvertKit) via `src/lib/server/kit.ts` and the `/newsletter?/subscribe` action (`KIT_API_KEY`, `KIT_FORM_ID`). `NewsletterBox` appears on every page except `/newsletter`, `/escaner-ley-21719` and `/admin`.
 - **Deprecated / removed:** the old *MicroBytes*/MailerLite capture, AdSense, Buy Me a Coffee and paid sponsorships (`Pricing.svelte`, `SponsorLayout.svelte`, `sponsor@matiashernandez.dev`) are no longer active and should be removed rather than expanded.
 - **Undecided product facts:** Formal WCAG compliance tier beyond baseline semantic HTML/keyboard usability; privacy/analytics setup; when to publish the first client case study (only with real metrics).
