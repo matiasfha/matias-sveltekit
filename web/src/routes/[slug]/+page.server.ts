@@ -19,20 +19,20 @@ const Page = z.object({
 		.nullable()
 });
 
-async function getPage({ lang, slug }: { lang: string; slug: string }) {
-	const res = await client.fetch(
-		`*[_type == "page" && slug == "${slug}" && language match "${lang}"][0]{
+// Legacy Sanity pages, served in Spanish (the site is Spanish-first; no language cookie).
+async function getPage(slug: string) {
+	return client.fetch(
+		`*[_type == "page" && slug == $slug && language match "es"][0]{
             text, title, keywords, description, header
-        }`
+        }`,
+		{ slug }
 	);
-	return res;
 }
 
-export const load: PageServerLoad = async ({ params, cookies }) => {
+export const load: PageServerLoad = async ({ params }) => {
 	const { slug } = params;
 
-	const lang = cookies.get('lang') ?? 'en';
-	const result = await getPage({ lang, slug });
+	const result = await getPage(slug);
 	if (result) {
 		const page = Page.parse(result);
 		return {
