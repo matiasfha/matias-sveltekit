@@ -3,7 +3,6 @@
 ## Stack & layout
 - Monorepo containing:
   - `web/`: The main SvelteKit web application deployed to Vercel (serves https://matiashernandez.dev).
-  - `studio/`: Sanity Studio CMS.
 - `web/src/routes/` — SvelteKit pages and endpoints.
 - `web/src/routes/blog/post/<slug>/+page.svx` — existing markdown/SVX articles.
 - Deploy target: Vercel (project `matias`, root directory `web`).
