@@ -1,6 +1,7 @@
-# Every Wednesday morning (Chile) the site builds the week's newsletter as a Kit draft,
-# then this workflow opens an issue that mentions Matías with the review checklist.
-# Nothing is sent: Matías reviews and sends from Kit (Thursday 9:00).
+# Every Wednesday (Chile) the site builds the week's newsletter and schedules it in Kit
+# for the next day at 9:00 (Chile), to every subscriber. Then this workflow opens an issue that
+# tells Matías what goes out, so he can edit or stop it in Kit. No new posts, no email.
+# Run by hand, it only creates a draft unless send_at is given.
 name: Weekly newsletter draft
 
 on:
@@ -20,6 +21,14 @@ on:
         description: 'Extra Shorts, as JSON: [{"title":"…","url":"https://www.youtube.com/shorts/…"}]'
         type: string
         default: '[]'
+      intro:
+        description: 'Opening text (optional)'
+        type: string
+        default: ''
+      send_at:
+        description: 'When to send it, e.g. 2026-12-24T15:00:00-03:00. Empty = only a draft'
+        type: string
+        default: ''
 
 permissions:
   issues: write
@@ -35,8 +44,15 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
           CHECK: ${{ inputs.check && '1' || '0' }}
           SHORTS: ${{ inputs.shorts || '[]' }}
+          INTRO: ${{ inputs.intro }}
+          SEND_AT: ${{ inputs.send_at }}
+          EVENT: ${{ github.event_name }}
         run: |
-          jq -n --argjson shorts "$SHORTS" '{shorts: $shorts}' > body.json
+          if [ "$EVENT" = schedule ]; then
+            SEND_AT=$(date -u -d "@$(TZ=America/Santiago date -d 'tomorrow 09:00' +%s)" +%Y-%m-%dT%H:%M:%SZ)
+          fi
+          jq -n --argjson shorts "$SHORTS" --arg intro "$INTRO" --arg sendAt "$SEND_AT" \
+            '{shorts: $shorts, intro: $intro, sendAt: $sendAt}' > body.json
           status=$(curl -sS -o result.json -w '%{http_code}' -X POST \
             -H "Authorization: Bearer $PUBLISH_TOKEN" \
             -H 'Content-Type: application/json' --data-binary @body.json \
@@ -72,17 +88,22 @@ jobs:
           else
             subject=$(jq -r '.subject' result.json)
             posts=$(jq -r '.posts[] | "- https://matiashernandez.dev/blog/\(.slug) — \(.title)"' result.json)
-            title="Newsletter $week: draft ready — $subject"
-            body="@matiasfha the weekly draft is in Kit: https://app.kit.com/campaigns
+            send_at=$(jq -r '.sendAt // empty' result.json)
+            if [ -n "$send_at" ]; then
+              when=$(TZ=America/Santiago date -d "$send_at" '+%A %-d %B, %H:%M (Chile)')
+              title="Newsletter $week: goes out $when — $subject"
+              todo="It goes out on its own. To change or stop it before then, open it in Kit."
+            else
+              title="Newsletter $week: draft ready — $subject"
+              todo="It is only a draft: review it and send it from Kit, then close this issue."
+            fi
+            body="@matiasfha the newsletter is in Kit: https://app.kit.com/campaigns
 
           **Subject:** $subject
 
           **Posts in it:**
           $posts
 
-          Before Thursday 9:00:
-          - [ ] Replace the bracketed intro with 2–3 lines in your voice
-          - [ ] Check subject, preview text and links
-          - [ ] Send (or schedule) from Kit, then close this issue"
+          $todo"
           fi
           gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"

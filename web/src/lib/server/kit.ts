@@ -85,13 +85,15 @@ export async function subscribe(email: string, source: string, tag: SignupTag): 
 }
 
 /**
- * Creates a draft broadcast in Kit from a post. Nothing is sent: you review and send it from Kit.
+ * Creates a broadcast in Kit. Without `sendAt` it stays a draft and nothing is sent.
+ * With `sendAt` (ISO time) Kit sends it to every subscriber at that time.
  * Returns the broadcast id.
  */
 export async function createBroadcastDraft(input: {
 	subject: string;
 	previewText: string;
 	html: string;
+	sendAt?: string | null;
 }): Promise<{ ok: true; id: string } | { ok: false; message: string }> {
 	if (!env.KIT_API_KEY) return { ok: false, message: 'KIT_API_KEY is not set' };
 
@@ -104,7 +106,7 @@ export async function createBroadcastDraft(input: {
 			description: input.subject,
 			content: input.html,
 			public: false,
-			send_at: null
+			send_at: input.sendAt ?? null
 		})
 	});
 	if (!res.ok) {

@@ -44,7 +44,7 @@ export type ExtraShort = { title: string; url: string };
 const thumb = (id: string, href: string) =>
 	`<p><a href="${href}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="Ver el video" width="600"></a></p>`;
 
-export function digestEmail(posts: Post[], shorts: ExtraShort[] = []) {
+export function digestEmail(posts: Post[], shorts: ExtraShort[] = [], intro: string[] = []) {
 	const [first] = posts;
 	const subject = posts.length === 1 ? first.title : `${first.title} (y ${posts.length - 1} más)`;
 	const items = posts.map((p) => {
@@ -68,9 +68,16 @@ export function digestEmail(posts: Post[], shorts: ExtraShort[] = []) {
 		const href = `https://www.youtube.com/shorts/${id}`;
 		return [`<h3><a href="${href}">${esc(s.title)}</a></h3>`, thumb(id, href)];
 	});
+	const opening = intro.length
+		? intro
+		: [
+				posts.length === 1
+					? 'Esta semana publiqué un artículo nuevo.'
+					: `Esta semana publiqué ${posts.length} artículos nuevos.`
+			];
 	const html = [
 		'<p>Hola,</p>',
-		'<p>[Escribe aquí 2–3 líneas: qué aprendiste esta semana y por qué importa.]</p>',
+		...opening.map((p) => `<p>${esc(p)}</p>`),
 		...items,
 		...(extras.length ? ['<h2>También en video</h2>', ...extras] : []),
 		'<hr>',
@@ -84,27 +91,32 @@ export function digestEmail(posts: Post[], shorts: ExtraShort[] = []) {
 export type DigestResult =
 	| { status: 'skipped'; reason: string }
 	| { status: 'preview'; subject: string; posts: { slug: string; title: string }[] }
-	| { status: 'created'; broadcastId: string; subject: string; posts: { slug: string; title: string }[] }
+	| { status: 'created'; broadcastId: string; sendAt: string | null; subject: string; posts: { slug: string; title: string }[] }
 	| { status: 'error'; message: string };
 
-/** Builds the week's Kit draft (never sends). Posts in it are marked so next week skips them. */
+/**
+ * Builds the week's email in Kit: a draft, or scheduled when `sendAt` is given.
+ * Posts in it are marked so next week skips them.
+ */
 export async function buildWeeklyDraft({
 	dryRun = false,
-	shorts = []
-}: { dryRun?: boolean; shorts?: ExtraShort[] } = {}): Promise<DigestResult> {
+	shorts = [],
+	intro = [],
+	sendAt = null
+}: { dryRun?: boolean; shorts?: ExtraShort[]; intro?: string[]; sendAt?: string | null } = {}): Promise<DigestResult> {
 	const posts = await pendingPosts();
 	if (!posts.length) return { status: 'skipped', reason: 'No new posts this week' };
-	const email = digestEmail(posts, shorts);
+	const email = digestEmail(posts, shorts, intro);
 	const list = posts.map(({ slug, title }) => ({ slug, title }));
 	if (dryRun) return { status: 'preview', subject: email.subject, posts: list };
 
-	const result = await createBroadcastDraft(email);
+	const result = await createBroadcastDraft({ ...email, sendAt });
 	if ('message' in result) return { status: 'error', message: result.message };
 	await db
 		.update(articles)
 		.set({ kitBroadcastId: result.id })
 		.where(inArray(articles.id, posts.map((p) => p.id)));
-	return { status: 'created', broadcastId: result.id, subject: email.subject, posts: list };
+	return { status: 'created', broadcastId: result.id, sendAt, subject: email.subject, posts: list };
 }
 
 /** Creates a test draft in Kit and deletes it, to prove the key and permissions work. Marks no post. */
