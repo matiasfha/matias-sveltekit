@@ -1,6 +1,6 @@
 import { and, asc, eq, gte, inArray, isNull } from 'drizzle-orm';
 import { db, articles, isPublic } from '$lib/server/db/index.js';
-import { createBroadcastDraft } from '$lib/server/kit.js';
+import { createBroadcastDraft, deleteBroadcastDraft } from '$lib/server/kit.js';
 import { youtubeId } from '$lib/youtube';
 import { FEATURED_SERIES, seriesHref } from '$lib/series';
 
@@ -20,7 +20,8 @@ export async function pendingPosts() {
 			slug: articles.slug,
 			title: articles.title,
 			description: articles.description,
-			youtubeUrl: articles.youtubeUrl
+			youtubeUrl: articles.youtubeUrl,
+			shortUrl: articles.shortUrl
 		})
 		.from(articles)
 		.where(
@@ -37,25 +38,41 @@ export async function pendingPosts() {
 
 type Post = Awaited<ReturnType<typeof pendingPosts>>[number];
 
-export function digestEmail(posts: Post[]) {
+/** A Short that isn't embedded in any of the week's posts. */
+export type ExtraShort = { title: string; url: string };
+
+const thumb = (id: string, href: string) =>
+	`<p><a href="${href}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="Ver el video" width="600"></a></p>`;
+
+export function digestEmail(posts: Post[], shorts: ExtraShort[] = []) {
 	const [first] = posts;
 	const subject = posts.length === 1 ? first.title : `${first.title} (y ${posts.length - 1} más)`;
 	const items = posts.map((p) => {
 		const url = `${SITE}/blog/${p.slug}`;
-		const video = youtubeId(p.youtubeUrl);
+		const long = youtubeId(p.youtubeUrl);
+		const short = youtubeId(p.shortUrl);
 		return [
 			`<h2><a href="${url}">${esc(p.title)}</a></h2>`,
-			video
-				? `<p><a href="https://www.youtube.com/watch?v=${video}"><img src="https://i.ytimg.com/vi/${video}/hqdefault.jpg" alt="Ver el video" width="600"></a></p>`
-				: '',
+			long
+				? thumb(long, `https://www.youtube.com/watch?v=${long}`)
+				: short
+					? thumb(short, `https://www.youtube.com/shorts/${short}`)
+					: '',
 			p.description ? `<p>${esc(p.description)}</p>` : '',
 			`<p><a href="${url}">Leer el artículo →</a></p>`
 		].join('\n');
+	});
+	const extras = shorts.flatMap((s) => {
+		const id = youtubeId(s.url);
+		if (!id) return [];
+		const href = `https://www.youtube.com/shorts/${id}`;
+		return [`<h3><a href="${href}">${esc(s.title)}</a></h3>`, thumb(id, href)];
 	});
 	const html = [
 		'<p>Hola,</p>',
 		'<p>[Escribe aquí 2–3 líneas: qué aprendiste esta semana y por qué importa.]</p>',
 		...items,
+		...(extras.length ? ['<h2>También en video</h2>', ...extras] : []),
 		'<hr>',
 		`<p>¿Recién llegas? Empieza por la serie <a href="${SITE}${seriesHref(FEATURED_SERIES)}">${esc(FEATURED_SERIES)}</a>.</p>`,
 		'<p>¿Qué te gustaría que cubra? Responde este correo, los leo todos.</p>',
@@ -71,10 +88,13 @@ export type DigestResult =
 	| { status: 'error'; message: string };
 
 /** Builds the week's Kit draft (never sends). Posts in it are marked so next week skips them. */
-export async function buildWeeklyDraft({ dryRun = false } = {}): Promise<DigestResult> {
+export async function buildWeeklyDraft({
+	dryRun = false,
+	shorts = []
+}: { dryRun?: boolean; shorts?: ExtraShort[] } = {}): Promise<DigestResult> {
 	const posts = await pendingPosts();
 	if (!posts.length) return { status: 'skipped', reason: 'No new posts this week' };
-	const email = digestEmail(posts);
+	const email = digestEmail(posts, shorts);
 	const list = posts.map(({ slug, title }) => ({ slug, title }));
 	if (dryRun) return { status: 'preview', subject: email.subject, posts: list };
 
@@ -85,4 +105,16 @@ export async function buildWeeklyDraft({ dryRun = false } = {}): Promise<DigestR
 		.set({ kitBroadcastId: result.id })
 		.where(inArray(articles.id, posts.map((p) => p.id)));
 	return { status: 'created', broadcastId: result.id, subject: email.subject, posts: list };
+}
+
+/** Creates a test draft in Kit and deletes it, to prove the key and permissions work. Marks no post. */
+export async function checkKit(): Promise<{ status: 'ok' | 'error'; message: string }> {
+	const result = await createBroadcastDraft({
+		subject: '[PRUEBA] Borrador automático, se puede borrar',
+		previewText: 'Prueba de conexión',
+		html: '<p>Prueba de conexión. No enviar.</p>'
+	});
+	if ('message' in result) return { status: 'error', message: result.message };
+	const deleted = await deleteBroadcastDraft(result.id);
+	return { status: 'ok', message: deleted ? 'Test draft created and deleted' : `Test draft ${result.id} created but not deleted` };
 }

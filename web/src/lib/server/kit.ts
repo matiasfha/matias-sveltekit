@@ -110,8 +110,29 @@ export async function createBroadcastDraft(input: {
 	if (!res.ok) {
 		const body = await res.text();
 		console.error('Kit broadcast draft failed', res.status, body);
-		return { ok: false, message: `Kit returned ${res.status}` };
+		return { ok: false, message: `Kit returned ${res.status}: ${kitErrors(body)}` };
 	}
 	const data = await res.json();
 	return { ok: true, id: String(data?.broadcast?.id ?? '') };
+}
+
+/** Kit answers `{ "errors": ["…"] }`; anything else is cut short. */
+function kitErrors(body: string): string {
+	try {
+		const { errors } = JSON.parse(body);
+		if (Array.isArray(errors)) return errors.join('; ');
+	} catch {
+		// not JSON
+	}
+	return body.slice(0, 200) || 'no details';
+}
+
+/** Deletes a draft broadcast. Kit refuses if it was already sent. */
+export async function deleteBroadcastDraft(id: string): Promise<boolean> {
+	if (!env.KIT_API_KEY || !/^\d+$/.test(id)) return false;
+	const res = await fetch(`${KIT_API}/broadcasts/${id}`, {
+		method: 'DELETE',
+		headers: { 'X-Kit-Api-Key': env.KIT_API_KEY }
+	});
+	return res.ok;
 }

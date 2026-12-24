@@ -12,6 +12,14 @@ on:
         description: 'Only report which posts would go in (no Kit draft, no issue)'
         type: boolean
         default: false
+      check:
+        description: 'Only test the Kit connection (creates and deletes a test draft)'
+        type: boolean
+        default: false
+      shorts:
+        description: 'Extra Shorts, as JSON: [{"title":"…","url":"https://www.youtube.com/shorts/…"}]'
+        type: string
+        default: '[]'
 
 permissions:
   issues: write
@@ -25,21 +33,28 @@ jobs:
         env:
           PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          CHECK: ${{ inputs.check && '1' || '0' }}
+          SHORTS: ${{ inputs.shorts || '[]' }}
         run: |
+          jq -n --argjson shorts "$SHORTS" '{shorts: $shorts}' > body.json
           status=$(curl -sS -o result.json -w '%{http_code}' -X POST \
             -H "Authorization: Bearer $PUBLISH_TOKEN" \
-            "https://matiashernandez.dev/admin/api/newsletter/weekly?dryRun=$DRY_RUN")
+            -H 'Content-Type: application/json' --data-binary @body.json \
+            "https://matiashernandez.dev/admin/api/newsletter/weekly?dryRun=$DRY_RUN&check=$CHECK")
           cat result.json
           echo "http=$status" >> "$GITHUB_OUTPUT"
+          # A manual test has no issue to report the failure, so the run itself must fail.
+          if [ "$status" != "200" ] && { [ "$DRY_RUN" = 1 ] || [ "$CHECK" = 1 ]; }; then exit 1; fi
 
       - name: Open an issue for Matías
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && !inputs.check }}
         env:
           GH_TOKEN: ${{ github.token }}
           HTTP: ${{ steps.build.outputs.http }}
         run: |
           week=$(date -u +%Y-%m-%d)
-          result=$(jq -r '.status // "error"' result.json)
+          # The answer may not be JSON (a proxy error page): treat that as an error, don't stop here.
+          result=$(jq -r '.status // "error"' result.json 2>/dev/null || echo error)
           if [ "$HTTP" != "200" ] || [ "$result" = "error" ]; then
             title="Newsletter $week: the draft failed"
             body="@matiasfha the weekly job could not build the Kit draft (HTTP $HTTP).
