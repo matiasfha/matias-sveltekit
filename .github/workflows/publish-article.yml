@@ -1,0 +1,73 @@
+# Talks to the publishing API with the PUBLISH_TOKEN stored in GitHub. Run by hand or by the publishing agent.
+# The payload is read from the event file and never printed, because this repo's logs are public:
+# an unpublished article must not show up here. Preview links are left out for the same reason.
+#
+#   save          {slug, title, description, content, ...}  creates or updates a post (draft unless status says so)
+#   patch         {slug, ...}                               changes only the fields sent (shortUrl, status, publishedAt)
+#   cover-search  {q, perPage}                              lists Unsplash candidates
+#   cover         {slug, photoId}                           sets the cover photo and its credit
+#   upload        {type, base64}                            uploads one small image (a diagram) and prints its URL
+#
+# To schedule a post: status "published" with a future publishedAt. The site shows it when that time comes.
+name: Publish article
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'What to do'
+        type: choice
+        options: [save, patch, cover-search, cover, upload]
+        required: true
+      payload:
+        description: 'JSON for that action (see the comments in the workflow file)'
+        type: string
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: publish-article
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call the publishing API
+        env:
+          PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
+          SITE: https://matiashernandez.dev
+        run: |
+          action=$(jq -r '.inputs.action' "$GITHUB_EVENT_PATH")
+          jq -r '.inputs.payload' "$GITHUB_EVENT_PATH" > payload.json
+          jq -e 'type == "object"' payload.json > /dev/null 2>&1 || { echo "The payload is not a JSON object"; exit 1; }
+          if [[ "$action" =~ ^(save|patch|cover)$ ]]; then
+            jq -e '.slug | type == "string" and test("^[a-z0-9]+(-[a-z0-9]+)*$")' payload.json > /dev/null || { echo "Invalid slug"; exit 1; }
+          fi
+
+          call() { curl -sS --max-time 60 -o result.json -w '%{http_code}' -H "Authorization: Bearer $PUBLISH_TOKEN" "$@"; }
+          json=(-H 'Content-Type: application/json' --data-binary @payload.json)
+
+          case "$action" in
+            save)  status=$(call -X POST "${json[@]}" "$SITE/admin/api/articles") ;;
+            patch) status=$(call -X PATCH "${json[@]}" "$SITE/admin/api/articles") ;;
+            cover) status=$(call -X POST "${json[@]}" "$SITE/admin/api/covers") ;;
+            cover-search)
+              status=$(call -G --data-urlencode "q=$(jq -r '.q' payload.json)" --data-urlencode "perPage=$(jq -r '.perPage // 6' payload.json)" "$SITE/admin/api/covers") ;;
+            upload)
+              type=$(jq -r '.type' payload.json)
+              [[ "$type" =~ ^image/(svg\+xml|png|jpeg|webp|gif)$ ]] || { echo "Unsupported image type"; exit 1; }
+              jq -r '.base64' payload.json | base64 -d > image.bin
+              status=$(call -X POST -H "Origin: $SITE" -F "file=@image.bin;type=$type" "$SITE/admin/api/upload") ;;
+            *) echo "Unknown action"; exit 1 ;;
+          esac
+
+          echo "HTTP $status"
+          if [[ ! "$status" =~ ^20[01]$ ]]; then jq -r '.message // "no message"' result.json 2>/dev/null || true; exit 1; fi
+          case "$action" in
+            save|patch) jq '{slug, status, publishedAt, created, url}' result.json ;;
+            cover) jq '{slug, bannerCredit, bannerCreditUrl}' result.json ;;
+            cover-search) jq -c '.photos[] | {id, description, preview, photographer, photoUrl}' result.json ;;
+            upload) jq '{url, width, height}' result.json ;;
+          esac
