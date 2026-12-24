@@ -2,7 +2,7 @@
 	import Seo from '$components/Seo.svelte';
 	import { CONTACT_EMAIL } from '$lib/site';
 
-	const updated = '22 de diciembre de 2026';
+	const updated = '24 de diciembre de 2026';
 </script>
 
 <Seo
@@ -43,7 +43,10 @@
 	<h2>Proveedores</h2>
 	<ul>
 		<li><strong>Kit</strong> (ConvertKit): guarda la lista de suscriptores y envía el newsletter.</li>
-		<li><strong>Plausible</strong>: analítica sin cookies.</li>
+		<li>
+			<strong>Plausible</strong>: analítica sin cookies. Las visitas pasan por este dominio y de ahí a Plausible,
+			que usa tu IP solo para contar visitantes y país, sin guardarla.
+		</li>
 		<li><strong>Cal.com</strong>: si agendas una revisión, guarda tu nombre, correo y lo que respondas en el formulario.</li>
 		<li><strong>Sentry</strong>: registro de errores.</li>
 		<li><strong>Vercel</strong>: aloja el sitio; como todo servidor, registra peticiones por un tiempo corto.</li>
