@@ -3,6 +3,10 @@
 		{
 			"source": "/buymeacoffee",
 			"destination": "https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js"
+		},
+		{
+			"source": "/mh/js/script.js",
+			"destination": "https://plausible.io/js/pa-ffVXp42j8X8nFYNvyedo0.js"
 		}
 	]
 }

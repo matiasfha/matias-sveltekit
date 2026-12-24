@@ -38,11 +38,11 @@
 	<body class="dark:bg-zinc-950 bg-white text-zinc-900 dark:text-zinc-100 antialiased selection:bg-cyan-500/20 selection:text-cyan-400">
 		<div id="svelte">%sveltekit.body%</div>
 	</body>
-	<!-- Privacy-friendly analytics by Plausible -->
-	<script async src="https://plausible.io/js/pa-ffVXp42j8X8nFYNvyedo0.js"></script>
+	<!-- Privacy-friendly analytics by Plausible, served from this domain: vercel.json (script) and routes/mh/api/event -->
+	<script async src="/mh/js/script.js"></script>
 	<script>
 		window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-		plausible.init()
+		plausible.init({ endpoint: "/mh/api/event" })
 	</script>
 </html>
 
