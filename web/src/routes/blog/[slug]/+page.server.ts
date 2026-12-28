@@ -1,8 +1,8 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types.js';
-import { db, articles, isPublic } from '$lib/server/db/index.js';
+import { db, articles, isPublic } from '#lib/server/db/index.js';
 import { and, eq } from 'drizzle-orm';
-import { loadArticlePage } from '$lib/server/articlePage.js';
+import { loadArticlePage } from '#lib/server/articlePage.js';
 
 export const load: PageServerLoad = async ({ params }) => {
 	const [article] = await db
@@ -12,7 +12,7 @@ export const load: PageServerLoad = async ({ params }) => {
 		.limit(1);
 
 	if (!article) {
-		error(404, { message: 'Article not found' });
+		error(404, 'Article not found');
 	}
 
 	return loadArticlePage(article);

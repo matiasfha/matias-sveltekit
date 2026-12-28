@@ -2,7 +2,7 @@
 	import '../app.css';
 	import NavBar from '$components/NavBar.svelte';
 	import Footer from '$components/Footer.svelte';
-	import { trackLinkClick } from '$lib/analytics';
+	import { trackLinkClick } from '#lib/analytics.ts';
 
 	let { children } = $props();
 </script>

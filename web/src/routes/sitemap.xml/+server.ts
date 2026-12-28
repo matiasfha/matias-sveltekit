@@ -1,9 +1,9 @@
-import { PRODUCTS, PRODUCTS_LIVE } from '$lib/products';
-import { FEATURED_SERIES, seriesHref } from '$lib/series';
+import { PRODUCTS, PRODUCTS_LIVE } from '#lib/products.ts';
+import { FEATURED_SERIES, seriesHref } from '#lib/series.ts';
 import type { RequestHandler } from './$types';
 import { desc } from 'drizzle-orm';
-import { db, articles, isPublic } from '$lib/server/db/index.js';
-import { newsletterEnabled } from '$lib/server/kit';
+import { db, articles, isPublic } from '#lib/server/db/index.js';
+import { newsletterEnabled } from '#lib/server/kit.ts';
 
 const SITE = 'https://matiashernandez.dev';
 

@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { ArrowRight } from 'lucide-svelte';
 	import NewsletterForm from './NewsletterForm.svelte';
-	import { CREDENTIALS } from '$lib/site';
+	import { CREDENTIALS } from '#lib/site.ts';
 	import { page } from '$app/state';
-	import { FEATURED_SERIES, seriesHref } from '$lib/series';
+	import { FEATURED_SERIES, seriesHref } from '#lib/series.ts';
 </script>
 
 <section class="pt-2 pb-16 md:pt-12 md:pb-20">

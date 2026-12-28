@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Product } from '$lib/products';
+	import type { Product } from '#lib/products.ts';
 	let { product }: { product: Product } = $props();
 	const open = $derived(!!product.checkoutUrl);
 </script>

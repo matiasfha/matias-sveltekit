@@ -2,7 +2,7 @@
 	import ThemeToggle from './ThemeToggle.svelte';
 	import { Menu, X } from 'lucide-svelte';
 	import { page } from '$app/state';
-	import { PRODUCTS_LIVE } from '$lib/products';
+	import { PRODUCTS_LIVE } from '#lib/products.ts';
 
 	let mobileOpen = $state(false);
 

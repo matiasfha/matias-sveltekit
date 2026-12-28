@@ -1,7 +1,7 @@
 import { error, fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { subscribe, newsletterEnabled } from '$lib/server/kit';
-import { isSignupTag } from '$lib/newsletter';
+import { subscribe, newsletterEnabled } from '#lib/server/kit.ts';
+import { isSignupTag } from '#lib/newsletter.ts';
 
 export const load: PageServerLoad = () => {
 	if (!newsletterEnabled()) error(404, 'Not found');

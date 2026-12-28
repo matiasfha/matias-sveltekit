@@ -1,7 +1,7 @@
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
-import { db, articles } from '$lib/server/db/index.js';
-import { coverFromPhoto, searchCovers } from '$lib/server/unsplash';
+import { db, articles } from '#lib/server/db/index.js';
+import { coverFromPhoto, searchCovers } from '#lib/server/unsplash.ts';
 import type { RequestHandler } from './$types';
 
 // Cover photos from Unsplash for the publishing agent (Bearer PUBLISH_TOKEN) and the editor.
@@ -11,7 +11,7 @@ export const GET: RequestHandler = async ({ url }) => {
 	if (!q) error(400, 'q is required');
 	const r = await searchCovers(q, Number(url.searchParams.get('perPage')) || 12);
 	if (r.ok === false) error(502, r.message);
-	return json({ photos: r.photos });
+	return Response.json({ photos: r.photos });
 };
 
 export const POST: RequestHandler = async ({ request }) => {
@@ -22,5 +22,5 @@ export const POST: RequestHandler = async ({ request }) => {
 	const r = await coverFromPhoto(body.photoId);
 	if (r.ok === false) error(502, r.message);
 	await db.update(articles).set({ ...r.fields, updatedAt: new Date().toISOString() }).where(eq(articles.id, article.id));
-	return json({ slug: body.slug, ...r.fields });
+	return Response.json({ slug: body.slug, ...r.fields });
 };

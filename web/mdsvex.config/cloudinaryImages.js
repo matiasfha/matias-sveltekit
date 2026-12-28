@@ -36,9 +36,6 @@ async function uploadImage(imagePath, withLogo = false) {
 	}
 }
 export function cloudinaryImages() {
-	/**
-	 * @param {Node} node
-	 */
 	return async function transformer(tree, vFile) {
 		try {
 			if (vFile.data.fm.banner) {

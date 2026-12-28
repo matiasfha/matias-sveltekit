@@ -3,8 +3,8 @@ import { Feed } from 'feed';
 import { sub } from 'date-fns';
 import z from 'zod';
 import { and, desc, eq, gte } from 'drizzle-orm';
-import { db, articles, isPublic } from '$lib/server/db/index.js';
-import { renderMarkdown } from '$lib/server/renderMarkdown.js';
+import { db, articles, isPublic } from '#lib/server/db/index.js';
+import { renderMarkdown } from '#lib/server/renderMarkdown.js';
 
 const SITE = 'https://matiashernandez.dev';
 const MAX_ITEMS = 30;

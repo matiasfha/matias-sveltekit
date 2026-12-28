@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import getCourses from '$lib/api/getEggheadCourses';
+import getCourses from '#lib/api/getEggheadCourses.ts';
 
 export const load: PageServerLoad = async () => {
 	try {

@@ -1,9 +1,9 @@
 import { error } from '@sveltejs/kit';
 import { and, eq } from 'drizzle-orm';
 import type { RequestHandler } from './$types';
-import { db, articles, isPublic } from '$lib/server/db/index.js';
-import { renderOgImage } from '$lib/server/og/render';
-import { themeTitle } from '$lib/site';
+import { db, articles, isPublic } from '#lib/server/db/index.js';
+import { renderOgImage } from '#lib/server/og/render.ts';
+import { themeTitle } from '#lib/site.ts';
 
 export const GET: RequestHandler = async ({ params }) => {
 	const [post] = await db

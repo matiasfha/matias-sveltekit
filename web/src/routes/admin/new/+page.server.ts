@@ -1,7 +1,7 @@
 import { redirect, fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types.js';
-import { db, articles } from '$lib/server/db/index.js';
-import { parseArticleForm, newPreviewToken, isSlugTaken } from '$lib/server/articleForm.js';
+import { db, articles } from '#lib/server/db/index.js';
+import { parseArticleForm, newPreviewToken, isSlugTaken } from '#lib/server/articleForm.js';
 import crypto from 'node:crypto';
 
 export const load: PageServerLoad = async () => {

@@ -1,9 +1,9 @@
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
 import crypto from 'node:crypto';
-import { db, articles } from '$lib/server/db/index.js';
-import { isSlugTaken, newPreviewToken, readingTimeFor } from '$lib/server/articleForm.js';
-import { articleUrls, parseArticleJson, type ArticleFields } from '$lib/server/publishApi';
+import { db, articles } from '#lib/server/db/index.js';
+import { isSlugTaken, newPreviewToken, readingTimeFor } from '#lib/server/articleForm.js';
+import { articleUrls, parseArticleJson, type ArticleFields } from '#lib/server/publishApi.ts';
 import type { RequestHandler } from './$types';
 
 // Publishing API for agents. Auth: Bearer PUBLISH_TOKEN or an admin session (hooks.server.ts).
@@ -36,7 +36,7 @@ async function findBySlug(slug: string) {
 }
 
 function reply(row: { id: string; slug: string; status: string; publishedAt: string; previewToken: string | null }, created: boolean) {
-	return json(
+	return Response.json(
 		{ id: row.id, slug: row.slug, status: row.status, publishedAt: row.publishedAt, created, ...articleUrls(row.slug, row.previewToken) },
 		{ status: created ? 201 : 200 }
 	);

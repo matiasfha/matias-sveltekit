@@ -1,11 +1,11 @@
-import { env } from '$env/dynamic/private';
-import type { SignupTag } from '$lib/newsletter';
+import { KIT_API_KEY, KIT_FORM_ID } from '$app/env/private';
+import type { SignupTag } from '#lib/newsletter.ts';
 
 const KIT_API = 'https://api.kit.com/v4';
 
 /** The newsletter UI stays hidden until Kit is configured, so the site can launch without it. */
 export function newsletterEnabled() {
-	return !!(env.KIT_API_KEY && env.KIT_FORM_ID);
+	return !!(KIT_API_KEY && KIT_FORM_ID);
 }
 
 const tagIds = new Map<string, number>();
@@ -40,8 +40,8 @@ export type SubscribeResult = { ok: true } | { ok: false; reason: 'config' | 'ki
  * so we can tell blog, scanner and consulting sign-ups apart.
  */
 export async function subscribe(email: string, source: string, tag: SignupTag): Promise<SubscribeResult> {
-	const apiKey = env.KIT_API_KEY;
-	const formId = env.KIT_FORM_ID;
+	const apiKey = KIT_API_KEY;
+	const formId = KIT_FORM_ID;
 	if (!apiKey || !formId) {
 		console.error('Newsletter: KIT_API_KEY or KIT_FORM_ID is not set');
 		return { ok: false, reason: 'config' };
@@ -90,16 +90,21 @@ export async function subscribe(email: string, source: string, tag: SignupTag): 
  * Returns the broadcast id.
  */
 export async function createBroadcastDraft(input: {
-	subject: string;
-	previewText: string;
-	html: string;
-	sendAt?: string | null;
-}): Promise<{ ok: true; id: string } | { ok: false; message: string }> {
-	if (!env.KIT_API_KEY) return { ok: false, message: 'KIT_API_KEY is not set' };
+		subject: string;
+		previewText: string;
+		html: string;
+		sendAt?: string | null
+	 }
+): Promise<{ ok: true; id: string } | { ok: false; message: string }> {
+	if (!KIT_API_KEY) return { ok: false, message: 'KIT_API_KEY is not set' };
 
 	const res = await fetch(`${KIT_API}/broadcasts`, {
 		method: 'POST',
-		headers: { 'Content-Type': 'application/json', 'X-Kit-Api-Key': env.KIT_API_KEY },
+		headers: {
+			'Content-Type': 'application/json',
+			'X-Kit-Api-Key': KIT_API_KEY
+		},
+
 		body: JSON.stringify({
 			subject: input.subject,
 			preview_text: input.previewText,
@@ -131,10 +136,9 @@ function kitErrors(body: string): string {
 
 /** Deletes a draft broadcast. Kit refuses if it was already sent. */
 export async function deleteBroadcastDraft(id: string): Promise<boolean> {
-	if (!env.KIT_API_KEY || !/^\d+$/.test(id)) return false;
-	const res = await fetch(`${KIT_API}/broadcasts/${id}`, {
-		method: 'DELETE',
-		headers: { 'X-Kit-Api-Key': env.KIT_API_KEY }
-	});
+	if (!KIT_API_KEY || !(/^\d+$/).test(id)) return false;
+
+	const res = await fetch(`${KIT_API}/broadcasts/${id}`, { method: 'DELETE', headers: { 'X-Kit-Api-Key': KIT_API_KEY } });
+
 	return res.ok;
 }

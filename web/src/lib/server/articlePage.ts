@@ -1,6 +1,6 @@
-import { db, articles, isPublic, type Article } from '$lib/server/db/index.js';
+import { db, articles, isPublic, type Article } from '#lib/server/db/index.js';
 import { eq, and, ne, desc, asc } from 'drizzle-orm';
-import { renderMarkdown } from '$lib/server/renderMarkdown.js';
+import { renderMarkdown } from '#lib/server/renderMarkdown.js';
 
 /** Everything the article page needs, shared by /blog/[slug] and the draft preview route. */
 export async function loadArticlePage(article: Article) {

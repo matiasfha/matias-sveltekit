@@ -1,30 +1,35 @@
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { APIError } from 'better-auth/api';
-import { env } from '$env/dynamic/private';
-import { building, dev } from '$app/environment';
+
+import {
+	BETTER_AUTH_SECRET,
+	ADMIN_EMAILS,
+	BETTER_AUTH_URL,
+	GITHUB_CLIENT_ID,
+	GITHUB_CLIENT_SECRET
+} from '$app/env/private';
+
+import { building, dev } from '$app/env';
 import { db } from './db/index.js';
 import * as schema from './db/schema.js';
 
 const isProd = !dev;
 
-if (isProd && !building && !env.BETTER_AUTH_SECRET) {
+if (isProd && !building && !BETTER_AUTH_SECRET) {
 	throw new Error('BETTER_AUTH_SECRET must be set in production');
 }
 
 /** Emails allowed into the backoffice (comma separated in ADMIN_EMAILS). */
-export const adminEmails = (env.ADMIN_EMAILS ?? '')
-	.split(',')
-	.map((e) => e.trim().toLowerCase())
-	.filter(Boolean);
+export const adminEmails = (ADMIN_EMAILS ?? '').split(',').map((e) => e.trim().toLowerCase()).filter(Boolean);
 
 export function isAdmin(user: { email?: string | null } | null | undefined): boolean {
 	return !!user?.email && adminEmails.includes(user.email.toLowerCase());
 }
 
 export const auth = betterAuth({
-	secret: env.BETTER_AUTH_SECRET || 'dev-only-secret-not-for-production-0000000000',
-	baseURL: env.BETTER_AUTH_URL || 'http://localhost:5173',
+	secret: BETTER_AUTH_SECRET || 'dev-only-secret-not-for-production-0000000000',
+	baseURL: BETTER_AUTH_URL || 'http://localhost:5173',
 	database: drizzleAdapter(db, {
 		provider: 'pg',
 		schema: {
@@ -37,8 +42,8 @@ export const auth = betterAuth({
 	// GitHub only: no public sign-up form, and only allow-listed emails can create an account.
 	socialProviders: {
 		github: {
-			clientId: env.GITHUB_CLIENT_ID || '',
-			clientSecret: env.GITHUB_CLIENT_SECRET || ''
+			clientId: GITHUB_CLIENT_ID || '',
+			clientSecret: GITHUB_CLIENT_SECRET || ''
 		}
 	},
 	databaseHooks: {

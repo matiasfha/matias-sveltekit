@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ArrowRight } from 'lucide-svelte';
 	import ArticleCard from './ArticleCard.svelte';
-	import { themeTitle } from '$lib/site';
+	import { themeTitle } from '#lib/site.ts';
 
 	interface Article {
 		slug: string;

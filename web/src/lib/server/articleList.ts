@@ -1,5 +1,5 @@
 import { and, desc, eq } from 'drizzle-orm';
-import { db, articles, isPublic } from '$lib/server/db/index.js';
+import { db, articles, isPublic } from '#lib/server/db/index.js';
 
 export type Era = 'actual' | 'archivo';
 

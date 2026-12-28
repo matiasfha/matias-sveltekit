@@ -6,7 +6,7 @@
 	import ArticleCard from '$components/ArticleCard.svelte';
 	import NewsletterBox from '$components/NewsletterBox.svelte';
 	import { page } from '$app/state';
-	import { THEMES, themeTitle } from '$lib/site';
+	import { THEMES, themeTitle } from '#lib/site.ts';
 
 	type ListArticle = {
 		slug: string;

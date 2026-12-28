@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { youtubeId } from '$lib/youtube';
+	import { youtubeId } from '#lib/youtube.ts';
 
 	let { url, title = 'Video', vertical = false }: { url: string; title?: string; vertical?: boolean } = $props();
 	const id = $derived(youtubeId(url));

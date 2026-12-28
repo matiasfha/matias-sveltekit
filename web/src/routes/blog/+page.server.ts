@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types.js';
-import { loadArticleList, countArchived } from '$lib/server/articleList.js';
+import { loadArticleList, countArchived } from '#lib/server/articleList.js';
 
 export const load: PageServerLoad = async () => {
 	const [list, archivedCount] = await Promise.all([loadArticleList('actual'), countArchived()]);

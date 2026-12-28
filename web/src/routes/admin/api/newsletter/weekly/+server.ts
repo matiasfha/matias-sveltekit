@@ -1,6 +1,6 @@
-import { error, json } from '@sveltejs/kit';
-import { buildWeeklyDraft, checkKit, type ExtraShort } from '$lib/server/weeklyDigest';
-import { youtubeId } from '$lib/youtube';
+import { error } from '@sveltejs/kit';
+import { buildWeeklyDraft, checkKit, type ExtraShort } from '#lib/server/weeklyDigest.ts';
+import { youtubeId } from '#lib/youtube.ts';
 import type { RequestHandler } from './$types';
 
 // Called weekly by .github/workflows/weekly-newsletter.yml (Bearer PUBLISH_TOKEN).
@@ -12,7 +12,7 @@ import type { RequestHandler } from './$types';
 export const POST: RequestHandler = async ({ url, request }) => {
 	if (url.searchParams.get('check') === '1') {
 		const check = await checkKit();
-		return json(check, { status: check.status === 'error' ? 500 : 200 });
+		return Response.json(check, { status: check.status === 'error' ? 500 : 200 });
 	}
 	const text = await request.text();
 	let shorts: ExtraShort[] = [];
@@ -43,5 +43,5 @@ export const POST: RequestHandler = async ({ url, request }) => {
 		}
 	}
 	const result = await buildWeeklyDraft({ dryRun: url.searchParams.get('dryRun') === '1', shorts, intro, sendAt });
-	return json(result, { status: result.status === 'error' ? 500 : 200 });
+	return Response.json(result, { status: result.status === 'error' ? 500 : 200 });
 };

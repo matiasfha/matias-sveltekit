@@ -2,9 +2,9 @@
 	import Seo from '$components/Seo.svelte';
 	import NewsletterForm from '$components/NewsletterForm.svelte';
 	import { page } from '$app/state';
-	import { SOCIAL } from '$lib/site';
-	import { youtubeId } from '$lib/youtube';
-	import { PRODUCTS_LIVE } from '$lib/products';
+	import { SOCIAL } from '#lib/site.ts';
+	import { youtubeId } from '#lib/youtube.ts';
+	import { PRODUCTS_LIVE } from '#lib/products.ts';
 
 	let { data } = $props();
 </script>

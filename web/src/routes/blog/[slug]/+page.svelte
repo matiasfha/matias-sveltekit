@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { PageData } from './$types.js';
-	import { coverSrc as coverSrcFor } from '$lib/cover';
+	import { coverSrc as coverSrcFor } from '#lib/cover.ts';
 	import {
 		Calendar,
 		Clock,
@@ -18,7 +18,7 @@
 	import NewsletterBox from '$components/NewsletterBox.svelte';
 	import SeriesNav from '$components/SeriesNav.svelte';
 	import { page } from '$app/state';
-	import { BOOKING_URL, CONTACT_EMAIL, PODCAST_URL, themeTitle } from '$lib/site';
+	import { BOOKING_URL, CONTACT_EMAIL, PODCAST_URL, themeTitle } from '#lib/site.ts';
 
 	const firstTag = (tags: string | string[] | null) => {
 		if (Array.isArray(tags)) return tags[0] ?? null;

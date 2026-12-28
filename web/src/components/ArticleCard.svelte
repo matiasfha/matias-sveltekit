@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Standard post card: theme badge, title, one-line summary, date, video icon.
 	import { Video } from 'lucide-svelte';
-	import { coverSrc } from '$lib/cover';
+	import { coverSrc } from '#lib/cover.ts';
 
 	let {
 		href,

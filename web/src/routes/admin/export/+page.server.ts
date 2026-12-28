@@ -1,5 +1,5 @@
 import type { Actions, PageServerLoad } from './$types.js';
-import { db, articles } from '$lib/server/db/index.js';
+import { db, articles } from '#lib/server/db/index.js';
 import { desc } from 'drizzle-orm';
 import fs from 'node:fs';
 import path from 'node:path';

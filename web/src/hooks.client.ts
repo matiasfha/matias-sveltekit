@@ -1,10 +1,10 @@
 import * as Sentry from '@sentry/sveltekit';
-import { dev } from '$app/environment';
-import { env } from '$env/dynamic/public';
+import { dev } from '$app/env';
+import { PUBLIC_SENTRY_DSN } from '$app/env/public';
 
 Sentry.init({
-	dsn: env.PUBLIC_SENTRY_DSN,
-	enabled: Boolean(env.PUBLIC_SENTRY_DSN),
+	dsn: PUBLIC_SENTRY_DSN,
+	enabled: Boolean(PUBLIC_SENTRY_DSN),
 	// Every trace locally so a test shows up; 10% in production.
 	tracesSampleRate: dev ? 1.0 : 0.1
 });

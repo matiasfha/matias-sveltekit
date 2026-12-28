@@ -1,7 +1,7 @@
 import type { PageServerLoad } from './$types';
-import { db, articles, isPublic } from '$lib/server/db/index.js';
+import { db, articles, isPublic } from '#lib/server/db/index.js';
 import { desc } from 'drizzle-orm';
-import getExternalArticles from '$lib/api/getAllExternalArticles';
+import getExternalArticles from '#lib/api/getAllExternalArticles.ts';
 
 // Old topic URLs keep working: articles from the DB with this tag, plus guest articles.
 export const load: PageServerLoad = async ({ params }) => {

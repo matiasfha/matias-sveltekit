@@ -1,11 +1,11 @@
-import { auth, isAdmin, adminEmails } from '$lib/server/auth.js';
+import { error, redirect } from '@sveltejs/kit';
+import { auth, isAdmin, adminEmails } from '#lib/server/auth.js';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
-import { error, redirect, type Handle } from '@sveltejs/kit';
-import { sequence } from '@sveltejs/kit/hooks';
+import { sequence, type Handle } from '@sveltejs/kit/hooks';
 import * as Sentry from '@sentry/sveltekit';
-import { building, dev } from '$app/environment';
-import { env } from '$env/dynamic/private';
-import { PUBLISH_API_PATHS, hasPublishToken } from '$lib/server/publishApi';
+import { building, dev } from '$app/env';
+import { DEV_BYPASS_AUTH } from '$app/env/private';
+import { PUBLISH_API_PATHS, hasPublishToken } from '#lib/server/publishApi.ts';
 
 const appHandle: Handle = async ({ event, resolve }) => {
 	const session = await auth.api.getSession({
@@ -16,7 +16,7 @@ const appHandle: Handle = async ({ event, resolve }) => {
 	event.locals.user = session?.user ?? null;
 
 	// Local only: DEV_BYPASS_AUTH=true signs you in as the first ADMIN_EMAILS address.
-	if (dev && !event.locals.user && env.DEV_BYPASS_AUTH === 'true' && adminEmails[0]) {
+	if (dev && !event.locals.user && DEV_BYPASS_AUTH === 'true' && adminEmails[0]) {
 		const now = new Date();
 		event.locals.user = {
 			id: 'dev-admin',
@@ -47,4 +47,5 @@ const appHandle: Handle = async ({ event, resolve }) => {
 };
 
 export const handle = sequence(Sentry.sentryHandle(), appHandle);
+// Sentry only reports unknown errors; expected ones (404, 403, validation) are skipped.
 export const handleError = Sentry.handleErrorWithSentry();

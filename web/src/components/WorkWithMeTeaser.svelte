@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PRODUCTS_LIVE } from '$lib/products';
+	import { PRODUCTS_LIVE } from '#lib/products.ts';
 </script>
 
 <!-- Consulting is inbound only: one quiet line on the home, never the main action. -->

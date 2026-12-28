@@ -1,7 +1,7 @@
 import { fail } from '@sveltejs/kit';
-import { THEMES } from '$lib/site';
+import { THEMES } from '#lib/site.ts';
 import crypto from 'node:crypto';
-import { youtubeId } from '$lib/youtube';
+import { youtubeId } from '#lib/youtube.ts';
 
 export function newPreviewToken() {
 	return crypto.randomBytes(24).toString('base64url');

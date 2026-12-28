@@ -1,8 +1,8 @@
 import { and, asc, eq, gte, inArray, isNull } from 'drizzle-orm';
-import { db, articles, isPublic } from '$lib/server/db/index.js';
-import { createBroadcastDraft, deleteBroadcastDraft } from '$lib/server/kit.js';
-import { youtubeId } from '$lib/youtube';
-import { FEATURED_SERIES, seriesHref } from '$lib/series';
+import { db, articles, isPublic } from '#lib/server/db/index.js';
+import { createBroadcastDraft, deleteBroadcastDraft } from '#lib/server/kit.js';
+import { youtubeId } from '#lib/youtube.ts';
+import { FEATURED_SERIES, seriesHref } from '#lib/series.ts';
 
 const SITE = 'https://matiashernandez.dev';
 /** Look back a little past a week so a late or re-run job doesn't miss a post. */

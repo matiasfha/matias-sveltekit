@@ -1,6 +1,6 @@
 import { and, asc, eq, isNotNull } from 'drizzle-orm';
-import { db, articles } from '$lib/server/db/index.js';
-import { seriesSlug, type SeriesPart } from '$lib/series';
+import { db, articles } from '#lib/server/db/index.js';
+import { seriesSlug, type SeriesPart } from '#lib/series.ts';
 
 /** Every published or scheduled post of the series whose slug matches, in part order. Drafts stay hidden. */
 export async function loadSeries(slug: string): Promise<{ name: string; parts: SeriesPart[] } | null> {

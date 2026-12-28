@@ -14,7 +14,7 @@ const escape_svelty = (str) => str
  * @param code {string} - code to highlight
  * @param lang {string} - code language
  * @param meta {string} - code meta
- * @returns {Promise<string>} - highlighted html
+ * @returns {string} - highlighted html
  */
 export function highlighterFn(code, lang = 'js', meta) {
 	let _lang = lang.toLowerCase();

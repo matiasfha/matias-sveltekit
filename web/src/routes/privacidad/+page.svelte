@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Seo from '$components/Seo.svelte';
-	import { CONTACT_EMAIL } from '$lib/site';
+	import { CONTACT_EMAIL } from '#lib/site.ts';
 
 	const updated = '24 de diciembre de 2026';
 </script>

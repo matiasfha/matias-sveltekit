@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
-	import type { SignupTag } from '$lib/newsletter';
-	import { track } from '$lib/analytics';
-	import { FEATURED_SERIES, seriesHref } from '$lib/series';
+	import type { SignupTag } from '#lib/newsletter.ts';
+	import { track } from '#lib/analytics.ts';
+	import { FEATURED_SERIES, seriesHref } from '#lib/series.ts';
 
 	let {
 		source = page.url.pathname,

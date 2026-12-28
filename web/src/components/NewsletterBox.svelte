@@ -1,6 +1,6 @@
 <script lang="ts">
 	import NewsletterForm from './NewsletterForm.svelte';
-	import type { SignupTag } from '$lib/newsletter';
+	import type { SignupTag } from '#lib/newsletter.ts';
 
 	let {
 		title = 'Una guía práctica por semana',

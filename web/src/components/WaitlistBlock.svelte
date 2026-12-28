@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import NewsletterForm from './NewsletterForm.svelte';
-	import type { SignupTag } from '$lib/newsletter';
-	import { SOCIAL } from '$lib/site';
+	import type { SignupTag } from '#lib/newsletter.ts';
+	import { SOCIAL } from '#lib/site.ts';
 
 	let { name, expected, tag, source }: { name: string; expected: string; tag: SignupTag; source: string } = $props();
 </script>
