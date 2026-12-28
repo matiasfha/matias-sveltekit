@@ -15,7 +15,7 @@
 		Eye
 	} from 'lucide-svelte';
 
-	let { data } = $props<{ data: PageData }>();
+	let { data }: { data: PageData } = $props();
 
 	let searchQuery = $state('');
 	const nowIso = new Date().toISOString();

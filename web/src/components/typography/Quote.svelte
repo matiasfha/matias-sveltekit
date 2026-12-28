@@ -8,7 +8,7 @@
   dark:bg-ebony-clay-600 bg-gray-100
   p-2"
 	>
-		<i fill="currentColor">
+		<i>
 			<svg
 				fill="none"
 				height="32"

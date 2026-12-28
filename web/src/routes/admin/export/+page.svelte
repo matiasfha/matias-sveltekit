@@ -2,7 +2,7 @@
 	import type { ActionData, PageData } from './$types.js';
 	import { Download, RefreshCw, CheckCircle, ArrowLeft, HardDrive } from 'lucide-svelte';
 
-	let { data, form } = $props<{ data: PageData; form: ActionData }>();
+	let { data, form }: { data: PageData; form: ActionData } = $props();
 	let isSyncing = $state(false);
 </script>
 
