@@ -8,6 +8,7 @@ export const SIGNUP_TAGS = [
 	'about',
 	'series',
 	'links',
+	'skills',
 	'scanner-waitlist',
 	'kit-waitlist',
 	'workshop-waitlist',

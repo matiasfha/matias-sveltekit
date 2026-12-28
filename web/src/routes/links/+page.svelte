@@ -61,6 +61,7 @@
 	{/if}
 
 	<nav class="grid gap-2 text-center" aria-label="Más">
+		<a href="/skills" class="btn-secondary">Skills para agentes</a>
 		<a href="/cursos" class="btn-secondary">{PRODUCTS_LIVE ? 'Cursos y talleres' : 'Cursos'}</a>
 		<a href="/trabaja-conmigo" class="link-quiet justify-center">Trabaja conmigo</a>
 		<a href={SOCIAL.youtube} target="_blank" rel="noopener noreferrer" class="link-quiet justify-center">YouTube</a>

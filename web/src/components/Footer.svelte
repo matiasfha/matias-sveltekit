@@ -19,6 +19,7 @@
 			title: 'Explora',
 			links: [
 				{ label: 'Blog', href: '/blog' },
+				{ label: 'Skills para agentes', href: '/skills' },
 				{ label: 'Escáner Ley 21.719', href: '/escaner-ley-21719' },
 				{ label: PRODUCTS_LIVE ? 'Cursos y talleres' : 'Cursos', href: '/cursos' },
 				{ label: 'Links', href: '/links' },

@@ -5,6 +5,9 @@ export const CONTACT_EMAIL = 'hola@matiashernandez.dev';
 // Free 30-minute review on Cal.com. The email stays visible on /trabaja-conmigo as a fallback.
 export const BOOKING_URL = 'https://cal.com/matiasfh/consultoria';
 
+// Public skills repo (Agent Skills format; Claude Code plugin content-machine).
+export const SKILLS_REPO_URL = 'https://github.com/matiasfha/skills';
+
 // Set once the scanner repo is public (planned for March 2027).
 export const SCANNER_REPO_URL: string | null = null;
 

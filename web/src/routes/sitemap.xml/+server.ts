@@ -7,7 +7,7 @@ import { newsletterEnabled } from '#lib/server/kit.ts';
 
 const SITE = 'https://matiashernandez.dev';
 
-const basePages = ['', 'blog', 'blog/archivo', 'trabaja-conmigo', 'escaner-ley-21719', 'cursos', 'links', 'sobre-mi', 'uses', 'privacidad'];
+const basePages = ['', 'blog', 'blog/archivo', 'trabaja-conmigo', 'escaner-ley-21719', 'skills', 'cursos', 'links', 'sobre-mi', 'uses', 'privacidad'];
 
 const escape = (s: string) =>
 	s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
