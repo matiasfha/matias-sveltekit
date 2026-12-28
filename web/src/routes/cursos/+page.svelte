@@ -2,7 +2,7 @@
 	import type { PageData } from './$types';
 	import Seo from '$components/Seo.svelte';
 	import ProductCard from '$components/ProductCard.svelte';
-	import { PRODUCTS, PRODUCTS_LIVE } from '$lib/products';
+	import { PRODUCTS, PRODUCTS_LIVE } from '#lib/products.ts';
 
 	let { data }: { data: PageData } = $props();
 </script>

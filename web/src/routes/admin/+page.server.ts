@@ -1,6 +1,6 @@
 import { fail } from '@sveltejs/kit';
 import type { PageServerLoad, Actions } from './$types.js';
-import { db, articles } from '$lib/server/db/index.js';
+import { db, articles } from '#lib/server/db/index.js';
 import { desc, eq } from 'drizzle-orm';
 
 export const load: PageServerLoad = async () => {

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ArrowRight } from 'lucide-svelte';
-	import { seriesHref, type SeriesPart } from '$lib/series';
+	import { seriesHref, type SeriesPart } from '#lib/series.ts';
 
 	let { name, parts }: { name: string; parts: SeriesPart[] } = $props();
 	const fmt = (iso: string) => new Date(iso).toLocaleDateString('es-CL', { day: 'numeric', month: 'long' });

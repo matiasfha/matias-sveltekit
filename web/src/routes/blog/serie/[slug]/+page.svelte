@@ -2,7 +2,7 @@
 	import Seo from '$components/Seo.svelte';
 	import NewsletterBox from '$components/NewsletterBox.svelte';
 	import { page } from '$app/state';
-	import { seriesSlug } from '$lib/series';
+	import { seriesSlug } from '#lib/series.ts';
 
 	let { data } = $props();
 	const fmt = (iso: string | null) =>

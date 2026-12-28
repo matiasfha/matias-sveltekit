@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Seo from '$components/Seo.svelte';
 	import NewsletterForm from '$components/NewsletterForm.svelte';
-	import { SCANNER_REPO_URL, SOCIAL } from '$lib/site';
+	import { SCANNER_REPO_URL, SOCIAL } from '#lib/site.ts';
 	import { page } from '$app/state';
 
 	const finds = [

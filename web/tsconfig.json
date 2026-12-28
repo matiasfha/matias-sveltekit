@@ -6,7 +6,9 @@
 			To have warnings/errors of the Svelte compiler at the correct position,
 			enable source maps by default.
 			*/
-		"sourceMap": true
+		"sourceMap": true,
+		// SvelteKit 2 setup had strict off; turning it on is separate work.
+		"strict": false
 	},
 	"include": [
 		"src",

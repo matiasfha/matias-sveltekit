@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PODCAST_URL, STATS } from '$lib/site';
+	import { PODCAST_URL, STATS } from '#lib/site.ts';
 
 	let { stats }: { stats: { articles: number; videos: number } } = $props();
 

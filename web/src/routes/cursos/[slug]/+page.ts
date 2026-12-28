@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { PRODUCTS_LIVE, productBySlug } from '$lib/products';
+import { PRODUCTS_LIVE, productBySlug } from '#lib/products.ts';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = ({ params }) => {

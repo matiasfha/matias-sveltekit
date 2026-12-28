@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { UNSPLASH_ACCESS_KEY } from '$app/env/private';
 
 // Unsplash API (https://unsplash.com/documentation). Its guidelines: hotlink images.unsplash.com,
 // call the photo's download_location when it is used, and credit the photographer with UTM links.
@@ -27,12 +27,19 @@ export type CoverCandidate = {
 };
 
 async function call<T>(path: string): Promise<{ data: T } | { message: string }> {
-	if (!env.UNSPLASH_ACCESS_KEY) return { message: 'UNSPLASH_ACCESS_KEY is not set' };
+	if (!UNSPLASH_ACCESS_KEY) return { message: 'UNSPLASH_ACCESS_KEY is not set' };
 	const res = await fetch(`${API}${path}`, {
-		headers: { Authorization: `Client-ID ${env.UNSPLASH_ACCESS_KEY}`, 'Accept-Version': 'v1' }
+		headers: {
+			Authorization: `Client-ID ${UNSPLASH_ACCESS_KEY}`,
+			'Accept-Version': 'v1'
+		}
 	});
-	if (!res.ok) return { message: `Unsplash ${res.status}: ${(await res.text()).slice(0, 200)}` };
-	return { data: (await res.json()) as T };
+
+	if (!res.ok) return {
+		message: `Unsplash ${res.status}: ${(await res.text()).slice(0, 200)}`
+	};
+
+	return { data: await res.json() as T };
 }
 
 const withUtm = (url: string) => `${url}${url.includes('?') ? '&' : '?'}${UTM}`;

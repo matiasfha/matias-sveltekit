@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { CONTACT_EMAIL, SOCIAL } from '$lib/site';
+	import { CONTACT_EMAIL, SOCIAL } from '#lib/site.ts';
 	import { page } from '$app/state';
-	import { PRODUCTS_LIVE } from '$lib/products';
+	import { PRODUCTS_LIVE } from '#lib/products.ts';
 	import NewsletterBox from './NewsletterBox.svelte';
 
 	// Compact signup in the footer, except where the page itself is the signup (or private).

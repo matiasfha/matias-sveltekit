@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { loadSeries } from '$lib/server/series';
-import { FEATURED_SERIES, seriesSlug } from '$lib/series';
+import { loadSeries } from '#lib/server/series.ts';
+import { FEATURED_SERIES, seriesSlug } from '#lib/series.ts';
 import type { PageServerLoad } from './$types';
 
 export const config = { isr: { expiration: 300 } };

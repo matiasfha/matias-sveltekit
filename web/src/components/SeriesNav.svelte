@@ -1,6 +1,6 @@
 <script lang="ts">
 	// "Serie: Ley 21.719 · parte 2 de 6" with prev/next; the series name links to its hub.
-	import { seriesHref } from '$lib/series';
+	import { seriesHref } from '#lib/series.ts';
 	type Link = { href: string; title: string } | null;
 	let {
 		name,

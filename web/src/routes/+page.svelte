@@ -4,7 +4,7 @@
 	import ModernHero from '$components/ModernHero.svelte';
 	import SeriesSection from '$components/SeriesSection.svelte';
 	import ProductSection from '$components/ProductSection.svelte';
-	import { PRODUCTS_LIVE } from '$lib/products';
+	import { PRODUCTS_LIVE } from '#lib/products.ts';
 	import ScannerTeaser from '$components/ScannerTeaser.svelte';
 	import LatestArticlesSection from '$components/LatestArticlesSection.svelte';
 	import StatsSection from '$components/StatsSection.svelte';

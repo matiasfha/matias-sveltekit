@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import type { RequestHandler } from './$types.js';
-import { auth } from '$lib/server/auth.js';
+import { auth } from '#lib/server/auth.js';
 
 export const POST: RequestHandler = async ({ request, cookies }) => {
 	// Revoke the session server-side, not just the cookie.

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { Product } from '$lib/products';
-	import { CONTACT_EMAIL } from '$lib/site';
-	import { track } from '$lib/analytics';
+	import type { Product } from '#lib/products.ts';
+	import { CONTACT_EMAIL } from '#lib/site.ts';
+	import { track } from '#lib/analytics.ts';
 
 	let { product }: { product: Product } = $props();
 	const teamMail = $derived(

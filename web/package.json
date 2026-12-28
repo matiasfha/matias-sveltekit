@@ -11,7 +11,9 @@
     "check:watch": "svelte-check --tsconfig ./tsconfig.json --watch",
     "prebuild": "test \"$CI\" = true && npx pnpm install -r --store=node_modules/.pnpm-store || echo skipping pnpm install",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "node scripts/db-migrate.js"
+    "db:migrate": "node scripts/db-migrate.js",
+    "lint": "prettier --check .",
+    "format": "prettier --write ."
   },
   "devDependencies": {
     "@microflash/rehype-slugify": "1.0.0",
@@ -37,7 +39,7 @@
     "rss-parser": "^3.13.0",
     "svelte": "^5.63.0",
     "svelte-check": "^4.8.2",
-    "svelte-preprocess": "^5.0.3",
+    "svelte-preprocess": "^6.0.6",
     "sveltekit-embed": "0.0.5",
     "tailwindcss": "3.1.5",
     "typescript": "^6.0.0",
@@ -75,5 +77,9 @@
   "engines": {
     "node": "24.x"
   },
-  "packageManager": "pnpm@12.11.2"
+  "packageManager": "pnpm@12.11.2",
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
+  }
 }

@@ -1,18 +1,18 @@
 import { error, redirect, fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types.js';
-import { env } from '$env/dynamic/private';
-import { db, articles } from '$lib/server/db/index.js';
+import { KIT_API_KEY } from '$app/env/private';
+import { db, articles } from '#lib/server/db/index.js';
 import { eq } from 'drizzle-orm';
-import { parseArticleForm, newPreviewToken, isSlugTaken } from '$lib/server/articleForm.js';
-import { renderMarkdown } from '$lib/server/renderMarkdown.js';
-import { createBroadcastDraft } from '$lib/server/kit.js';
-import { youtubeId } from '$lib/youtube';
+import { parseArticleForm, newPreviewToken, isSlugTaken } from '#lib/server/articleForm.js';
+import { renderMarkdown } from '#lib/server/renderMarkdown.js';
+import { createBroadcastDraft } from '#lib/server/kit.js';
+import { youtubeId } from '#lib/youtube.ts';
 
 const SITE = 'https://matiashernandez.dev';
 
 async function getArticle(id: string) {
 	const [article] = await db.select().from(articles).where(eq(articles.id, id)).limit(1);
-	if (!article) error(404, { message: 'Article not found' });
+	if (!article) error(404, 'Article not found');
 	return article;
 }
 
@@ -44,7 +44,7 @@ export const load: PageServerLoad = async ({ params }) => {
 			youtubeUrl: article.youtubeUrl || '',
 			shortUrl: article.shortUrl || ''
 		},
-		kitConfigured: !!env.KIT_API_KEY
+		kitConfigured: !!KIT_API_KEY
 	};
 };
 

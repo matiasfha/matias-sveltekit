@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ArrowRight } from 'lucide-svelte';
 	import ProductCard from './ProductCard.svelte';
-	import { currentProduct } from '$lib/products';
+	import { currentProduct } from '#lib/products.ts';
 
 	const product = currentProduct();
 </script>

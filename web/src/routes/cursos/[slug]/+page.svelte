@@ -2,7 +2,7 @@
 	import Seo from '$components/Seo.svelte';
 	import PriceBlock from '$components/PriceBlock.svelte';
 	import WaitlistBlock from '$components/WaitlistBlock.svelte';
-	import { track } from '$lib/analytics';
+	import { track } from '#lib/analytics.ts';
 
 	let { data } = $props();
 	const p = $derived(data.product);

@@ -22,8 +22,8 @@
 		Upload
 	} from 'lucide-svelte';
 	import MarkdownEditor, { type MarkdownEditorApi } from './MarkdownEditor.svelte';
-	import { youtubeId } from '$lib/youtube';
-	import { THEMES } from '$lib/site';
+	import { youtubeId } from '#lib/youtube.ts';
+	import { THEMES } from '#lib/site.ts';
 
 	interface ArticleData {
 		id?: string;

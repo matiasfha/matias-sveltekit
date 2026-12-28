@@ -1,13 +1,19 @@
-import { json, error } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types.js';
-import { env } from '$env/dynamic/private';
+
+import {
+	CLOUDINARY_CLOUD_NAME,
+	CLOUDINARY_API_KEY,
+	CLOUDINARY_API_SECRET
+} from '$app/env/private';
+
 import cloudinary from 'cloudinary';
 
 const MAX_BYTES = 10 * 1024 * 1024;
 
 // Image upload for the editor (paste, drag & drop, cover image). Admin-only (hooks.server.ts).
 export const POST: RequestHandler = async ({ request }) => {
-	if (!env.CLOUDINARY_CLOUD_NAME || !env.CLOUDINARY_API_KEY || !env.CLOUDINARY_API_SECRET) {
+	if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_API_KEY || !CLOUDINARY_API_SECRET) {
 		error(503, 'Cloudinary is not configured (CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET)');
 	}
 
@@ -19,9 +25,9 @@ export const POST: RequestHandler = async ({ request }) => {
 	if (file.size > MAX_BYTES) error(413, 'Images must be 10 MB or smaller');
 
 	cloudinary.v2.config({
-		cloud_name: env.CLOUDINARY_CLOUD_NAME,
-		api_key: env.CLOUDINARY_API_KEY,
-		api_secret: env.CLOUDINARY_API_SECRET,
+		cloud_name: CLOUDINARY_CLOUD_NAME,
+		api_key: CLOUDINARY_API_KEY,
+		api_secret: CLOUDINARY_API_SECRET,
 		secure: true
 	});
 
@@ -39,5 +45,5 @@ export const POST: RequestHandler = async ({ request }) => {
 
 	// f_auto,q_auto: Cloudinary serves the best format and quality for each browser.
 	const url = result.secure_url.replace('/upload/', '/upload/f_auto,q_auto/');
-	return json({ url, width: result.width, height: result.height });
+	return Response.json({ url, width: result.width, height: result.height });
 };

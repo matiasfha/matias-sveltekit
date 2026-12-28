@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Seo from '$components/Seo.svelte';
-	import { BOOKING_URL, CASE_STUDIES, CONTACT_EMAIL, CREDENTIALS } from '$lib/site';
-	import { PRODUCTS_LIVE } from '$lib/products';
+	import { BOOKING_URL, CASE_STUDIES, CONTACT_EMAIL, CREDENTIALS } from '#lib/site.ts';
+	import { PRODUCTS_LIVE } from '#lib/products.ts';
 
 	const forWho = [
 		'Equipos de cualquier tamaño que ya usan IA, pero cada persona a su manera',

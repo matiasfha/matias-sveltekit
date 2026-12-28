@@ -2,7 +2,7 @@
 	import Seo from '$components/Seo.svelte';
 	import NewsletterBox from '$components/NewsletterBox.svelte';
 	import { page } from '$app/state';
-	import { PODCAST_URL, SOCIAL } from '$lib/site';
+	import { PODCAST_URL, SOCIAL } from '#lib/site.ts';
 
 	// Copy: site improvement plan "Sobre mí" + "Ready-to-use copy" (2026-12-18). Roles to confirm: issue 11.
 	const experience = [

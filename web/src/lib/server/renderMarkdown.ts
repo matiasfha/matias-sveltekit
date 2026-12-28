@@ -1,6 +1,6 @@
 import { compile } from 'mdsvex';
 import GithubSlugger from 'github-slugger';
-import { PODCAST_URL } from '$lib/site';
+import { PODCAST_URL } from '#lib/site.ts';
 
 export interface TocItem {
 	depth: number;

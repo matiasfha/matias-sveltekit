@@ -3,7 +3,7 @@
 	import NewsletterBox from '$components/NewsletterBox.svelte';
 	import ProductCard from '$components/ProductCard.svelte';
 	import { page } from '$app/state';
-	import { PRODUCTS, productBySlug } from '$lib/products';
+	import { PRODUCTS, productBySlug } from '#lib/products.ts';
 
 	// The checkout's success URL can pass ?producto=<slug> so we can suggest the next step.
 	const bought = $derived(productBySlug(page.url.searchParams.get('producto') ?? ''));

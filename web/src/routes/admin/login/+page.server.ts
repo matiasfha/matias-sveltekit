@@ -1,7 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types.js';
-import { dev } from '$app/environment';
-import { isAdmin } from '$lib/server/auth.js';
+import { dev } from '$app/env';
+import { isAdmin } from '#lib/server/auth.js';
 
 function safeRedirect(target: string | null): string {
 	return target && target.startsWith('/admin') && !target.startsWith('//') ? target : '/admin';
