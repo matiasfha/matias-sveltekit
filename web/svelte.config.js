@@ -44,9 +44,9 @@ const config = {
 			instrumentation: { server: true }
 		},
 		alias: {
-			$components: path.resolve("./src/components"),
-			$images: path.resolve("./src/images"),
-			$utils: path.resolve("./src/lib/utils")
+			$components: "src/components",
+			$images: "src/images",
+			$utils: "src/lib/utils"
 		}
 	}
 };

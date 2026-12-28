@@ -4,7 +4,7 @@
 
 	import { createAuthClient } from 'better-auth/svelte';
 
-	let { data } = $props<{ data: PageData }>();
+	let { data }: { data: PageData } = $props();
 
 	const authClient = createAuthClient();
 	let error = $state('');
