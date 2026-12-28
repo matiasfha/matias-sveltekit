@@ -252,6 +252,7 @@
 						<th class="py-4 px-4">Language</th>
 						<th class="py-4 px-4">Status</th>
 						<th class="py-4 px-4">Date</th>
+						<th class="py-4 px-4 text-right" title="Plausible, últimos 30 días">Visitas 30d</th>
 						<th class="py-4 px-6 text-right">Actions</th>
 					</tr>
 				</thead>
@@ -332,6 +333,21 @@
 							<!-- Published Date -->
 							<td class="py-4 px-4 text-xs text-zinc-500 dark:text-zinc-400 whitespace-nowrap">
 								{formatDate(article.publishedAt)}
+							</td>
+
+							<!-- Visits (Plausible, 30 days) -->
+							<td class="py-4 px-4 text-right text-sm tabular-nums whitespace-nowrap">
+								{#await data.visits}
+									<span class="text-zinc-300 dark:text-zinc-600">…</span>
+								{:then visits}
+									{#if visits}
+										{@const v = visits[article.slug]}
+										<span class="font-semibold text-zinc-900 dark:text-white">{v?.visitors ?? 0}</span>
+										<span class="block text-xs text-zinc-400">{v?.pageviews ?? 0} vistas</span>
+									{:else}
+										<span class="text-zinc-300 dark:text-zinc-600" title="Falta PLAUSIBLE_API_KEY">—</span>
+									{/if}
+								{/await}
 							</td>
 
 							<!-- Actions -->
