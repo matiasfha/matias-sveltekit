@@ -17,5 +17,6 @@ export const variables = defineEnvVars({
 	PUBLISH_TOKEN: { schema: (input) => input },
 	UNSPLASH_ACCESS_KEY: { schema: (input) => input },
 	DATABASE_URL: { schema: (input) => input },
-	CAL_API_KEY: { schema: (input) => input }
+	CAL_API_KEY: { schema: (input) => input },
+	PLAUSIBLE_API_KEY: { schema: (input) => input }
 });
