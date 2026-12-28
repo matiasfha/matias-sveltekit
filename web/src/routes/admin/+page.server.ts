@@ -2,6 +2,7 @@ import { fail } from '@sveltejs/kit';
 import type { PageServerLoad, Actions } from './$types.js';
 import { db, articles } from '#lib/server/db/index.js';
 import { desc, eq } from 'drizzle-orm';
+import { weeklyNumbers } from '#lib/server/metrics.ts';
 
 export const load: PageServerLoad = async () => {
 	const allArticles = await db
@@ -22,6 +23,8 @@ export const load: PageServerLoad = async () => {
 		.orderBy(desc(articles.publishedAt));
 
 	return {
+		// Streamed: external APIs must not hold up the article list.
+		numbers: weeklyNumbers(),
 		articles: allArticles.map((a) => {
 			let tagsList: string[] = [];
 			try {

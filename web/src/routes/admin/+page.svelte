@@ -15,6 +15,8 @@
 		Eye
 	} from 'lucide-svelte';
 
+	import WeeklyNumbers from '$components/admin/WeeklyNumbers.svelte';
+
 	let { data }: { data: PageData } = $props();
 
 	let searchQuery = $state('');
@@ -96,6 +98,8 @@
 			</a>
 		</div>
 	</div>
+
+	<WeeklyNumbers numbers={data.numbers} />
 
 	<!-- Stats Overview Cards -->
 	<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
