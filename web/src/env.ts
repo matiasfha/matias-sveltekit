@@ -16,5 +16,6 @@ export const variables = defineEnvVars({
 	KIT_FORM_ID: { schema: (input) => input },
 	PUBLISH_TOKEN: { schema: (input) => input },
 	UNSPLASH_ACCESS_KEY: { schema: (input) => input },
-	DATABASE_URL: { schema: (input) => input }
+	DATABASE_URL: { schema: (input) => input },
+	CAL_API_KEY: { schema: (input) => input }
 });
