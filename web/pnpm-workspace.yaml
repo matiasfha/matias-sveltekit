@@ -4,3 +4,9 @@ allowBuilds:
   core-js: true
   esbuild: true
   svelte-preprocess: true
+overrides:
+  '@vercel/nft': '^1.11.23'
+  'tar': '^8.0.2'
+  'cross-spawn': '^7.1.1'
+  'postcss-selector-parser': '^6.1.6'
+  '@esbuild-kit/core-utils>esbuild': '^0.25.0'
