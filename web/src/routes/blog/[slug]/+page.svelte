@@ -18,7 +18,7 @@
 	import NewsletterBox from '$components/NewsletterBox.svelte';
 	import SeriesNav from '$components/SeriesNav.svelte';
 	import { page } from '$app/state';
-	import { BOOKING_URL, CONTACT_EMAIL, PODCAST_URL, themeTitle } from '#lib/site.ts';
+	import { BOOKING_URL, CONTACT_EMAIL, PODCAST_URL, articlePromo, themeTitle } from '#lib/site.ts';
 
 	const firstTag = (tags: string | string[] | null) => {
 		if (Array.isArray(tags)) return tags[0] ?? null;
@@ -30,6 +30,7 @@
 	};
 
 	let { data }: { data: PageData } = $props();
+	const promo = $derived(articlePromo(data.article.theme));
 
 	let copied = $state(false);
 
@@ -418,14 +419,10 @@
 					</div>
 				</div>
 
-				<!-- One related CTA, picked by theme: team posts → consulting, the rest → the scanner -->
-				{#if data.article.theme === 'ai-native'}
-					<Callout tone="accent" title="¿Tu equipo quiere trabajar así?" action={{ href: '/trabaja-conmigo', label: 'Cómo trabajo con equipos' }}>
-						<p>Diagnóstico y acompañamiento para que tu equipo entregue con agentes, con proceso y métricas.</p>
-					</Callout>
-				{:else if data.article.theme}
-					<Callout tone="accent" title="Escáner Ley 21.719" action={{ href: '/escaner-ley-21719', label: 'Ver el escáner' }}>
-						<p>Una CLI local que te muestra qué datos personales guarda tu código y a dónde los envía.</p>
+				<!-- One promo, picked by theme in ARTICLE_PROMO_BY_THEME (#lib/site.ts) -->
+				{#if promo}
+					<Callout tone="accent" title={promo.title} action={{ href: promo.href, label: promo.label }}>
+						<p>{promo.text}</p>
 					</Callout>
 				{/if}
 			</section>
