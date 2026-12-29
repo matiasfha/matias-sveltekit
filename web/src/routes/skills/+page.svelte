@@ -97,9 +97,8 @@ claude plugin install content-machine@matiasfha-skills</code></pre>
 			</p>
 			<NewsletterForm source="/skills" tag="skills">
 				{#snippet done()}
-					Listo, ya estás suscrito. Siguiente paso: instala las skills (arriba) y pídele a tu agente
-					<code class="font-mono">setup-content-kit</code>. Después prueba con «Hazme un short de esta URL».
-					Te escribo cuando haya skills nuevas.
+					Listo. Revisa tu correo: te mandé la instalación y los primeros pasos, con un botón para
+					confirmar la suscripción. Si no llega en unos minutos, mira en spam o promociones.
 				{/snippet}
 			</NewsletterForm>
 		{:else}
