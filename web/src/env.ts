@@ -14,6 +14,8 @@ export const variables = defineEnvVars({
 	GITHUB_CLIENT_ID: { schema: (input) => input },
 	GITHUB_CLIENT_SECRET: { schema: (input) => input },
 	KIT_FORM_ID: { schema: (input) => input },
+	/** Double opt-in Kit form for /skills signups; its incentive email carries the install steps. */
+	KIT_SKILLS_FORM_ID: { schema: (input) => input },
 	PUBLISH_TOKEN: { schema: (input) => input },
 	UNSPLASH_ACCESS_KEY: { schema: (input) => input },
 	DATABASE_URL: { schema: (input) => input },
