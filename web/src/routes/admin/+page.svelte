@@ -16,6 +16,7 @@
 	} from 'lucide-svelte';
 
 	import WeeklyNumbers from '$components/admin/WeeklyNumbers.svelte';
+	import AnalyticsPanel from '$components/admin/AnalyticsPanel.svelte';
 
 	let { data }: { data: PageData } = $props();
 
@@ -100,6 +101,8 @@
 	</div>
 
 	<WeeklyNumbers numbers={data.numbers} />
+
+	<AnalyticsPanel analytics={data.analytics} umamiUrl={data.umamiUrl} />
 
 	<!-- Stats Overview Cards -->
 	<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
