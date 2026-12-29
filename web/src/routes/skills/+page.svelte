@@ -95,7 +95,13 @@ claude plugin install content-machine@matiasfha-skills</code></pre>
 			<p class="text-zinc-600 dark:text-zinc-400">
 				Cada semana, una guía práctica sobre IA para developers, y un aviso cuando el repo crezca.
 			</p>
-			<NewsletterForm source="/skills" tag="skills" />
+			<NewsletterForm source="/skills" tag="skills">
+				{#snippet done()}
+					Listo, ya estás suscrito. Siguiente paso: instala las skills (arriba) y pídele a tu agente
+					<code class="font-mono">setup-content-kit</code>. Después prueba con «Hazme un short de esta URL».
+					Te escribo cuando haya skills nuevas.
+				{/snippet}
+			</NewsletterForm>
 		{:else}
 			<p class="text-zinc-600 dark:text-zinc-400">Sigue el repo en GitHub o sígueme en LinkedIn.</p>
 			<a href={SOCIAL.linkedin} target="_blank" rel="noopener noreferrer" class="btn-secondary">Seguir en LinkedIn</a>
