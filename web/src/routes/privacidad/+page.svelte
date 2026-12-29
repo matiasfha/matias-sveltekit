@@ -44,8 +44,8 @@
 	<ul>
 		<li><strong>Kit</strong> (ConvertKit): guarda la lista de suscriptores y envía el newsletter.</li>
 		<li>
-			<strong>Plausible</strong>: analítica sin cookies. Las visitas pasan por este dominio y de ahí a Plausible,
-			que usa tu IP solo para contar visitantes y país, sin guardarla.
+			<strong>Umami</strong>: analítica sin cookies, instalada en mi propia cuenta de Vercel. Las visitas pasan por
+			este dominio; tu IP se usa solo para contar visitantes y país, y no se guarda.
 		</li>
 		<li><strong>Cal.com</strong>: si agendas una revisión, guarda tu nombre, correo y lo que respondas en el formulario.</li>
 		<li><strong>Sentry</strong>: registro de errores.</li>
