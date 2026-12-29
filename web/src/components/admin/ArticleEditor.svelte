@@ -279,7 +279,7 @@
 	<!-- Top bar -->
 	<div class="sticky top-16 z-30 -mx-4 flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 bg-white/90 px-4 py-3 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/90">
 		<div class="flex min-w-0 items-center gap-3">
-			<a href="/admin" class="rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-white" title="Volver">
+			<a href="/admin/articulos" class="rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-white" title="Volver">
 				<ArrowLeft class="h-5 w-5" />
 			</a>
 			<div class="min-w-0">

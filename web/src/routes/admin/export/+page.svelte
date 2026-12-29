@@ -14,7 +14,7 @@
 	<!-- Top Bar -->
 	<div class="flex items-center gap-3 pb-4 border-b border-zinc-200 dark:border-zinc-800">
 		<a
-			href="/admin"
+			href="/admin/articulos"
 			class="p-2 rounded-xl text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition"
 		>
 			<ArrowLeft class="w-5 h-5" />

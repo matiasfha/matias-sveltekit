@@ -2,7 +2,19 @@
 	import type { SiteAnalytics } from '#lib/server/analytics.ts';
 	import { ExternalLink } from 'lucide-svelte';
 
-	let { analytics, umamiUrl }: { analytics: Promise<SiteAnalytics>; umamiUrl: string } = $props();
+	let {
+		analytics,
+		umamiUrl,
+		view = 'full'
+	}: { analytics: Promise<SiteAnalytics>; umamiUrl: string; view?: 'summary' | 'full' } = $props();
+
+	const tabs = [
+		{ id: 'contenido', label: 'Contenido' },
+		{ id: 'adquisicion', label: 'Adquisición' },
+		{ id: 'conversion', label: 'Conversión' },
+		{ id: 'tecnologia', label: 'Tecnología' }
+	] as const;
+	let tab = $state<(typeof tabs)[number]['id']>('contenido');
 
 	const card =
 		'p-5 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 shadow-sm';
@@ -49,23 +61,39 @@
 			];
 	}
 	function lists(a: Data) {
-		return [
+		if (view === 'summary')
+			return [
+				{ title: 'Páginas más vistas', rows: a.pages.slice(0, 5) },
+				{ title: 'Referentes', rows: a.referrers.slice(0, 5) }
+			];
+		const groups = {
+			contenido: [
 				{ title: 'Páginas', rows: a.pages },
-				{ title: 'Páginas de entrada', rows: a.entries },
+				{ title: 'Páginas de entrada', rows: a.entries }
+			],
+			adquisicion: [
 				{ title: 'Referentes', rows: a.referrers },
-				{ title: 'Países', rows: a.countries.map((r) => ({ x: country(r.x), y: r.y })) },
+				{ title: 'Países', rows: a.countries.map((r) => ({ x: country(r.x), y: r.y })) }
+			],
+			conversion: [
 				{ title: 'Eventos', rows: a.events },
-				{ title: 'Suscripciones por tag', rows: a.signupTags },
+				{ title: 'Suscripciones por tag', rows: a.signupTags }
+			],
+			tecnologia: [
 				{ title: 'Dispositivos', rows: a.devices },
 				{ title: 'Navegadores', rows: a.browsers }
-			];
+			]
+		};
+		return groups[tab];
 	}
 	const peak = (rows: { y: number }[]) => Math.max(1, ...rows.map((r) => r.y));
 </script>
 
 <section class="space-y-4" aria-labelledby="analytics-title">
 	<div class="flex items-center justify-between gap-4">
-		<h2 id="analytics-title" class="text-sm font-bold text-zinc-500 dark:text-zinc-400">Analítica · últimos 30 días</h2>
+		<h2 id="analytics-title" class="text-sm font-bold text-zinc-500 dark:text-zinc-400">
+			{view === 'summary' ? 'Tráfico · últimos 30 días' : 'Últimos 30 días'}
+		</h2>
 		<a
 			href={umamiUrl}
 			target="_blank"
@@ -134,7 +162,24 @@
 				</div>
 			{/if}
 
-			<div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+			{#if view === 'full'}
+				<div class="flex flex-wrap gap-1 rounded-2xl border border-zinc-200 bg-white p-1 text-sm font-semibold dark:border-zinc-800 dark:bg-zinc-900 w-fit" role="tablist" aria-label="Secciones de analítica">
+					{#each tabs as t}
+						<button
+							type="button"
+							role="tab"
+							aria-selected={tab === t.id}
+							onclick={() => (tab = t.id)}
+							class="rounded-xl px-4 py-2 transition {tab === t.id
+								? 'bg-cyan-400 text-zinc-950'
+								: 'text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800'}"
+						>
+							{t.label}
+						</button>
+					{/each}
+				</div>
+			{/if}
+			<div class="grid gap-4 md:grid-cols-2" role={view === 'full' ? 'tabpanel' : undefined}>
 				{#each lists(a) as list}
 					<div class={card}>
 						<div class={label}>{list.title}</div>
@@ -154,6 +199,11 @@
 					</div>
 				{/each}
 			</div>
+			{#if view === 'summary'}
+				<a href="/admin/analitica" class="inline-block text-sm font-semibold text-cyan-700 hover:underline dark:text-cyan-400">
+					Ver analítica completa →
+				</a>
+			{/if}
 		{/if}
 	{/await}
 </section>
