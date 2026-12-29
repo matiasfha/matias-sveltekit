@@ -12,8 +12,9 @@ module.exports = {
 		},
 		extend: {
 			colors: {
-				// Tailwind 3.1 predates zinc-950; DESIGN.md's Obsidian Ink canvas needs it.
+				// Tailwind 3.1 predates the 950 shades; without them dark:*-950 classes are silently dropped.
 				zinc: { 950: '#09090b' },
+				cyan: { 950: '#083344' },
 				'primary': {
 					DEFAULT: '#06b6d4',
 					50: '#ecfeff',
