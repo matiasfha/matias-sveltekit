@@ -16,6 +16,7 @@
 	} from 'lucide-svelte';
 
 	import WeeklyNumbers from '$components/admin/WeeklyNumbers.svelte';
+	import AnalyticsPanel from '$components/admin/AnalyticsPanel.svelte';
 
 	let { data }: { data: PageData } = $props();
 
@@ -100,6 +101,8 @@
 	</div>
 
 	<WeeklyNumbers numbers={data.numbers} />
+
+	<AnalyticsPanel analytics={data.analytics} umamiUrl={data.umamiUrl} />
 
 	<!-- Stats Overview Cards -->
 	<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -252,7 +255,7 @@
 						<th class="py-4 px-4">Language</th>
 						<th class="py-4 px-4">Status</th>
 						<th class="py-4 px-4">Date</th>
-						<th class="py-4 px-4 text-right" title="Plausible, últimos 30 días">Visitas 30d</th>
+						<th class="py-4 px-4 text-right" title="Umami, últimos 30 días">Visitas 30d</th>
 						<th class="py-4 px-6 text-right">Actions</th>
 					</tr>
 				</thead>
@@ -345,7 +348,7 @@
 										<span class="font-semibold text-zinc-900 dark:text-white">{v?.visitors ?? 0}</span>
 										<span class="block text-xs text-zinc-400">{v?.pageviews ?? 0} vistas</span>
 									{:else}
-										<span class="text-zinc-300 dark:text-zinc-600" title="Falta PLAUSIBLE_API_KEY">—</span>
+										<span class="text-zinc-300 dark:text-zinc-600" title="Faltan UMAMI_STATS_USERNAME y UMAMI_STATS_PASSWORD">—</span>
 									{/if}
 								{/await}
 							</td>

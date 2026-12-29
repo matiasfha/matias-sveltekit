@@ -18,5 +18,6 @@ export const variables = defineEnvVars({
 	UNSPLASH_ACCESS_KEY: { schema: (input) => input },
 	DATABASE_URL: { schema: (input) => input },
 	CAL_API_KEY: { schema: (input) => input },
-	PLAUSIBLE_API_KEY: { schema: (input) => input }
+	UMAMI_STATS_USERNAME: { schema: (input) => input },
+	UMAMI_STATS_PASSWORD: { schema: (input) => input }
 });

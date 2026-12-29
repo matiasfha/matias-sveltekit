@@ -3,7 +3,7 @@ import type { PageServerLoad, Actions } from './$types.js';
 import { db, articles } from '#lib/server/db/index.js';
 import { desc, eq } from 'drizzle-orm';
 import { weeklyNumbers } from '#lib/server/metrics.ts';
-import { postVisits } from '#lib/server/analytics.ts';
+import { postVisits, siteAnalytics, UMAMI_DASHBOARD_URL } from '#lib/server/analytics.ts';
 
 export const load: PageServerLoad = async () => {
 	const allArticles = await db
@@ -27,6 +27,8 @@ export const load: PageServerLoad = async () => {
 		// Streamed: external APIs must not hold up the article list.
 		numbers: weeklyNumbers(),
 		visits: postVisits(),
+		analytics: siteAnalytics(),
+		umamiUrl: UMAMI_DASHBOARD_URL,
 		articles: allArticles.map((a) => {
 			let tagsList: string[] = [];
 			try {

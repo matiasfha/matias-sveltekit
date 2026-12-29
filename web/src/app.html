@@ -38,11 +38,7 @@
 	<body class="dark:bg-zinc-950 bg-white text-zinc-900 dark:text-zinc-100 antialiased selection:bg-cyan-500/20 selection:text-cyan-400">
 		<div id="svelte">%sveltekit.body%</div>
 	</body>
-	<!-- Privacy-friendly analytics by Plausible, served from this domain: vercel.json (script) and routes/mh/api/event -->
-	<script async src="/mh/js/script.js"></script>
-	<script>
-		window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-		plausible.init({ endpoint: "/mh/api/event" })
-	</script>
+	<!-- Cookieless analytics by self-hosted Umami, served from this domain: vercel.json (script) and routes/mh/api/send -->
+	<script defer src="/mh/js/script.js" data-website-id="0c0a4080-8f18-40aa-8f6d-9007108c7b83" data-host-url="/mh" data-domains="matiashernandez.dev"></script>
 </html>
 
