@@ -91,6 +91,6 @@ export const actions: Actions = {
 
 	delete: async ({ params }) => {
 		await db.delete(articles).where(eq(articles.id, params.id));
-		redirect(303, '/admin');
+		redirect(303, '/admin/articulos');
 	}
 };
