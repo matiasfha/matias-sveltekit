@@ -4,18 +4,22 @@
 	import type { SignupTag } from '#lib/newsletter.ts';
 	import { track } from '#lib/analytics.ts';
 	import { FEATURED_SERIES, seriesHref } from '#lib/series.ts';
+	import type { Snippet } from 'svelte';
 
 	let {
 		source = page.url.pathname,
 		buttonLabel = 'Suscribirme',
 		compact = false,
-		tag
+		tag,
+		done
 	}: {
 		source?: string;
 		buttonLabel?: string;
 		compact?: boolean;
 		/** Kit tag for this placement. */
 		tag: SignupTag;
+		/** Replaces the default success message (no welcome email on Kit's free plan). */
+		done?: Snippet;
 	} = $props();
 
 	let status = $state<'idle' | 'sending' | 'done' | 'error'>('idle');
@@ -25,8 +29,12 @@
 
 {#if status === 'done'}
 	<p class="rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-3 text-sm text-zinc-800 dark:text-zinc-200" role="status">
-		Listo, ya estás suscrito. Mientras llega el primer correo, empieza por
-		<a href={seriesHref(FEATURED_SERIES)} class="font-semibold underline">la serie</a>.
+		{#if done}
+			{@render done()}
+		{:else}
+			Listo, ya estás suscrito. Mientras llega el primer correo, empieza por
+			<a href={seriesHref(FEATURED_SERIES)} class="font-semibold underline">la serie</a>.
+		{/if}
 	</p>
 {:else}
 	<form
