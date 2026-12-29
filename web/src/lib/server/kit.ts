@@ -1,4 +1,4 @@
-import { KIT_API_KEY, KIT_FORM_ID } from '$app/env/private';
+import { KIT_API_KEY, KIT_FORM_ID, KIT_SKILLS_FORM_ID } from '$app/env/private';
 import type { SignupTag } from '#lib/newsletter.ts';
 
 const KIT_API = 'https://api.kit.com/v4';
@@ -32,6 +32,52 @@ async function tagId(name: string, headers: Record<string, string>): Promise<num
 	return id ?? null;
 }
 
+function addToForm(email: string, formId: string, referrer: string, headers: Record<string, string>) {
+	return fetch(`${KIT_API}/forms/${formId}/subscribers`, {
+		method: 'POST',
+		headers,
+		body: JSON.stringify({ email_address: email, referrer })
+	});
+}
+
+/** Single opt-in: creates the subscriber as active, so Kit skips the form's confirmation email. */
+async function addActive(email: string, formId: string, referrer: string, headers: Record<string, string>) {
+	const created = await fetch(`${KIT_API}/subscribers`, {
+		method: 'POST',
+		headers,
+		body: JSON.stringify({ email_address: email })
+	});
+	if (!created.ok) {
+		console.error('Newsletter: Kit create subscriber failed', created.status, await created.text());
+		return false;
+	}
+	const added = await addToForm(email, formId, referrer, headers);
+	if (!added.ok) console.error('Newsletter: Kit add to form failed', added.status, await added.text());
+	return added.ok;
+}
+
+/**
+ * Double opt-in: an existing subscriber is added to the form as is (never downgraded);
+ * a new one is created inactive first, so the form's incentive email asks them to confirm.
+ */
+async function addToOptInForm(email: string, formId: string, referrer: string, headers: Record<string, string>) {
+	let added = await addToForm(email, formId, referrer, headers);
+	if (added.status === 404 || added.status === 422) {
+		const created = await fetch(`${KIT_API}/subscribers`, {
+			method: 'POST',
+			headers,
+			body: JSON.stringify({ email_address: email, state: 'inactive' })
+		});
+		if (!created.ok) {
+			console.error('Newsletter: Kit create inactive subscriber failed', created.status, await created.text());
+			return false;
+		}
+		added = await addToForm(email, formId, referrer, headers);
+	}
+	if (!added.ok) console.error('Newsletter: Kit add to opt-in form failed', added.status, await added.text());
+	return added.ok;
+}
+
 export type SubscribeResult = { ok: true } | { ok: false; reason: 'config' | 'kit' };
 
 /**
@@ -50,25 +96,13 @@ export async function subscribe(email: string, source: string, tag: SignupTag): 
 	const headers = { 'Content-Type': 'application/json', 'X-Kit-Api-Key': apiKey };
 	const referrer = `https://matiashernandez.dev${source.startsWith('/') ? source : '/'}`;
 
-	const created = await fetch(`${KIT_API}/subscribers`, {
-		method: 'POST',
-		headers,
-		body: JSON.stringify({ email_address: email })
-	});
-	if (!created.ok) {
-		console.error('Newsletter: Kit create subscriber failed', created.status, await created.text());
-		return { ok: false, reason: 'kit' };
-	}
-
-	const added = await fetch(`${KIT_API}/forms/${formId}/subscribers`, {
-		method: 'POST',
-		headers,
-		body: JSON.stringify({ email_address: email, referrer })
-	});
-	if (!added.ok) {
-		console.error('Newsletter: Kit add to form failed', added.status, await added.text());
-		return { ok: false, reason: 'kit' };
-	}
+	// Tags with their own double opt-in form: Kit sends that form's incentive email (the welcome
+	// with the instructions), and the subscriber becomes active when they confirm.
+	const optInForm = tag === 'skills' ? KIT_SKILLS_FORM_ID : undefined;
+	const added = optInForm
+		? await addToOptInForm(email, optInForm, referrer, headers)
+		: await addActive(email, formId, referrer, headers);
+	if (!added) return { ok: false, reason: 'kit' };
 
 	// The signup already worked; a missing tag only costs us the placement stat.
 	const id = await tagId(tag, headers);
