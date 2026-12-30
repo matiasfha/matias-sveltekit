@@ -8,10 +8,11 @@
 
 	let {
 		source = page.url.pathname,
-		buttonLabel = 'Suscribirme',
+		buttonLabel = 'Suscríbete',
 		compact = false,
 		tag,
-		done
+		done,
+		status = $bindable('idle')
 	}: {
 		source?: string;
 		buttonLabel?: string;
@@ -20,9 +21,10 @@
 		tag: SignupTag;
 		/** Replaces the default success message (no welcome email on Kit's free plan). */
 		done?: Snippet;
+		/** Bind to react to the result (the character next to the form does). */
+		status?: 'idle' | 'sending' | 'done' | 'error';
 	} = $props();
 
-	let status = $state<'idle' | 'sending' | 'done' | 'error'>('idle');
 	let message = $state('');
 	const id = $props.id();
 </script>

@@ -249,6 +249,13 @@ Components prioritize crisp scanability, unambiguous contrast, and tactile hover
 - **The one authored moment:** On the home page the hero headline, paragraph, actions, credentials and portrait settle in once on load: from `14px` below, transparent and `4px` blurred to rest, over `700ms` on `--ease-out`, staggered `70ms`. Reduced motion swaps this for a `300ms` fade. No other section animates on entry or scroll.
 - **Everything else:** State changes only: color transitions at `150ms`, button press feedback, card hover. No entrance animations on cards, sections or lists.
 
+### Handwriting and character (#68, 2026-12-30)
+- **Hand numbers:** `HandNumber.svelte`, Matías's brush digits from the Shorts as CSS masks (they take the text color). The part number of a series is the article header's one big element: `256px` on desktop, `80px` on phones. Smaller in the series list, the series page and the home reader. Zero is his letter O.
+- **Marker stroke:** `.marker`, his underline, `48px` wide. It marks the current item in the article contents and the home reader.
+- **llaves:** `Buddy.svelte`. Moods: `hola` at rest, `ok` with a hop when a signup works, `duda` on errors. No idle animation.
+- **Article:** 48rem reading column, contents at the right with no box, quotes set large (`28px`, `600`) as the post's key idea. Signup after the first or second section, between two rules.
+- **Home reader:** the latest four posts as tabs on a gray sheet (`zinc-100` / `zinc-900`), the text fading at the end.
+
 ## Do's and Don'ts
 
 ### Do:

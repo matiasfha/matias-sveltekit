@@ -10,7 +10,8 @@
 	const links = [
 		{ label: 'Blog', href: '/blog' },
 		{ label: PRODUCTS_LIVE ? 'Cursos y talleres' : 'Cursos', href: '/cursos' },
-		{ label: 'Escáner', href: '/escaner-ley-21719' },
+		// Back to the scanner when it launches (March 2027, #49); it stays in the footer meanwhile.
+		{ label: 'Skills', href: '/skills' },
 		{ label: 'Trabaja conmigo', href: '/trabaja-conmigo' },
 		{ label: 'Sobre mí', href: '/sobre-mi' }
 	];

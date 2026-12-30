@@ -5,6 +5,8 @@ declare global {
 		// interface Error {}
 		interface Locals {
 			user: typeof auth.$Infer.Session.user | null;
+			/** Language of the page, for <html lang>. Default: es. */
+			lang?: string;
 			session: typeof auth.$Infer.Session.session | null;
 		}
 		// interface PageData {}

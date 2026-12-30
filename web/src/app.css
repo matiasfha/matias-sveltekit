@@ -1,6 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap');
+/* Self-hosted (Fontsource): no request to Google Fonts, and the first paint doesn't wait for it. */
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-ext-400.css';
+@import '@fontsource/poppins/latin-500.css';
+@import '@fontsource/poppins/latin-ext-500.css';
+@import '@fontsource/poppins/latin-600.css';
+@import '@fontsource/poppins/latin-ext-600.css';
+@import '@fontsource/poppins/latin-700.css';
+@import '@fontsource/poppins/latin-ext-700.css';
+@import '@fontsource/poppins/latin-800.css';
+@import '@fontsource/poppins/latin-ext-800.css';
+@import '@fontsource/poppins/latin-900.css';
+@import '@fontsource/poppins/latin-ext-900.css';
+@import '@fontsource/fira-code/latin-400.css';
+@import '@fontsource/fira-code/latin-500.css';
+@import '@fontsource/fira-code/latin-700.css';
 @import './prism-night-owl.css';
 
 .code-block {
@@ -209,6 +222,20 @@
 	.badge {
 		@apply inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-white px-2.5 py-0.5 text-xs font-semibold text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300;
 	}
+	/* Matías's handwriting as a mask, so it takes the text color. Always next to real text. */
+	.hand,
+	.marker {
+		display: block;
+		background: currentColor;
+		-webkit-mask: var(--hand) center / 100% 100% no-repeat;
+		mask: var(--hand) center / 100% 100% no-repeat;
+	}
+	/* The marker stroke: the current item of a list (contents, reader). */
+	.marker {
+		@apply text-cyan-500 dark:text-cyan-400;
+		--hand: url('/hand/line.webp');
+		height: 0.4rem;
+	}
 	.section {
 		@apply border-t border-zinc-200/60 py-16 dark:border-zinc-800/60;
 	}
@@ -218,6 +245,57 @@
 	.card {
 		@apply rounded-2xl border border-zinc-200/80 bg-zinc-50/50 p-6 transition dark:border-zinc-800/80 dark:bg-zinc-900/50;
 	}
+	/* Article body. A quote is the post's key idea, so it is set large instead of indented. */
+	.article-body {
+		@apply prose prose-lg prose-zinc max-w-3xl dark:prose-invert;
+		overflow-wrap: anywhere;
+	}
+	.article-body :is(h2, h3) {
+		@apply scroll-mt-24 font-black tracking-tight text-zinc-900 dark:text-white;
+		text-wrap: balance;
+	}
+	.article-body h2 {
+		@apply mt-16 text-3xl md:text-4xl;
+	}
+	.article-body h3 {
+		@apply mt-12 text-xl md:text-2xl;
+	}
+	.article-body a {
+		@apply font-semibold underline decoration-1 underline-offset-4;
+	}
+	.article-body blockquote {
+		@apply my-10 border-0 p-0 text-2xl font-semibold not-italic leading-snug tracking-tight text-zinc-900 dark:text-white md:text-[1.75rem];
+	}
+	.article-body blockquote p {
+		@apply my-0 before:content-none after:content-none;
+	}
+	.article-body blockquote p + p {
+		@apply mt-4;
+	}
+	.article-body pre {
+		overflow-wrap: normal;
+		@apply overflow-x-auto rounded-xl border border-zinc-800 font-mono text-sm leading-relaxed;
+	}
+	.article-body pre code {
+		@apply m-0 p-0 font-mono text-inherit;
+		font-size: 1em;
+	}
+	.article-body img {
+		@apply rounded-2xl;
+	}
+	.article-body table {
+		overflow-wrap: normal;
+		@apply block overflow-x-auto md:table;
+	}
+	.article-body .note {
+		@apply my-8 rounded-2xl bg-zinc-100 p-6 text-base dark:bg-zinc-900;
+	}
+	.article-body .note-title {
+		@apply mb-2 mt-0 font-bold text-zinc-900 dark:text-white;
+	}
+	.article-body .note-warning .note-title {
+		@apply text-red-700 dark:text-red-400;
+	}
 	/* Terminal-style block: the scanner page and article code blocks share it. */
 	.code-surface {
 		@apply overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-950 p-5 font-mono text-sm leading-relaxed text-zinc-300;
@@ -225,6 +303,9 @@
 }
 
 @layer utilities {
+	.text-balance {
+		text-wrap: balance;
+	}
 	/* Tailwind 3.1 has no line-clamp without the plugin. */
 	.clamp-1,
 	.clamp-2,

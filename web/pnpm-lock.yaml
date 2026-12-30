@@ -252,6 +252,12 @@ importers:
         specifier: 4.6.7
         version: 4.6.7
     devDependencies:
+      '@fontsource/fira-code':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/poppins':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@microflash/rehype-slugify':
         specifier: 1.0.0
         version: 1.0.0
@@ -913,6 +919,12 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource/fira-code@6.0.0':
+    resolution: {integrity: sha512-M+pzb7bq4KASXRbFUkd5wDbDZmgiHwfGIh/+A8GYO+eh36FQ+SYM5rf2pd4m4rvkPYrwZ2jF0wo9TfdG34Kbig==}
+
+  '@fontsource/poppins@6.0.0':
+    resolution: {integrity: sha512-H1aENz9cCd0b5L5S/wFGo7/kyFzX0JpJ4jwjw3xpVstzbIKjnpgZ4oRmVx0ALn57+0OvrHq+0zf4e14ZiCO9TA==}
 
   '@isaacs/nonrecursive-glob-match@1.1.0':
     resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
@@ -3569,6 +3581,10 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
+
+  '@fontsource/fira-code@6.0.0': {}
+
+  '@fontsource/poppins@6.0.0': {}
 
   '@isaacs/nonrecursive-glob-match@1.1.0': {}
 

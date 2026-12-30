@@ -31,6 +31,10 @@ Source of intent: business plan doc https://claude.ai/artifact/F9HT4SH4exocZSkxk
 - Blog themes: `articles.theme` (THEMES in `$lib/site`); /blog filters by theme with a featured post, archive filters by language + tag (issue 12).
 - Post template: series fields + SeriesNav, CTA by theme, generated OG image at /blog/[slug]/og.png (issue 10). Shorts not done.
 
+- Identity: Matías's handwriting and `llaves` (the Shorts' character) are the site's signature, on top of the same palette and Poppins (#68, 2026-12-30).
+- Articles are the main conversion page: signup inside the post (`post-inline`) plus the one at the end, Spanish posts only; consulting is mentioned once (#68, #69).
+- Home order is now hero with reader → tools (skills, scanner) → stats → "¿Tu equipo?". The reader replaces the series and latest posts sections; two forms: hero and footer (#72).
+- The menu shows Skills instead of Escáner until the scanner launch (#73, #49).
 - Privacy page at /privacidad; consent line built into every newsletter form (issue 16).
 - Env vars documented in web/.env.example + README checklist (issue 09).
 ## Order

@@ -12,10 +12,13 @@
     "prebuild": "test \"$CI\" = true && npx pnpm install -r --store=node_modules/.pnpm-store || echo skipping pnpm install",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node scripts/db-migrate.js",
+    "test": "node --test \"src/**/*.test.ts\"",
     "lint": "prettier --check .",
     "format": "prettier --write ."
   },
   "devDependencies": {
+    "@fontsource/fira-code": "^6.0.0",
+    "@fontsource/poppins": "^6.0.0",
     "@microflash/rehype-slugify": "1.0.0",
     "@playwright/test": "^1.66.1",
     "@sveltejs/adapter-vercel": "^7.0.0",

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import Buddy from '$components/Buddy.svelte';
 	import Seo from '$components/Seo.svelte';
 
 	const notFound = $derived(page.status === 404);
@@ -12,8 +13,8 @@
 />
 
 <section class="mx-auto max-w-2xl py-24 text-center">
-	<p class="font-mono text-sm text-zinc-600 dark:text-zinc-400">{page.status}</p>
-	<h1 class="mt-3 text-3xl md:text-4xl font-semibold tracking-tight text-zinc-900 dark:text-white">
+	<Buddy mood="duda" class="mx-auto h-28 w-auto text-zinc-900 dark:text-white" />
+	<h1 class="mt-8 text-3xl md:text-4xl font-black tracking-tight text-zinc-900 dark:text-white">
 		{notFound ? 'Esta página no existe' : 'Algo salió mal'}
 	</h1>
 	<p class="mt-4 text-zinc-600 dark:text-zinc-400">
