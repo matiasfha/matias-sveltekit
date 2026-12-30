@@ -17,10 +17,23 @@ test('falls back to the first section when the second one is too far', () => {
 	assert.ok(after.startsWith('<h2>A'));
 });
 
-test('never cuts inside an open container, nor a post without sections', () => {
+test('never cuts inside an open container, nor a post of one block', () => {
 	const nested = `${p(200)}<blockquote><h2>A</h2></blockquote><div>${p(100)}<h2>B</h2>${p(900)}</div>`;
 	assert.equal(splitForSignup(nested).after, '');
 	assert.equal(splitForSignup(p(500)).after, '');
+});
+
+test('without a usable section it goes before a subsection, or else between paragraphs', () => {
+	const sub = splitForSignup(`${p(500)}<h3 id="s">S</h3>${p(1500)}<h2>A</h2>${p(100)}`);
+	assert.ok(sub.after.startsWith('<h3 id="s">'));
+	const plain = splitForSignup(p(100).repeat(20));
+	assert.ok(plain.before.length > 0 && plain.after.startsWith('<p>'));
+	assert.equal(plain.before + plain.after, p(100).repeat(20));
+});
+
+test('a paragraph that ends in ":" stays with what it announces', () => {
+	const html = `${p(200)}<p>Mira <strong>esto:</strong></p><p>uno</p>${p(700)}`;
+	assert.ok(!splitForSignup(html).before.endsWith('esto:</strong></p>'));
 });
 
 const c = (slug: string, o = {}) => ({

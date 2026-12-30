@@ -1,17 +1,29 @@
 // Pure helpers for the article page (no database), covered by article.test.ts.
 
 /**
- * Splits rendered HTML before its second section, so the signup sits in the first part of the post.
+ * Splits rendered HTML in the first half of the post, for the signup: before its second section when
+ * possible, or else before another heading or between two blocks.
  * Returns the whole post in `before` when there is no safe place to cut.
  */
 export function splitForSignup(html: string): { before: string; after: string } {
-	const cuts = [...html.matchAll(/<h2[ >]/g)].map((m) => m.index);
-	for (const at of [cuts[1], cuts[0]]) {
-		if (at === undefined) continue;
-		const share = at / html.length;
+	const at = (re: RegExp) => [...html.matchAll(re)].map((m) => m.index);
+	const [first, second] = at(/<h2[ >]/g);
+	// Best place first: a section, then a subsection, then a paragraph that starts after a finished block.
+	const nearQuarter = (cuts: number[]) =>
+		cuts.sort((a, b) => Math.abs(a / html.length - 0.25) - Math.abs(b / html.length - 0.25));
+	const places = [
+		second,
+		first,
+		...nearQuarter(at(/<h[34][ >]/g)),
+		// Not after ":", which announces what comes next.
+		...nearQuarter(at(/(?<=(?<!:\s*(?:<\/\w+>)*)<\/(?:p|pre|ul|ol|blockquote|div)>\s*)<p[ >]/g))
+	];
+	for (const place of places) {
+		if (place === undefined) continue;
+		const share = place / html.length;
 		// Too early interrupts the opening; too late is the form at the end again.
 		if (share < 0.05 || share > 0.5) continue;
-		if (isTopLevel(html.slice(0, at))) return { before: html.slice(0, at), after: html.slice(at) };
+		if (isTopLevel(html.slice(0, place))) return { before: html.slice(0, place), after: html.slice(place) };
 	}
 	return { before: html, after: '' };
 }
