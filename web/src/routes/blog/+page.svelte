@@ -1,18 +1,16 @@
 <script lang="ts">
 	import type { PageData } from './$types.js';
+	import Seo from '$components/Seo.svelte';
 	import ArticleList from '$components/ArticleList.svelte';
 
 	let { data }: { data: PageData } = $props();
 </script>
 
-<svelte:head>
-	<title>Blog | Matías Hernández</title>
-	<meta
-		name="description"
-		content="Artículos sobre desarrollo web, TypeScript, arquitectura y cómo trabajar con agentes de IA."
-	/>
-	<link rel="canonical" href="https://matiashernandez.dev/blog" />
-</svelte:head>
+<Seo
+	title="Blog de IA para developers | Matías Hernández"
+	description="Guías prácticas en español para trabajar con agentes de IA en código real: cómo funcionan, dónde fallan y cómo usarlos como ingeniero."
+	canonical="https://matiashernandez.dev/blog"
+/>
 
 <ArticleList
 	{data}

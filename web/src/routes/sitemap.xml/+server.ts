@@ -17,6 +17,8 @@ export const GET: RequestHandler = async () => {
 		.select({
 			slug: articles.slug,
 			canonical: articles.canonical,
+			era: articles.era,
+			series: articles.series,
 			publishedAt: articles.publishedAt,
 			updatedAt: articles.updatedAt
 		})
@@ -27,18 +29,31 @@ export const GET: RequestHandler = async () => {
 	// Posts whose canonical URL lives on another site (cross-posts) are left to that site.
 	const own = posts.filter((p) => !p.canonical || p.canonical.includes('matiashernandez.dev'));
 
+	// Lists change when one of their posts does; other pages carry no date rather than a made-up one.
+	const day = (p: (typeof posts)[number]) => (p.updatedAt ?? p.publishedAt).slice(0, 10);
+	const latest = (list: typeof posts) => list.map(day).sort().at(-1);
+	const current = latest(posts.filter((p) => p.era === 'actual'));
+	const seriesPath = seriesHref(FEATURED_SERIES).slice(1);
+	const changed: Record<string, string | undefined> = {
+		'': current,
+		blog: current,
+		'blog/archivo': latest(posts.filter((p) => p.era === 'archivo')),
+		[seriesPath]: latest(posts.filter((p) => p.series === FEATURED_SERIES))
+	};
+	const lastmod = (date?: string) => (date ? `<lastmod>${date}</lastmod>` : '');
+
 	const pages = [
 		...basePages,
 		...(newsletterEnabled() ? ['newsletter'] : []),
 		...(PRODUCTS_LIVE ? PRODUCTS.map((p) => `cursos/${p.slug}`) : []),
-		seriesHref(FEATURED_SERIES).slice(1)
+		seriesPath
 	];
 
 	const urls = [
-		...pages.map((page) => `<url><loc>${SITE}/${page}</loc></url>`),
+		...pages.map((page) => `<url><loc>${SITE}/${page}</loc>${lastmod(changed[page])}</url>`),
 		...own.map(
 			(p) =>
-				`<url><loc>${SITE}/blog/${escape(p.slug)}</loc><lastmod>${(p.updatedAt ?? p.publishedAt).slice(0, 10)}</lastmod></url>`
+				`<url><loc>${SITE}/blog/${escape(p.slug)}</loc>${lastmod(day(p))}</url>`
 		)
 	];
 

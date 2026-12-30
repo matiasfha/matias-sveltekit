@@ -11,8 +11,8 @@
 	import SeriesNav from '$components/SeriesNav.svelte';
 	import { page } from '$app/state';
 	import { CONTACT_EMAIL, SOCIAL, articlePromo, themeTitle } from '#lib/site.ts';
-	import { splitForSignup } from '#lib/article.ts';
-	import { articleJsonLd, canonicalFor, modifiedAt } from '#lib/seo.ts';
+	import { splitForSignup, topicHref } from '#lib/article.ts';
+	import { articleJsonLd, canonicalFor, metaDescription, metaTitle, modifiedAt } from '#lib/seo.ts';
 	import { FEATURED_SERIES, seriesHref } from '#lib/series.ts';
 
 	let { data }: { data: PageData } = $props();
@@ -104,15 +104,15 @@
 </script>
 
 <svelte:head>
-	<title>{data.article.title} | Matías Hernández</title>
-	<meta name="description" content={data.article.description || data.article.title} />
+	<title>{metaTitle(data.article.title)}</title>
+	<meta name="description" content={metaDescription(data.article.description || data.article.title)} />
 	<meta name="author" content="Matías Hernández" />
 	<meta property="og:type" content="article" />
 	<meta property="og:site_name" content="Matías Hernández" />
 	<meta property="og:locale" content={es ? 'es_CL' : 'en_US'} />
 	<meta property="og:url" content={canonical} />
 	<meta property="og:title" content={data.article.title} />
-	<meta property="og:description" content={data.article.description || data.article.title} />
+	<meta property="og:description" content={metaDescription(data.article.description || data.article.title)} />
 	<meta property="og:image" content={ogImage} />
 	<meta property="og:image:alt" content={data.article.title} />
 	{#if ogImage.endsWith('/og.png')}
@@ -387,7 +387,7 @@
 				<li><a href="/blog?tema={data.article.theme}" class="badge py-1.5 hover:border-zinc-400 dark:hover:border-zinc-500">{themeTitle(data.article.theme)}</a></li>
 			{/if}
 			{#each headerTags as tag}
-				<li><a href="/topic/{encodeURIComponent(tag.trim().toLowerCase())}" class="badge py-1.5 hover:border-zinc-400 dark:hover:border-zinc-500">{tag}</a></li>
+				<li><a href={topicHref(tag)} class="badge py-1.5 hover:border-zinc-400 dark:hover:border-zinc-500">{tag}</a></li>
 			{/each}
 		</ul>
 	{/if}

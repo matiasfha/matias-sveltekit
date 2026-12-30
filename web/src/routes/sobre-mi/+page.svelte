@@ -26,7 +26,7 @@
 </script>
 
 <Seo
-	title="Sobre mí"
+	title="Sobre Matías Hernández, ingeniero de software"
 	description="Soy Matías Hernández, ingeniero de software chileno. Casi dos décadas en software de producción; hoy enseño a developers a trabajar con agentes de IA."
 	canonical="https://matiashernandez.dev/sobre-mi"
 />

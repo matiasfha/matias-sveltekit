@@ -1,4 +1,5 @@
 import { and, desc, eq } from 'drizzle-orm';
+import { metaDescription } from '#lib/seo.ts';
 import { db, articles, isPublic } from '#lib/server/db/index.js';
 
 export type Era = 'actual' | 'archivo';
@@ -36,6 +37,8 @@ export async function loadArticleList(era: Era) {
 			const tag = t.trim();
 			if (tag) tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
 		}
+		// The archive is a text list: no covers, and a short summary keeps the page light.
+		if (era === 'archivo') return { ...a, tags, banner: null, description: metaDescription(a.description, 120) };
 		return { ...a, tags };
 	});
 

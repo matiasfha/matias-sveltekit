@@ -1,11 +1,12 @@
 import type { PageServerLoad } from './$types';
 import { db, articles, isPublic } from '#lib/server/db/index.js';
 import { desc } from 'drizzle-orm';
+import { topicSlug } from '#lib/article.ts';
 import getExternalArticles from '#lib/api/getAllExternalArticles.ts';
 
 // Old topic URLs keep working: articles from the DB with this tag, plus guest articles.
 export const load: PageServerLoad = async ({ params }) => {
-	const tag = params.tag.toLowerCase();
+	const tag = topicSlug(params.tag);
 
 	const rows = await db
 		.select({
@@ -31,9 +32,9 @@ export const load: PageServerLoad = async ({ params }) => {
 			}
 			return { ...a, tags };
 		})
-		.filter((a) => a.tags.some((t) => t.trim().toLowerCase() === tag));
+		.filter((a) => a.tags.some((t) => topicSlug(t) === tag));
 
-	const guest = (await getExternalArticles()).filter((a) => a.tag?.toLowerCase() === tag);
+	const guest = (await getExternalArticles()).filter((a) => topicSlug(a.tag ?? '') === tag);
 
 	return { tag: params.tag, posts, guest };
 };

@@ -10,7 +10,7 @@
 </script>
 
 <Seo
-	title="Links"
+	title="Artículos, newsletter y enlaces | Matías Hernández"
 	description="Lo último que publiqué, el newsletter y cómo trabajar conmigo."
 	canonical="https://matiashernandez.dev/links"
 />

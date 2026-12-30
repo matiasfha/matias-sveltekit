@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { openingOf, rankRelated, splitForSignup } from './article.ts';
-import { articleJsonLd, canonicalFor, jsonLdScript, modifiedAt } from './seo.ts';
+import { openingOf, rankRelated, splitForSignup, topicHref, topicSlug } from './article.ts';
+import { articleJsonLd, canonicalFor, jsonLdScript, metaDescription, metaTitle, modifiedAt } from './seo.ts';
 
 const p = (n: number) => `<p>${'x'.repeat(n)}</p>`;
 
@@ -59,4 +59,22 @@ test('JSON-LD cannot close its script tag and never goes back in time', () => {
 	assert.equal(graph[0].headline, title);
 	assert.equal(graph[0].dateModified, '2026-12-28T00:00:00Z');
 	assert.equal(modifiedAt({ publishedAt: '2026-01-01', updatedAt: '2026-02-01' }), '2026-02-01');
+});
+
+test('the site name only goes in titles that keep room for it', () => {
+	assert.equal(metaTitle('Que son los Hooks'), 'Que son los Hooks | Matías Hernández');
+	assert.equal(metaTitle('x'.repeat(50)), 'x'.repeat(50));
+});
+
+test('long descriptions end at a sentence or a word', () => {
+	assert.equal(metaDescription('Corta.'), 'Corta.');
+	assert.equal(metaDescription(`${'a'.repeat(80)}. ${'b'.repeat(120)}`), `${'a'.repeat(80)}.`);
+	const cut = metaDescription('palabra '.repeat(40));
+	assert.ok(cut.length <= 160 && cut.endsWith('palabra…'));
+});
+
+test('a tag with a slash gets a working topic link', () => {
+	assert.equal(topicHref('Async/Await '), '/topic/async-await');
+	assert.equal(topicSlug('async-await'), topicSlug('async/await'));
+	assert.equal(topicHref('react hooks'), '/topic/react%20hooks');
 });

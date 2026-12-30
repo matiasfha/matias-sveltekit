@@ -10,6 +10,22 @@ type Json = Record<string, unknown>;
 export const jsonLdScript = (data: Json) =>
 	`<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</` + 'script>';
 
+const SITE_NAME = ' | Matías Hernández';
+
+/** <title>: the site name goes only when both fit in what Google shows (about 60 characters). */
+export const metaTitle = (title: string) =>
+	title.length + SITE_NAME.length <= 60 ? title + SITE_NAME : title;
+
+/** Meta description of at most `max` characters, cut at the end of a sentence or, failing that, of a word. */
+export function metaDescription(text: string, max = 160) {
+	const clean = text.replace(/\s+/g, ' ').trim();
+	if (clean.length <= max) return clean;
+	const head = clean.slice(0, max);
+	const sentence = Math.max(...['. ', '? ', '! '].map((end) => head.lastIndexOf(end)));
+	if (sentence >= 70) return head.slice(0, sentence + 1);
+	return `${head.slice(0, head.lastIndexOf(' ', max - 1)).replace(/[\s,;:.]+$/, '')}…`;
+}
+
 /** Cross-posts keep their original home (egghead, dev.to…); everything else is canonical here. */
 export function canonicalFor(slug: string, canonical?: string | null) {
 	const own = `${SITE_URL}/blog/${slug}`;
