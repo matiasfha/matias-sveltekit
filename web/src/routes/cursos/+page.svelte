@@ -8,9 +8,11 @@
 </script>
 
 <Seo
-	title={PRODUCTS_LIVE ? 'Cursos y talleres' : 'Cursos'}
+	title={PRODUCTS_LIVE ? 'Cursos y talleres de IA para developers' : 'Cursos de JavaScript, TypeScript y React'}
 	keywords={['Cursos', 'Talleres', 'Agentes de IA', 'Claude Code', 'egghead.io', 'Escuela Frontend']}
-	description="Kit, taller, curso y cohorte en español para trabajar con agentes de IA en código de producción. Más los cursos que publiqué en egghead.io y Escuela Frontend."
+	description={PRODUCTS_LIVE
+		? 'Kit, taller, curso y cohorte en español para trabajar con agentes de IA en código de producción. Más mis cursos en egghead.io y Escuela Frontend.'
+		: 'Los cursos de JavaScript, TypeScript y React que publiqué en egghead.io y otras plataformas. Siguen disponibles en cada una.'}
 	canonical="https://matiashernandez.dev/cursos"
 />
 

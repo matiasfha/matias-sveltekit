@@ -327,7 +327,9 @@
 	.underlined {
 		position: relative;
 		text-decoration: none;
-		white-space: nowrap;
+		@media (min-width: 640px) {
+			white-space: nowrap;
+		}
 		&:focus {
 			outline: none;
 		}

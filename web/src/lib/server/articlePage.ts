@@ -88,9 +88,12 @@ export async function loadArticlePage(article: Article) {
 	// 4. Compile markdown to HTML and extract TOC
 	const { html, toc } = await renderMarkdown(article.content, article.title);
 
+	// The page gets the HTML: the raw text would double its weight, and the internal fields stay on the server.
+	const { content: _content, previewToken: _token, kitBroadcastId: _broadcast, ...publicFields } = article;
+
 	return {
 		article: {
-			...article,
+			...publicFields,
 			tags
 		},
 		translation,

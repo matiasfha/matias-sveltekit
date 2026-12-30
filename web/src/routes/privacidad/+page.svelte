@@ -6,7 +6,7 @@
 </script>
 
 <Seo
-	title="Privacidad"
+	title="Privacidad | Matías Hernández"
 	description="Qué datos recojo en matiashernandez.dev, para qué, con qué proveedores y cómo pedir que los borre."
 	canonical="https://matiashernandez.dev/privacidad"
 />

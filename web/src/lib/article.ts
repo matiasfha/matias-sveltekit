@@ -77,3 +77,7 @@ export function openingOf(html: string, maxChars = 650): string {
 	}
 	return out.join('\n');
 }
+
+/** "/" can't travel inside a path segment: async/await lives at /topic/async-await. */
+export const topicSlug = (tag: string) => tag.trim().toLowerCase().replace(/\//g, '-');
+export const topicHref = (tag: string) => `/topic/${encodeURIComponent(topicSlug(tag))}`;

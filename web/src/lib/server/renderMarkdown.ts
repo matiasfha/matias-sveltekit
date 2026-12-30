@@ -104,5 +104,8 @@ export async function renderMarkdown(content: string, title?: string): Promise<R
 		(_m, q) => `href=${q}${PODCAST_URL}${q}`
 	);
 
+	// 6. Links between old posts used /blog/post/<slug>, which now redirects.
+	html = html.replace(/href=(["'])(?:https?:\/\/(?:www\.)?matiashernandez\.dev)?\/blog\/post\//gi, 'href=$1/blog/');
+
 	return { html, toc };
 }

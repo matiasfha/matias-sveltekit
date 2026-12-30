@@ -95,6 +95,16 @@
 		});
 	});
 
+	// The archive reads as a list by year, newest first.
+	const years = $derived.by(() => {
+		const map = new Map<string, ListArticle[]>();
+		for (const a of filteredArticles) {
+			const year = a.publishedAt.slice(0, 4);
+			map.set(year, [...(map.get(year) ?? []), a]);
+		}
+		return [...map];
+	});
+
 	const shownCount = $derived(filteredArticles.length + (featured ? 1 : 0));
 
 	function resetFilters() {
@@ -243,7 +253,22 @@
 			{/if}
 		</div>
 
-		{#if filteredArticles.length > 0}
+		{#if filteredArticles.length > 0 && mode === 'archive'}
+			{#each years as [year, list] (year)}
+				<section class="grid gap-x-10 gap-y-2 md:grid-cols-[6rem_1fr]" aria-labelledby="y{year}">
+					<h2 id="y{year}" class="pt-4 text-xl font-extrabold tracking-tight text-zinc-900 dark:text-white">{year}</h2>
+					<ul class="min-w-0">
+						{#each list as a (a.slug)}
+							<li class="border-t border-zinc-200 py-4 dark:border-zinc-800">
+								<a href="/blog/{a.slug}" lang={a.lang} class="break-words font-semibold text-zinc-900 underline-offset-4 hover:underline dark:text-white">{a.title}</a>
+								{#if a.lang === 'en'}<span class="badge ml-2">EN</span>{/if}
+								<p lang={a.lang} class="clamp-1 mt-1 text-sm text-zinc-600 dark:text-zinc-400">{a.description}</p>
+							</li>
+						{/each}
+					</ul>
+				</section>
+			{/each}
+		{:else if filteredArticles.length > 0}
 			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 				{#each filteredArticles as article (article.slug)}
 					{@render card(article)}
