@@ -29,12 +29,11 @@
 
 <svelte:head>
 	<title>{title}</title>
-	<meta name="twitter:creator" content="https://twitter.com/matiasfha/" />
+	<meta name="twitter:creator" content="@matiasfha" />
 	<meta property="og:type" content={isBlogPost ? 'article' : 'website'} />
-	<meta name="robots" content="index, follow, dofollow" />
-	<meta name="googlebot" content="index,follow, dofollow" />
-	<meta name="twitter:site" content={siteUrl} />
-	<meta property="og:site_name" content={siteUrl} />
+	<meta name="twitter:site" content="@matiasfha" />
+	<meta property="og:site_name" content="Matías Hernández" />
+	<meta property="og:locale" content="es_CL" />
 	{#if description}
 		<meta name="description" content={description} />
 		<meta property="og:description" content={description} />

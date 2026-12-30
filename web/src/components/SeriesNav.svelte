@@ -1,38 +1,62 @@
 <script lang="ts">
-	// "Serie: Ley 21.719 · parte 2 de 6" with prev/next; the series name links to its hub.
+	// The parts of a series, in order, with their number written by hand. The current one carries the marker stroke.
 	import { seriesHref } from '#lib/series.ts';
-	type Link = { href: string; title: string } | null;
+	import HandNumber from './HandNumber.svelte';
+
+	type Part = { slug: string; title: string; part: number; current: boolean };
 	let {
 		name,
-		part,
-		total,
-		prev = null,
-		next = null,
+		parts,
+		upcoming = null,
 		lang = 'es'
-	}: { name: string; part: number; total: number; prev?: Link; next?: Link; lang?: string } = $props();
+	}: {
+		name: string;
+		parts: Part[];
+		upcoming?: { part: number | null; publishedAt: string } | null;
+		lang?: string;
+	} = $props();
 	const es = $derived(lang !== 'en');
+	const date = $derived(
+		upcoming
+			? new Date(upcoming.publishedAt).toLocaleDateString(es ? 'es-CL' : 'en-US', { day: 'numeric', month: 'long', timeZone: 'America/Santiago' })
+			: ''
+	);
 </script>
 
-<nav aria-label={es ? 'Serie' : 'Series'} class="rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800">
-	<p class="eyebrow">
-		{es ? 'Serie' : 'Series'}: <a href={seriesHref(name)} class="underline-offset-2 hover:underline">{name}</a> · {es
-			? 'parte'
-			: 'part'} {part} {es ? 'de' : 'of'} {total}
-	</p>
-	{#if prev || next}
-		<div class="mt-3 grid gap-3 sm:grid-cols-2">
-			{#if prev}
-				<a href={prev.href} class="rounded-xl p-2 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-900">
-					<span class="block text-xs text-zinc-600 dark:text-zinc-400">← {es ? 'Anterior' : 'Previous'}</span>
-					<span class="font-semibold text-zinc-900 dark:text-white">{prev.title}</span>
+<nav aria-labelledby="series-title">
+	<h2 id="series-title" class="text-2xl font-black tracking-tight text-zinc-900 dark:text-white">
+		<a href={seriesHref(name)} class="underline-offset-4 hover:underline">{name}</a>
+	</h2>
+	<ol class="mt-6">
+		{#each parts as part (part.slug)}
+			<li class="border-t border-zinc-200 dark:border-zinc-800">
+				<a
+					href="/blog/{part.slug}"
+					aria-current={part.current ? 'page' : undefined}
+					class="group grid grid-cols-[3rem_1fr] items-center gap-4 py-4"
+				>
+					<HandNumber
+						value={part.part}
+						class="h-9 justify-self-center {part.current ? 'text-cyan-500 dark:text-cyan-400' : 'text-zinc-400 dark:text-zinc-600'}"
+					/>
+					<span>
+						<span class="sr-only">{es ? 'Parte' : 'Part'} {part.part}:</span>
+						<span class="font-semibold leading-snug text-zinc-900 underline-offset-4 group-hover:underline dark:text-white">{part.title}</span>
+						{#if part.current}
+							<span class="block text-sm text-zinc-600 dark:text-zinc-400">{es ? 'Estás aquí' : 'You are here'}</span>
+						{/if}
+					</span>
 				</a>
-			{:else}<span></span>{/if}
-			{#if next}
-				<a href={next.href} class="rounded-xl p-2 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-900 sm:text-right">
-					<span class="block text-xs text-zinc-600 dark:text-zinc-400">{es ? 'Siguiente' : 'Next'} →</span>
-					<span class="font-semibold text-zinc-900 dark:text-white">{next.title}</span>
-				</a>
-			{/if}
-		</div>
-	{/if}
+			</li>
+		{/each}
+		{#if upcoming}
+			<li class="grid grid-cols-[3rem_1fr] items-center gap-4 border-t border-zinc-200 py-4 dark:border-zinc-800">
+				<HandNumber value={upcoming.part ?? parts.length + 1} class="h-9 justify-self-center text-zinc-300 dark:text-zinc-800" />
+				<p class="text-zinc-600 dark:text-zinc-400">
+					<span class="sr-only">{es ? 'Parte' : 'Part'} {upcoming.part ?? parts.length + 1}:</span>
+					{es ? `Sale el ${date}` : `Out on ${date}`}
+				</p>
+			</li>
+		{/if}
+	</ol>
 </nav>

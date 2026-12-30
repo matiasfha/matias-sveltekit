@@ -4,7 +4,7 @@
 
 	let {
 		title = 'Una guía práctica por semana',
-		description = 'Una guía práctica por semana sobre IA para developers, en español. Sin humo.',
+		description = 'Sobre cómo trabajar con IA en código real, en español. La lees en unos minutos y te das de baja cuando quieras.',
 		variant = 'full',
 		tag
 	}: { title?: string; description?: string; variant?: 'full' | 'compact'; tag: SignupTag } = $props();
@@ -20,13 +20,13 @@
 {:else}
 	<aside class="card md:p-10" aria-labelledby="{id}-title">
 		<div class="grid gap-6 md:grid-cols-2 md:items-center md:gap-10">
-			<div class="space-y-3">
+			<div class="min-w-0 space-y-3">
 				<h2 id="{id}-title" class="text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
 					{title}
 				</h2>
 				<p class="text-zinc-600 dark:text-zinc-400">{description}</p>
 			</div>
-			<div class="space-y-2">
+			<div class="min-w-0 space-y-2">
 				<NewsletterForm {tag} />
 			</div>
 		</div>

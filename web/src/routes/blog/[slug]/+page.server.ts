@@ -4,7 +4,7 @@ import { db, articles, isPublic } from '#lib/server/db/index.js';
 import { and, eq } from 'drizzle-orm';
 import { loadArticlePage } from '#lib/server/articlePage.js';
 
-export const load: PageServerLoad = async ({ params }) => {
+export const load: PageServerLoad = async ({ params, locals }) => {
 	const [article] = await db
 		.select()
 		.from(articles)
@@ -15,6 +15,7 @@ export const load: PageServerLoad = async ({ params }) => {
 		error(404, 'Article not found');
 	}
 
+	locals.lang = article.lang;
 	return loadArticlePage(article);
 };
 

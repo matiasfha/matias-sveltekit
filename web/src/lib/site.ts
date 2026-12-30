@@ -67,12 +67,6 @@ export const themeTitle = (slug: string | null | undefined) =>
 // Promo shown at the end of each article. Edit or add entries, then pick which one each theme shows.
 export type ArticlePromo = { title: string; text: string; href: string; label: string };
 export const ARTICLE_PROMOS = {
-	consulting: {
-		title: '¿Tu equipo quiere trabajar así?',
-		text: 'Diagnóstico y acompañamiento para que tu equipo entregue con agentes, con proceso y métricas.',
-		href: '/trabaja-conmigo',
-		label: 'Cómo trabajo con equipos'
-	},
 	scanner: {
 		title: 'Escáner Ley 21.719',
 		text: 'Una CLI local que te muestra qué datos personales guarda tu código y a dónde los envía.',
@@ -90,7 +84,8 @@ export type ArticlePromoId = keyof typeof ARTICLE_PROMOS;
 
 // Which promo each theme shows; posts with no theme use `default`. null hides the promo.
 export const ARTICLE_PROMO_BY_THEME: Record<ThemeSlug | 'default', ArticlePromoId | null> = {
-	'ai-native': 'consulting',
+	// Consulting is mentioned once per post, in the author line; it is never the promo here.
+	'ai-native': 'skills',
 	fundamentos: 'skills',
 	'en-publico': 'scanner',
 	default: null

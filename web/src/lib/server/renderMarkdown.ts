@@ -13,22 +13,30 @@ export interface RenderedArticle {
 	toc: TocItem[];
 }
 
-export async function renderMarkdown(content: string): Promise<RenderedArticle> {
+/** Text of a heading as a reader sees it: no tags, entities decoded. */
+const plainText = (html: string) =>
+	html
+		.replace(/<[^>]+>/g, '')
+		.replace(/&#(\d+);/g, (_m, code) => String.fromCodePoint(Number(code)))
+		.replace(/&lt;/g, '<')
+		.replace(/&gt;/g, '>')
+		.replace(/&quot;/g, '"')
+		.replace(/&amp;/g, '&')
+		.trim();
+
+const sameText = (a: string, b: string) => {
+	const norm = (t: string) => t.normalize('NFD').replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+	return norm(a) === norm(b);
+};
+
+/** `title` is the page's own h1: a first heading that repeats it is dropped, so the page has only one. */
+export async function renderMarkdown(content: string, title?: string): Promise<RenderedArticle> {
 	if (!content) {
 		return { html: '', toc: [] };
 	}
 
 	const slugger = new GithubSlugger();
-	const headingRegex = /^(#{1,3})\s+(.+)$/gm;
 	const toc: TocItem[] = [];
-	let m: RegExpExecArray | null;
-
-	while ((m = headingRegex.exec(content)) !== null) {
-		const depth = m[1].length;
-		const text = m[2].trim().replace(/<[^>]+>/g, '');
-		const id = slugger.slug(text);
-		toc.push({ depth, text, id });
-	}
 
 	// 1. Process custom components/embeds
 	let processed = content
@@ -58,36 +66,15 @@ export async function renderMarkdown(content: string): Promise<RenderedArticle> 
 		)
 		.replace(
 			/<TLDR>([\s\S]*?)<\/TLDR>/g,
-			(_m, inner) => `
-		<div class="my-6 p-5 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-zinc-800 dark:text-zinc-200">
-			<div class="flex items-center gap-2 font-bold text-xs uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-2">
-				<span>📌</span> TL;DR
-			</div>
-			<div class="text-sm leading-relaxed">${inner.trim()}</div>
-		</div>
-	`
+			(_m, inner) => `<div class="note"><p class="note-title">En resumen</p>${inner.trim()}</div>`
 		)
 		.replace(
 			/<Disclaimer>([\s\S]*?)<\/Disclaimer>/g,
-			(_m, inner) => `
-		<div class="my-6 p-5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-zinc-800 dark:text-zinc-200">
-			<div class="flex items-center gap-2 font-bold text-xs uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-2">
-				<span>⚠️</span> Nota
-			</div>
-			<div class="text-sm leading-relaxed">${inner.trim()}</div>
-		</div>
-	`
+			(_m, inner) => `<div class="note"><p class="note-title">Nota</p>${inner.trim()}</div>`
 		)
 		.replace(
 			/<Warning>([\s\S]*?)<\/Warning>/g,
-			(_m, inner) => `
-		<div class="my-6 p-5 rounded-2xl bg-red-500/10 border border-red-500/30 text-zinc-800 dark:text-zinc-200">
-			<div class="flex items-center gap-2 font-bold text-xs uppercase tracking-wider text-red-600 dark:text-red-400 mb-2">
-				<span>⚠️</span> Alerta
-			</div>
-			<div class="text-sm leading-relaxed">${inner.trim()}</div>
-		</div>
-	`
+			(_m, inner) => `<div class="note note-warning"><p class="note-title">Cuidado</p>${inner.trim()}</div>`
 		);
 
 	// 2. Compile via mdsvex
@@ -97,12 +84,17 @@ export async function renderMarkdown(content: string): Promise<RenderedArticle> 
 	// 3. Clean svelte html interpolation artifacts: {@html `...`}
 	html = html.replace(/\{@html `([\s\S]*?)`\}/g, '$1');
 
-	// 4. Inject slug IDs into headings for TOC linking
-	slugger.reset();
+	// 4. Heading ids and TOC, read from the HTML so "# comments" inside code never count as headings.
+	// The page title is the only h1: a repeated title goes away and other h1s become h2.
+	if (title) {
+		html = html.replace(/^\s*<h1>([\s\S]*?)<\/h1>/, (m, text) => (sameText(plainText(text), title) ? '' : m));
+	}
 	html = html.replace(/<h([1-3])>([\s\S]*?)<\/h\1>/g, (_match, level, text) => {
-		const plain = text.replace(/<[^>]+>/g, '').trim();
+		const depth = Math.max(2, Number(level));
+		const plain = plainText(text);
 		const id = slugger.slug(plain);
-		return `<h${level} id="${id}" class="scroll-mt-24 group flex items-center gap-2">${text}<a href="#${id}" class="opacity-0 group-hover:opacity-100 text-cyan-500 transition-opacity font-normal no-underline text-base">#</a></h${level}>`;
+		toc.push({ depth, text: plain, id });
+		return `<h${depth} id="${id}">${text}</h${depth}>`;
 	});
 
 	// 5. Old posts link the podcast at cafecon.tech, which is no longer ours.

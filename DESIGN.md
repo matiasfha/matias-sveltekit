@@ -127,8 +127,10 @@ North Star: "The Precision Studio"
 Rules:
 - The Unified Canvas Rule. Top navigation and footer must inherit the page canvas (`#09090b` dark / `#ffffff` light) using transparency or glass blur plus subtle borders; never reintroduce detached opaque gray bars or the retired purple `#1D172E` wash.
 - The Cyan Discipline Rule. Restrict brand color expression to Electric Cyan and Sky Blue; do not introduce competing violet, neon-pink, or multi-hue gradients.
-- The One Cyan Action Rule. In any viewport, the only cyan fill is the page's primary action.
+- The One Cyan Action Rule. In any viewport, the only cyan button is the page's primary action. Handwriting and the character may be cyan: they are never clickable on their own.
 - The Functional Monospace Rule. Reserve `Fira Code` and `Anonymous Pro` strictly for code snippets, inline code, and literal URL slugs; keep article prose, labels, step numbers and interface controls in `Poppins`.
+- The Handwriting Rule. Matías's own brush numbers and marker stroke (`web/static/hand`, `HandNumber.svelte`, `.marker`) are the site's signature. Use them only for real positions (parts of a series) and for the current item of a list, in ink, gray or cyan. Never for headings or decoration, and always next to real text.
+- The One Buddy Rule. `llaves` (`Buddy.svelte`), the character of the Shorts, appears at most once per screen, and only where it reacts (signup, error page) or stands for an agent (skills).
 - (+3 more)
 Elevation:
 - Primary CTA Glow: 0 10px 15px -3px rgba(6, 182, 212, 0.25)
@@ -142,5 +144,6 @@ Don't:
 - Don't put an uppercase or monospace label above a section heading (The No Eyebrow Rule).
 - Don't number items that are not a sequence, or present parallel facts as a row of identical cards; use the Ruled List.
 - Don't add entrance or scroll animations beyond the home hero's single moment.
+- Don't box article content: header, contents, series and related posts are text and rules, not cards.
 - Don't use cyan for nav links, filters, badges, chips or secondary actions (The One Cyan Action Rule).
 Full: .impeccable/design-full.md (read a section when you need its detail)

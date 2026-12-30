@@ -43,7 +43,14 @@ const appHandle: Handle = async ({ event, resolve }) => {
 		}
 	}
 
-	return svelteKitHandler({ event, resolve, auth, building });
+	return svelteKitHandler({
+		event,
+		// Pages in English set locals.lang in their load; everything else is Spanish.
+		resolve: (e) =>
+			resolve(e, { transformPageChunk: ({ html }) => html.replace('%lang%', event.locals.lang ?? 'es') }),
+		auth,
+		building
+	});
 };
 
 export const handle = sequence(Sentry.sentryHandle(), appHandle);

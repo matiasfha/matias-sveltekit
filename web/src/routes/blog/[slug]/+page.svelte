@@ -1,38 +1,31 @@
 <script lang="ts">
 	import type { PageData } from './$types.js';
 	import { coverSrc as coverSrcFor } from '#lib/cover.ts';
-	import {
-		Calendar,
-		Clock,
-		Globe,
-		Share2,
-		ArrowLeft,
-		Check,
-		BookOpen,
-		MessageSquare
-	} from 'lucide-svelte';
+	import { Check, Link2 } from 'lucide-svelte';
 
 	import YouTubeEmbed from '$components/YouTubeEmbed.svelte';
-	import Callout from '$components/Callout.svelte';
-	import ArticleCard from '$components/ArticleCard.svelte';
+	import HandNumber from '$components/HandNumber.svelte';
+	import InlineSignup from '$components/InlineSignup.svelte';
+	import JsonLd from '$components/JsonLd.svelte';
 	import NewsletterBox from '$components/NewsletterBox.svelte';
 	import SeriesNav from '$components/SeriesNav.svelte';
 	import { page } from '$app/state';
-	import { BOOKING_URL, CONTACT_EMAIL, PODCAST_URL, articlePromo, themeTitle } from '#lib/site.ts';
-
-	const firstTag = (tags: string | string[] | null) => {
-		if (Array.isArray(tags)) return tags[0] ?? null;
-		try {
-			return JSON.parse(tags || '[]')[0] ?? null;
-		} catch {
-			return null;
-		}
-	};
+	import { CONTACT_EMAIL, SOCIAL, articlePromo, themeTitle } from '#lib/site.ts';
+	import { splitForSignup } from '#lib/article.ts';
+	import { articleJsonLd, canonicalFor, modifiedAt } from '#lib/seo.ts';
+	import { FEATURED_SERIES, seriesHref } from '#lib/series.ts';
 
 	let { data }: { data: PageData } = $props();
 	const promo = $derived(articlePromo(data.article.theme));
 
 	let copied = $state(false);
+
+	const es = $derived(data.article.lang === 'es');
+	const canonical = $derived(canonicalFor(data.article.slug, data.article.canonical));
+	const showSignup = $derived(es && page.data.newsletterEnabled);
+	const body = $derived(showSignup ? splitForSignup(data.html) : { before: data.html, after: '' });
+	const minutes = $derived(data.article.readingTime?.match(/\d+/)?.[0] ?? null);
+	const versions = $derived(data.translation ? [data.article, data.translation] : []);
 
 	const isArchived = $derived(data.article.era === 'archivo');
 	const coverSrc = $derived(coverSrcFor(data.article.banner, 1600));
@@ -44,7 +37,7 @@
 			: `https://matiashernandez.dev/blog/${data.article.slug}/og.png`
 	);
 
-	// Old posts carry 20+ SEO tags; the header shows the first three distinct ones.
+	// Old posts carry 20+ SEO tags; the end of the post shows the first three distinct ones.
 	const headerTags = $derived.by(() => {
 		const seen = new Set<string>();
 		return data.article.tags.filter((t) => {
@@ -71,6 +64,26 @@
 		}
 	}
 
+	// Soft navigations keep <html>; the server already sets lang on the first load.
+	$effect(() => {
+		document.documentElement.lang = data.article.lang;
+		return () => {
+			document.documentElement.lang = 'es';
+		};
+	});
+
+	// The section being read, marked in the contents.
+	let currentId = $state('');
+	$effect(() => {
+		const headings = data.toc.map((t) => document.getElementById(t.id)).filter((h) => h !== null);
+		const update = () => {
+			currentId = headings.findLast((h) => h.getBoundingClientRect().top < 160)?.id ?? '';
+		};
+		const seen = new IntersectionObserver(update, { rootMargin: '-150px 0px -60% 0px' });
+		headings.forEach((h) => seen.observe(h));
+		return () => seen.disconnect();
+	});
+
 	async function copyUrl() {
 		try {
 			await navigator.clipboard.writeText(window.location.href);
@@ -83,224 +96,160 @@
 		}
 	}
 
-	let twitterShareUrl = $derived.by(() => {
-		const text = encodeURIComponent(`"${data.article.title}" by @matiasfha`);
-		const url = encodeURIComponent(
-			typeof window !== 'undefined' ? window.location.href : `https://matiashernandez.dev/blog/${data.article.slug}`
-		);
-		return `https://twitter.com/intent/tweet?text=${text}&url=${url}`;
-	});
-
-	let linkedinShareUrl = $derived.by(() => {
-		const url = encodeURIComponent(
-			typeof window !== 'undefined' ? window.location.href : `https://matiashernandez.dev/blog/${data.article.slug}`
-		);
-		return `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
-	});
+	const shareUrl = $derived(encodeURIComponent(`https://matiashernandez.dev/blog/${data.article.slug}`));
+	const shareLinks = $derived([
+		{ label: 'X', href: `https://x.com/intent/tweet?text=${encodeURIComponent(`"${data.article.title}" de @matiasfha`)}&url=${shareUrl}` },
+		{ label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}` }
+	]);
 </script>
 
 <svelte:head>
 	<title>{data.article.title} | Matías Hernández</title>
 	<meta name="description" content={data.article.description || data.article.title} />
+	<meta name="author" content="Matías Hernández" />
+	<meta property="og:type" content="article" />
+	<meta property="og:site_name" content="Matías Hernández" />
+	<meta property="og:locale" content={es ? 'es_CL' : 'en_US'} />
+	<meta property="og:url" content={canonical} />
 	<meta property="og:title" content={data.article.title} />
 	<meta property="og:description" content={data.article.description || data.article.title} />
 	<meta property="og:image" content={ogImage} />
+	<meta property="og:image:alt" content={data.article.title} />
 	{#if ogImage.endsWith('/og.png')}
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
 	{/if}
+	<meta property="article:published_time" content={data.article.publishedAt} />
+	<meta property="article:modified_time" content={modifiedAt(data.article)} />
+	<meta property="article:author" content="https://matiashernandez.dev/sobre-mi" />
+	{#each headerTags as tag}
+		<meta property="article:tag" content={tag} />
+	{/each}
 	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:creator" content="@matiasfha" />
 	<meta name="twitter:image" content={ogImage} />
-	<meta property="og:type" content="article" />
-	<link rel="canonical" href={`https://matiashernandez.dev/blog/${data.article.slug}`} />
-	{#if data.translation}
-		{@const versions = [data.article, data.translation]}
-		{#each versions as v}
-			<link rel="alternate" hreflang={v.lang} href={`https://matiashernandez.dev/blog/${v.slug}`} />
-		{/each}
+	<link rel="canonical" href={canonical} />
+	{#each versions as v}
+		<link rel="alternate" hreflang={v.lang} href="https://matiashernandez.dev/blog/{v.slug}" />
+	{/each}
+	{#if versions.length}
 		<link
 			rel="alternate"
 			hreflang="x-default"
-			href={`https://matiashernandez.dev/blog/${(versions.find((v) => v.lang === 'es') ?? data.article).slug}`}
+			href="https://matiashernandez.dev/blog/{(versions.find((v) => v.lang === 'es') ?? data.article).slug}"
 		/>
 	{/if}
 </svelte:head>
+<JsonLd
+	data={articleJsonLd({
+		...data.article,
+		image: ogImage,
+		series: data.series && {
+			name: data.series.name,
+			href: seriesHref(data.series.name),
+			part: data.series.part
+		}
+	})}
+/>
 
-<div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 md:py-12">
-	<!-- Navigation & Breadcrumbs -->
-	<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 mb-8">
-		<a
-			href={isArchived ? '/blog/archivo' : '/blog'}
-			class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap hover:text-zinc-950 dark:hover:text-white transition-colors"
-		>
-			<ArrowLeft class="w-4 h-4" aria-hidden="true" />
-			<span>
-				{#if isArchived}
-					{data.article.lang === 'es' ? 'Volver al archivo' : 'Back to the archive'}
+{#snippet contents()}
+	<ul class="space-y-3 text-sm leading-snug">
+		{#each data.toc.filter((t) => t.depth === 2) as item}
+			<li>
+				<a
+					href="#{item.id}"
+					aria-current={currentId === item.id ? 'location' : undefined}
+					class="block transition-colors {currentId === item.id
+						? 'font-semibold text-zinc-950 dark:text-white'
+						: 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'}"
+				>
+					{item.text}
+				</a>
+				{#if currentId === item.id}<span class="marker mt-1 w-12" aria-hidden="true"></span>{/if}
+			</li>
+		{/each}
+	</ul>
+{/snippet}
+
+<div class="mx-auto max-w-6xl py-4 md:py-10">
+	<header class="relative">
+		<div class="grid gap-x-12 {data.series ? 'grid-cols-[minmax(0,1fr)_auto]' : 'grid-cols-[minmax(0,1fr)]'}">
+			<p class="text-sm font-medium text-zinc-600 dark:text-zinc-400">
+				{#if data.series}
+					{es ? 'Parte' : 'Part'} {data.series.part} {es ? 'de la serie' : 'of the series'}
+					<a href={seriesHref(data.series.name)} class="font-semibold text-zinc-900 underline decoration-zinc-400 underline-offset-4 hover:decoration-current dark:text-white">{data.series.name}</a>
+				{:else if isArchived}
+					<a href="/blog/archivo" class="underline decoration-zinc-400 underline-offset-4 hover:decoration-current">{es ? 'Archivo' : 'Archive'}</a>
 				{:else}
-					{data.article.lang === 'es' ? 'Volver al Blog' : 'Back to Blog'}
+					<a href="/blog" class="underline decoration-zinc-400 underline-offset-4 hover:decoration-current">Blog</a>
 				{/if}
-			</span>
-		</a>
-		<span class="hidden sm:inline" aria-hidden="true">/</span>
-		<span class="hidden sm:inline truncate max-w-xs md:max-w-md text-zinc-700 dark:text-zinc-300 font-medium" aria-current="page">
-			{data.article.title}
-		</span>
-	</nav>
-
-	{#if isArchived}
-		<div class="mb-4">
-			<Callout
-				action={{ href: '/blog', label: data.article.lang === 'es' ? 'Ver artículos recientes' : 'Latest posts' }}
-			>
-				<p>
-					{data.article.lang === 'es'
-						? 'Parte del archivo · Puede estar desactualizado'
-						: 'Part of the archive · May be out of date'}
-				</p>
-			</Callout>
-		</div>
-	{/if}
-
-	<!-- Bilingual Translation Notice Banner -->
-	{#if data.translation}
-		<div class="mb-8">
-			<Callout
-				action={{
-					href: `/blog/${data.translation.slug}`,
-					label: data.article.lang === 'es' ? 'Read in English' : 'Leer en español'
-				}}
-			>
-				<p class="flex items-center gap-2">
-					<Globe class="h-4 w-4 shrink-0" aria-hidden="true" />
-					{data.article.lang === 'es' ? 'También en inglés:' : 'Also in Spanish:'}
-					<span class="font-medium">"{data.translation.title}"</span>
-				</p>
-			</Callout>
-		</div>
-	{/if}
-
-	<!-- Article Header -->
-	<header class="space-y-6 pb-8 border-b border-zinc-200 dark:border-zinc-800">
-		<div class="flex flex-wrap items-center gap-2">
-			{#if themeTitle(data.article.theme)}
-				<a href="/blog?tema={data.article.theme}" class="badge py-1.5 font-semibold hover:border-zinc-400 dark:hover:border-zinc-500">{themeTitle(data.article.theme)}</a>
+			</p>
+			{#if data.series}
+				<HandNumber
+					value={data.series.part}
+					class="row-span-2 h-20 text-cyan-500 dark:text-cyan-400 sm:h-40 lg:h-64"
+				/>
 			{/if}
-			<!-- Language Badge -->
-			<span class="badge py-1.5">{data.article.lang === 'es' ? 'Español' : 'English'}</span>
-
-			{#each headerTags as tag}
-				<a href="/topic/{encodeURIComponent(tag.trim().toLowerCase())}" class="badge py-1.5 font-medium hover:border-zinc-400 dark:hover:border-zinc-500">#{tag}</a>
-			{/each}
+			<div class="{data.series ? 'col-span-2 sm:col-span-1' : ''} mt-4">
+				<h1 class="max-w-[20ch] text-balance break-words text-4xl font-black leading-[1.05] tracking-tight text-zinc-900 dark:text-white sm:text-5xl lg:text-6xl">
+					{data.article.title}
+				</h1>
+				{#if data.article.description}
+					<p class="mt-6 max-w-[60ch] text-lg leading-relaxed text-zinc-600 dark:text-zinc-300">
+						{data.article.description}
+					</p>
+				{/if}
+			</div>
 		</div>
 
-		<h1
-			class="text-3xl sm:text-4xl md:text-5xl font-black text-zinc-900 dark:text-white tracking-tight leading-[1.15]"
-		>
-			{data.article.title}
-		</h1>
+		<div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-zinc-600 dark:text-zinc-400">
+			<a href="/sobre-mi" class="flex items-center gap-3 font-semibold text-zinc-900 underline-offset-4 hover:underline dark:text-white">
+				<img
+					src="https://res.cloudinary.com/matiasfha/image/fetch/f_auto,q_auto,c_scale,w_88/https://matiashernandez.dev/me-optimized.png"
+					alt=""
+					width="40"
+					height="40"
+					class="h-10 w-10 rounded-full object-cover"
+				/>
+				Matías Hernández
+			</a>
+			<time datetime={data.article.publishedAt}>{formatDate(data.article.publishedAt)}</time>
+			{#if minutes}<span>{minutes} min {es ? 'de lectura' : 'read'}</span>{/if}
+			{#if data.translation}
+				<a href="/blog/{data.translation.slug}" hreflang={data.translation.lang} class="link-quiet">
+					{es ? 'Read in English' : 'Leer en español'}
+				</a>
+			{/if}
+		</div>
 
-		{#if data.article.description}
-			<p class="text-lg md:text-xl text-zinc-600 dark:text-zinc-300 leading-relaxed font-normal">
-				{data.article.description}
+		{#if isArchived}
+			<p class="mt-8 max-w-3xl rounded-2xl bg-zinc-100 p-5 text-zinc-700 dark:bg-zinc-900 dark:text-zinc-300">
+				{#if es}
+					Este artículo es de {new Date(data.article.publishedAt).getFullYear()} y puede estar desactualizado. Ahora escribo
+					sobre IA para developers:
+					<a href={seriesHref(FEATURED_SERIES)} class="font-semibold text-zinc-900 underline underline-offset-4 dark:text-white">empieza por la serie</a>.
+				{:else}
+					This post is from {new Date(data.article.publishedAt).getFullYear()} and may be out of date.
+				{/if}
 			</p>
 		{/if}
 
-		<!-- Author & Meta bar -->
-		<div
-			class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm text-zinc-500 dark:text-zinc-400"
-		>
-			<div class="flex items-center gap-3">
-				<img
-					src="https://res.cloudinary.com/matiasfha/image/fetch/f_auto,q_auto,c_fit/https://matiashernandez.dev/me-optimized.png"
-					alt=""
-					width="44"
-					height="44"
-					class="w-11 h-11 rounded-full ring-1 ring-zinc-200 dark:ring-zinc-800 object-cover"
-				/>
-				<div>
-					<div class="font-bold text-zinc-900 dark:text-white">Matías Hernández</div>
-					<div class="flex items-center gap-3 text-xs text-zinc-500 dark:text-zinc-400">
-						<span class="inline-flex items-center gap-1">
-							<Calendar class="w-3.5 h-3.5" />
-							{formatDate(data.article.publishedAt)}
-						</span>
-						{#if data.article.readingTime}
-							<span>•</span>
-							<span class="inline-flex items-center gap-1">
-								<Clock class="w-3.5 h-3.5" />
-								{data.article.readingTime}
-							</span>
-						{/if}
-					</div>
-				</div>
-			</div>
-
-			<!-- Share Buttons -->
-			<div class="flex items-center gap-2">
-				<button
-					onclick={copyUrl}
-					class="inline-flex h-11 items-center gap-1.5 px-3 rounded-lg text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 transition"
-					aria-live="polite"
-				>
-					{#if copied}
-						<Check class="w-3.5 h-3.5 text-emerald-500" />
-						<span class="text-emerald-600 dark:text-emerald-400">{data.article.lang === 'es' ? '¡Copiado!' : 'Copied!'}</span>
-					{:else}
-						<Share2 class="w-3.5 h-3.5" />
-						<span>{data.article.lang === 'es' ? 'Copiar enlace' : 'Copy link'}</span>
-					{/if}
-				</button>
-
-				<a
-					href={twitterShareUrl}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-[#1d9bf0]/10 hover:text-[#1d9bf0] text-zinc-600 dark:text-zinc-300 transition"
-					aria-label="Share on X / Twitter"
-				>
-					<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-						<path
-							d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
-						/>
-					</svg>
-				</a>
-
-				<a
-					href={linkedinShareUrl}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-[#0077b5]/10 hover:text-[#0077b5] text-zinc-600 dark:text-zinc-300 transition"
-					aria-label="Share on LinkedIn"
-				>
-					<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-						<path
-							d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451c.979 0 1.778-.773 1.778-1.729V1.73C24 .774 23.205 0 22.222 0h.003z"
-						/>
-					</svg>
-				</a>
-			</div>
-		</div>
-
-		<!-- Featured Banner Image -->
 		{#if data.article.banner}
-			<figure class="mt-8">
-				<div class="relative aspect-[2/1] w-full overflow-hidden rounded-2xl bg-zinc-900">
-					<img
-						src={coverSrc}
-						alt=""
-						width="1600"
-						height="800"
-						fetchpriority="high"
-						decoding="async"
-						class="h-full w-full object-cover"
-					/>
-				</div>
+			<figure class="mt-10">
+				<img
+					src={coverSrc}
+					alt=""
+					width="1600"
+					height="800"
+					fetchpriority="high"
+					decoding="async"
+					class="aspect-[2/1] w-full rounded-2xl bg-zinc-100 object-cover dark:bg-zinc-900 lg:aspect-[5/2]"
+				/>
 				{#if data.article.bannerCredit}
-					<figcaption class="mt-3 text-right text-xs text-zinc-500 dark:text-zinc-400">
-						{data.article.lang === 'es' ? 'Foto' : 'Photo'}:
+					<figcaption class="mt-3 text-right text-xs text-zinc-600 dark:text-zinc-400">
+						{es ? 'Foto' : 'Photo'}:
 						{#if data.article.bannerCreditUrl}
-							<a href={data.article.bannerCreditUrl} target="_blank" rel="noopener noreferrer" class="underline decoration-zinc-400/60 underline-offset-2 hover:text-zinc-900 dark:hover:text-white">{data.article.bannerCredit}</a>
+							<a href={data.article.bannerCreditUrl} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-zinc-900 dark:hover:text-white">{data.article.bannerCredit}</a>
 						{:else}
 							{data.article.bannerCredit}
 						{/if}
@@ -310,176 +259,136 @@
 		{/if}
 	</header>
 
-	{#if data.series}
-		<div class="mt-8 max-w-[70ch]">
-			<SeriesNav {...data.series} prev={null} next={null} lang={data.article.lang} />
-		</div>
-	{/if}
+	<div class="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-20">
+		<div class="min-w-0">
+			{#if data.toc.filter((t) => t.depth === 2).length > 2}
+				<details class="mb-10 border-y border-zinc-200 py-4 dark:border-zinc-800 lg:hidden">
+					<summary class="cursor-pointer font-semibold text-zinc-900 dark:text-white">{es ? 'En este artículo' : 'In this article'}</summary>
+					<div class="mt-4">{@render contents()}</div>
+				</details>
+			{/if}
 
-	<!-- Main Content Area with Sticky TOC Sidebar -->
-	<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 mt-12">
-		<!-- Article Content Column -->
-		<div class="lg:col-span-8 min-w-0">
 			{#if data.article.youtubeUrl}
-				<div class="mb-10 space-y-3">
-					<p class="eyebrow">{data.article.lang === 'es' ? 'Mira la versión en video' : 'Watch the video version'}</p>
+				<div class="mb-10 max-w-3xl">
 					<YouTubeEmbed url={data.article.youtubeUrl} title={data.article.title} />
 				</div>
 			{/if}
 
-			<!-- Body Rendered HTML with Prose Styling -->
-			<article
-				class="prose prose-zinc dark:prose-invert prose-lg max-w-[70ch]
-				prose-headings:font-black prose-headings:tracking-tight prose-headings:text-zinc-900 dark:prose-headings:text-white dark:prose-strong:text-white
-				prose-h2:mt-16 prose-h3:mt-12
-				prose-a:text-cyan-700 dark:prose-a:text-cyan-400 prose-a:font-semibold prose-a:underline prose-a:decoration-1 prose-a:underline-offset-4
-				prose-code:text-cyan-700 dark:prose-code:text-cyan-300 prose-code:font-mono prose-code:text-[0.85em]
-				prose-pre:bg-zinc-950 prose-pre:border prose-pre:border-zinc-800 prose-pre:rounded-xl prose-pre:text-sm prose-pre:leading-relaxed
-				prose-img:rounded-2xl"
-			>
-				{@html data.html}
+			<article>
+				<div class="article-body">{@html body.before}</div>
+				{#if body.after}
+					<InlineSignup upcoming={data.series?.upcoming} />
+					<div class="article-body">{@html body.after}</div>
+				{/if}
 			</article>
 
-			{#if data.article.shortUrl}
-				<div class="mt-12 space-y-3">
-					<p class="eyebrow">{data.article.lang === 'es' ? 'En un minuto' : 'In one minute'}</p>
-					<YouTubeEmbed url={data.article.shortUrl} title="{data.article.title} (Short)" vertical />
-				</div>
+			<div class="mt-12 flex max-w-3xl flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+				<button onclick={copyUrl} class="link-quiet min-h-[44px]" aria-live="polite">
+					{#if copied}
+						<Check class="h-4 w-4" aria-hidden="true" />{es ? 'Enlace copiado' : 'Link copied'}
+					{:else}
+						<Link2 class="h-4 w-4" aria-hidden="true" />{es ? 'Copiar enlace' : 'Copy link'}
+					{/if}
+				</button>
+				{#each shareLinks as share}
+					<a href={share.href} target="_blank" rel="noopener noreferrer" class="link-quiet min-h-[44px]">
+						{es ? 'Compartir en' : 'Share on'} {share.label}
+					</a>
+				{/each}
+			</div>
+		</div>
+
+		<aside class="hidden lg:block">
+			{#if data.toc.length > 0}
+				<nav aria-labelledby="contents-title" class="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto pb-4">
+					<p id="contents-title" class="mb-4 text-sm font-bold text-zinc-900 dark:text-white">{es ? 'En este artículo' : 'In this article'}</p>
+					{@render contents()}
+				</nav>
+			{/if}
+		</aside>
+	</div>
+
+	{#if data.article.shortUrl}
+		<section class="mt-16 max-w-3xl space-y-4">
+			<h2 class="text-2xl font-black tracking-tight text-zinc-900 dark:text-white">{es ? 'En un minuto' : 'In one minute'}</h2>
+			<YouTubeEmbed url={data.article.shortUrl} title="{data.article.title} (Short)" vertical />
+		</section>
+	{/if}
+
+	{#if showSignup}
+		<div class="mt-16"><NewsletterBox tag="post" /></div>
+	{/if}
+
+	<div class="mt-16 grid gap-x-16 gap-y-14 lg:grid-cols-2">
+		<div class="min-w-0 space-y-14">
+			{#if data.series}
+				<SeriesNav name={data.series.name} parts={data.series.parts} upcoming={data.series.upcoming} lang={data.article.lang} />
 			{/if}
 
-			{#if data.series && (data.series.prev || data.series.next)}
-				<div class="mt-12 max-w-[70ch]">
-					<SeriesNav {...data.series} lang={data.article.lang} />
-				</div>
-			{/if}
-
-			{#if page.data.newsletterEnabled}
-				<div class="mt-16"><NewsletterBox tag="post" /></div>
-			{/if}
-
-			<!-- Post-Article Community & Support -->
-			<section
-				class="mt-16 pt-8 border-t border-zinc-200 dark:border-zinc-800 space-y-8"
-			>
-				<!-- Author Bio Box -->
-				<div
-					class="p-6 rounded-3xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800 flex items-start gap-4"
-				>
-					<img
-						src="https://res.cloudinary.com/matiasfha/image/fetch/f_auto,q_auto,c_fit/https://matiashernandez.dev/me-optimized.png"
-						alt=""
-						width="56"
-						height="56"
-						loading="lazy"
-						class="w-14 h-14 rounded-2xl object-cover ring-1 ring-zinc-200 dark:ring-zinc-800 flex-shrink-0"
-					/>
-					<div class="space-y-2">
-						<div class="font-extrabold text-base text-zinc-900 dark:text-white">
-							Matías Hernández
-						</div>
-						<p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-							{data.article.lang === 'es'
-								? 'Ayudo a equipos de software en LatAm a trabajar con agentes de IA con proceso y métricas. Casi dos décadas en software de producción, instructor en egghead.io.'
-								: 'I help software teams in LatAm ship with AI agents, with process and metrics. Almost two decades in production software, egghead.io instructor.'}
-							<a href="/trabaja-conmigo" class="link-quiet">
-								{data.article.lang === 'es' ? 'Trabaja conmigo →' : 'Work with me →'}
-							</a>
-						</p>
-						<div class="flex items-center gap-4 text-xs font-semibold text-zinc-700 dark:text-zinc-300 pt-1">
-							<a href="https://x.com/matiasfha" target="_blank" rel="noopener noreferrer" class="hover:underline">
-								X @matiasfha
-							</a>
-							<a href="https://github.com/matiasfha" target="_blank" rel="noopener noreferrer" class="hover:underline">
-								GitHub
-							</a>
-							<a href={PODCAST_URL} target="_blank" rel="noopener noreferrer" class="hover:underline">
-								Café con Tech
-							</a>
-						</div>
-					</div>
-				</div>
-
-				<!-- Question about the article: start a conversation -->
-				<div class="space-y-2">
-					<h2 class="text-lg font-black text-zinc-900 dark:text-white tracking-tight">
-						{data.article.lang === 'es' ? '¿Tienes una pregunta sobre este artículo?' : 'Have a question about this article?'}
-					</h2>
-					<p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-						{data.article.lang === 'es'
-							? 'Escríbeme y te respondo. Si es sobre cómo aplicarlo en tu equipo, también podemos verlo en una revisión gratuita de 30 minutos.'
-							: 'Email me and I will reply. If it is about applying it in your team, we can also cover it in a free 30-minute review.'}
-					</p>
-					<div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1">
-						<a href={questionMailto} class="link-quiet">
-							{data.article.lang === 'es' ? 'Escríbeme →' : 'Email me →'}
-						</a>
-						<a href={BOOKING_URL} class="link-quiet">
-							{data.article.lang === 'es' ? 'Agenda una revisión' : 'Book a review'}
-						</a>
-					</div>
-				</div>
-
-				<!-- One promo, picked by theme in ARTICLE_PROMO_BY_THEME (#lib/site.ts) -->
-				{#if promo}
-					<Callout tone="accent" title={promo.title} action={{ href: promo.href, label: promo.label }}>
-						<p>{promo.text}</p>
-					</Callout>
-				{/if}
-			</section>
-
-			<!-- Related Articles Section -->
 			{#if data.relatedArticles.length > 0}
-				<section class="mt-16 pt-8 border-t border-zinc-200 dark:border-zinc-800">
-					<h2 class="text-xl font-black text-zinc-900 dark:text-white tracking-tight mb-6">
-						{data.article.lang === 'es' ? 'Artículos relacionados' : 'Related articles'}
+				<section aria-labelledby="related-title">
+					<h2 id="related-title" class="text-2xl font-black tracking-tight text-zinc-900 dark:text-white">
+						{es ? 'Sigue leyendo' : 'Keep reading'}
 					</h2>
-
-					<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+					<ul class="mt-6">
 						{#each data.relatedArticles as related (related.slug)}
-							<ArticleCard
-								href="/blog/{related.slug}"
-								title={related.title}
-								summary={related.description}
-								date={related.publishedAt}
-								badge={themeTitle(related.theme) ?? firstTag(related.tags)}
-								readingTime={related.readingTime}
-								hasVideo={!!related.youtubeUrl}
-								lang={related.lang}
-							/>
+							<li class="border-t border-zinc-200 dark:border-zinc-800">
+								<a href="/blog/{related.slug}" class="group block py-4">
+									<span class="font-semibold leading-snug text-zinc-900 underline-offset-4 group-hover:underline dark:text-white">{related.title}</span>
+									<span class="mt-1 block text-sm text-zinc-600 dark:text-zinc-400">{formatDate(related.publishedAt)}</span>
+								</a>
+							</li>
 						{/each}
-					</div>
+					</ul>
 				</section>
 			{/if}
 		</div>
+		<div class="min-w-0 space-y-14">
+			<section class="flex items-start gap-5 border-t border-zinc-200 pt-6 dark:border-zinc-800">
+				<img
+					src="https://res.cloudinary.com/matiasfha/image/fetch/f_auto,q_auto,c_scale,w_160/https://matiashernandez.dev/me-optimized.png"
+					alt="Matías Hernández"
+					width="80"
+					height="80"
+					loading="lazy"
+					class="h-20 w-20 shrink-0 rounded-2xl object-cover"
+				/>
+				<div class="space-y-3 text-zinc-600 dark:text-zinc-400">
+					<p>
+						{#if es}
+							Soy <strong class="text-zinc-900 dark:text-white">Matías Hernández</strong>. Llevo casi dos décadas en software de
+							producción y enseño en egghead.io. También <a href="/trabaja-conmigo" class="underline underline-offset-4">trabajo con equipos</a>.
+						{:else}
+							I'm <strong class="text-zinc-900 dark:text-white">Matías Hernández</strong>. I have spent almost two decades in production
+							software and teach on egghead.io. I also <a href="/trabaja-conmigo" class="underline underline-offset-4">work with teams</a>.
+						{/if}
+					</p>
+					<p class="flex flex-wrap gap-x-5 gap-y-2">
+						<a href={questionMailto} class="link-quiet">{es ? 'Hazme una pregunta sobre este artículo' : 'Ask me about this post'}</a>
+						<a href={SOCIAL.x} target="_blank" rel="noopener noreferrer" class="link-quiet">X</a>
+						<a href={SOCIAL.github} target="_blank" rel="noopener noreferrer" class="link-quiet">GitHub</a>
+					</p>
+				</div>
+			</section>
 
-		<!-- Sticky Sidebar Column (TOC & Fast Navigation) -->
-		<aside class="lg:col-span-4 hidden lg:block">
-			<div class="sticky top-24 space-y-6">
-				<!-- Table of Contents -->
-				{#if data.toc.length > 0}
-					<div
-						class="p-6 rounded-3xl bg-zinc-50/80 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800 backdrop-blur-sm shadow-sm"
-					>
-						<div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-white mb-4">
-							<BookOpen class="w-4 h-4" aria-hidden="true" />
-							<span>{data.article.lang === 'es' ? 'En esta página' : 'On this page'}</span>
-						</div>
-
-						<nav aria-label={data.article.lang === 'es' ? 'En esta página' : 'On this page'} class="space-y-2 text-sm max-h-[calc(100vh-250px)] overflow-y-auto pr-1">
-							{#each data.toc as item}
-								<a
-									href={`#${item.id}`}
-									class={`block text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors leading-snug ${
-										item.depth === 2 ? 'pl-2 text-xs font-medium' : item.depth === 3 ? 'pl-4 text-xs opacity-80' : 'font-semibold'
-									}`}
-								>
-									{item.text}
-								</a>
-							{/each}
-						</nav>
-					</div>
-				{/if}
-			</div>
-		</aside>
+			{#if promo}
+				<section class="space-y-2 border-t border-zinc-200 pt-6 dark:border-zinc-800">
+					<h2 class="text-lg font-bold text-zinc-900 dark:text-white">{promo.title}</h2>
+					<p class="text-zinc-600 dark:text-zinc-400">{promo.text}</p>
+					<a href={promo.href} class="link-quiet">{promo.label}</a>
+				</section>
+			{/if}
+		</div>
 	</div>
+
+	{#if headerTags.length || themeTitle(data.article.theme)}
+		<ul class="mt-12 flex flex-wrap gap-2" aria-label={es ? 'Temas' : 'Topics'}>
+			{#if themeTitle(data.article.theme)}
+				<li><a href="/blog?tema={data.article.theme}" class="badge py-1.5 hover:border-zinc-400 dark:hover:border-zinc-500">{themeTitle(data.article.theme)}</a></li>
+			{/if}
+			{#each headerTags as tag}
+				<li><a href="/topic/{encodeURIComponent(tag.trim().toLowerCase())}" class="badge py-1.5 hover:border-zinc-400 dark:hover:border-zinc-500">{tag}</a></li>
+			{/each}
+		</ul>
+	{/if}
 </div>

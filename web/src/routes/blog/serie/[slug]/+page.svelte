@@ -1,8 +1,11 @@
 <script lang="ts">
 	import Seo from '$components/Seo.svelte';
+	import HandNumber from '$components/HandNumber.svelte';
+	import JsonLd from '$components/JsonLd.svelte';
 	import NewsletterBox from '$components/NewsletterBox.svelte';
 	import { page } from '$app/state';
-	import { seriesSlug } from '#lib/series.ts';
+	import { seriesHref, seriesSlug } from '#lib/series.ts';
+	import { seriesJsonLd } from '#lib/seo.ts';
 
 	let { data } = $props();
 	const fmt = (iso: string | null) =>
@@ -15,6 +18,8 @@
 	description="Todas las partes de la serie «{data.name}», en orden."
 	canonical="https://matiashernandez.dev/blog/serie/{seriesSlug(data.name)}"
 />
+
+<JsonLd data={seriesJsonLd(data.name, seriesHref(data.name), data.parts.filter((p) => p.live))} />
 
 <section class="max-w-3xl py-12 md:py-16">
 	<p class="eyebrow">Serie</p>
@@ -31,11 +36,12 @@
 </section>
 
 {#if data.parts.length}
-	<section class="section max-w-3xl">
-		<ol class="space-y-4">
+	<section class="max-w-3xl pb-16">
+		<ol>
 			{#each data.parts as part, i (part.slug)}
-				<li class="card flex gap-5 {part.live ? '' : 'opacity-70'}">
-					<span class="text-2xl font-black text-zinc-400 dark:text-zinc-600">{part.part ?? i + 1}</span>
+				<li class="grid grid-cols-[4rem_1fr] items-center gap-6 border-t border-zinc-200 py-8 dark:border-zinc-800">
+					<HandNumber value={part.part ?? i + 1} class="h-16 justify-self-center {part.live ? 'text-cyan-500 dark:text-cyan-400' : 'text-zinc-300 dark:text-zinc-800'}" />
+				<span class="sr-only">Parte {part.part ?? i + 1}</span>
 					<div class="space-y-1">
 						{#if part.live}
 							<a href="/blog/{part.slug}" class="text-lg font-bold text-zinc-900 hover:underline dark:text-white">
