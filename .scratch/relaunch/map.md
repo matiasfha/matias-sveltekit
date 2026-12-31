@@ -37,6 +37,7 @@ Source of intent: business plan doc https://claude.ai/artifact/F9HT4SH4exocZSkxk
 - The menu shows Skills instead of Escáner until the scanner launch (#73, #49).
 - Privacy page at /privacidad; consent line built into every newsletter form (issue 16).
 - Env vars documented in web/.env.example + README checklist (issue 09).
+- Speed: Sentry loads after the page in the browser, only latin fonts with resized fallbacks, and Git copies of posts live in `web/content/posts`, outside the routes (2026-12-31).
 ## Order
 1. Polish, pre-launch: 01 design, 03 booking, 07 archive, 11 Sobre mí, 10 post template, 12 blog, 13 trabaja conmigo, 17 SEO, 18 home stats + footer. (02 copy done.)
 2. Launch: 04 (blocked by 01, 02, 03, 07, 11).

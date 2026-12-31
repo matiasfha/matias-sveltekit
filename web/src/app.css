@@ -1,20 +1,71 @@
-/* Self-hosted (Fontsource): no request to Google Fonts, and the first paint doesn't wait for it. */
+/* Self-hosted (Fontsource): no request to Google Fonts, and the first paint doesn't wait for it.
+   Only the latin files: the latin-ext ones also claim the space character, so every page downloaded them. */
 @import '@fontsource/poppins/latin-400.css';
-@import '@fontsource/poppins/latin-ext-400.css';
 @import '@fontsource/poppins/latin-500.css';
-@import '@fontsource/poppins/latin-ext-500.css';
 @import '@fontsource/poppins/latin-600.css';
-@import '@fontsource/poppins/latin-ext-600.css';
 @import '@fontsource/poppins/latin-700.css';
-@import '@fontsource/poppins/latin-ext-700.css';
 @import '@fontsource/poppins/latin-800.css';
-@import '@fontsource/poppins/latin-ext-800.css';
 @import '@fontsource/poppins/latin-900.css';
-@import '@fontsource/poppins/latin-ext-900.css';
 @import '@fontsource/fira-code/latin-400.css';
 @import '@fontsource/fira-code/latin-500.css';
 @import '@fontsource/fira-code/latin-700.css';
 @import './prism-night-owl.css';
+
+/* System fonts resized to Poppins' widths, shown until it loads: the text doesn't move when it arrives. */
+@font-face {
+	font-family: 'Poppins Fallback';
+	font-weight: 400 500;
+	src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+	size-adjust: 112.6%;
+	ascent-override: 93.3%;
+	descent-override: 31.1%;
+	line-gap-override: 8.9%;
+}
+@font-face {
+	font-family: 'Poppins Fallback';
+	font-weight: 600 700;
+	src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+	size-adjust: 107%;
+	ascent-override: 98.1%;
+	descent-override: 32.7%;
+	line-gap-override: 9.3%;
+}
+@font-face {
+	font-family: 'Poppins Fallback';
+	font-weight: 800 900;
+	src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+	size-adjust: 108%;
+	ascent-override: 97.2%;
+	descent-override: 32.4%;
+	line-gap-override: 9.3%;
+}
+@font-face {
+	font-family: 'Poppins Fallback Android';
+	font-weight: 400 500;
+	src: local('Roboto');
+	size-adjust: 114.1%;
+	ascent-override: 92%;
+	descent-override: 30.7%;
+	line-gap-override: 8.8%;
+}
+@font-face {
+	font-family: 'Poppins Fallback Android';
+	font-weight: 600 700;
+	src: local('Roboto Bold'), local('Roboto-Bold');
+	size-adjust: 114.2%;
+	ascent-override: 91.9%;
+	descent-override: 30.6%;
+	line-gap-override: 8.8%;
+}
+@font-face {
+	font-family: 'Poppins Fallback Android';
+	font-weight: 800 900;
+	src: local('Roboto Bold'), local('Roboto-Bold');
+	size-adjust: 115.4%;
+	ascent-override: 91%;
+	descent-override: 30.3%;
+	line-gap-override: 8.7%;
+}
 
 .code-block {
 	.fullbleed-wrapper {

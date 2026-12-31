@@ -4,33 +4,14 @@
 	export let description: string = undefined;
 	export let keywords: string[] = undefined;
 	export let canonical: string = undefined;
-	export let isBlogPost: boolean = false;
-	export let banner: string = undefined;
-	let slug = '/';
-	let siteUrl = 'https://matiashernandez.dev';
-	let image  = getOgImage({ text: title, tags: keywords ?? [] });
-	if(banner) {
-		image = banner.split('upload/').join('upload/e_auto_contrast,g_south_west,l_text:montserrat_30:@matiasfha,x_20,y_10/c_scale,w_1024/l_logo,y_10,x_15,g_north_east,w_60/');	
-	}
-	
-	if (isBlogPost) {
-		slug = title
-			.normalize('NFD')
-			.replace(/[\u0300-\u036f]/g, '')
-			.replace(/\?|\¿|\:/g, '')
-			.toLowerCase()
-			.split(' ')
-			.join('-');
-		siteUrl = `https://matiashernandez.dev/blog/post/${slug || ''}`;
-	}
-	
-
+	const siteUrl = 'https://matiashernandez.dev';
+	const image = getOgImage({ text: title, tags: keywords ?? [] });
 </script>
 
 <svelte:head>
 	<title>{title}</title>
 	<meta name="twitter:creator" content="@matiasfha" />
-	<meta property="og:type" content={isBlogPost ? 'article' : 'website'} />
+	<meta property="og:type" content="website" />
 	<meta name="twitter:site" content="@matiasfha" />
 	<meta property="og:site_name" content="Matías Hernández" />
 	<meta property="og:locale" content="es_CL" />

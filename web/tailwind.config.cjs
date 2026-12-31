@@ -6,7 +6,7 @@ module.exports = {
 	],
 	theme: {
 		fontFamily: {
-			'sans': ['Poppins', 'sans-serif'],
+			'sans': ['Poppins', '"Poppins Fallback"', '"Poppins Fallback Android"', 'sans-serif'],
 			'body': ['Anonymous Pro', 'monospace'],
 			'mono': ['"Fira Code"', '"Anonymous Pro"', 'monospace']
 		},

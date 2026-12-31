@@ -43,10 +43,10 @@ Since Dec 2026 the site is also the home of an AI-native engineering consulting 
 
 ## Evidence on Hand
 
-- Migrated and local SVX/Markdown technical articles under `web/src/routes/blog/post/<slug>/+page.svx` and Postgres database (Neon in production, PGlite in `web/.pglite` locally; legacy `web/local.db` copied via `pnpm db:copy-sqlite`).
+- Migrated and local SVX/Markdown technical articles under `web/content/posts/<slug>.svx` and Postgres database (Neon in production, PGlite in `web/.pglite` locally; legacy `web/local.db` copied via `pnpm db:copy-sqlite`).
 - Podcast metadata and feeds for *Café con Tech* and *Control Remoto*.
 - Published egghead.io course catalog (`web/src/routes/courses/`).
-- Hardware/software setup reference (`web/src/routes/uses/+page.svx`).
+- Hardware/software setup reference (`web/src/routes/uses/+page.svelte`).
 - Cloudinary media assets (`res.cloudinary.com/matiasfha/...`).
 - **Absences not to fabricate:** No client testimonials, fabricated case-study metrics, subscriber counters, or active sponsorship tiers.
 

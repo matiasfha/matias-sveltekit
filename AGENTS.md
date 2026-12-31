@@ -4,7 +4,7 @@
 - Monorepo containing:
   - `web/`: The main SvelteKit web application deployed to Vercel (serves https://matiashernandez.dev).
 - `web/src/routes/` — SvelteKit pages and endpoints.
-- `web/src/routes/blog/post/<slug>/+page.svx` — existing markdown/SVX articles.
+- `web/content/posts/<slug>.svx` — Git copy of the old articles (the site reads the database).
 - Deploy target: Vercel (project `matias`, root directory `web`).
 
 ## Modernization Targets

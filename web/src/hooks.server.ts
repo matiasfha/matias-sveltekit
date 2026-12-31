@@ -47,7 +47,12 @@ const appHandle: Handle = async ({ event, resolve }) => {
 		event,
 		// Pages in English set locals.lang in their load; everything else is Spanish.
 		resolve: (e) =>
-			resolve(e, { transformPageChunk: ({ html }) => html.replace('%lang%', event.locals.lang ?? 'es') }),
+			resolve(e, {
+				transformPageChunk: ({ html }) => html.replace('%lang%', event.locals.lang ?? 'es'),
+				// Also the two fonts of the first screen (body text and titles), so they arrive with the CSS.
+				preload: ({ type, path }) =>
+					type === 'js' || type === 'css' || (type === 'font' && /poppins-latin-(400|900)-normal/.test(path))
+			}),
 		auth,
 		building
 	});

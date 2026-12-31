@@ -41,6 +41,7 @@ export const load: PageServerLoad = async ({ params }) => {
 
 export const config = {
 	isr: {
-		expiration: 60
+		// Lists of old posts, mostly read by crawlers: an hour is fresh enough.
+		expiration: 3600
 	}
 };

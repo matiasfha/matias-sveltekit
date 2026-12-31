@@ -9,3 +9,5 @@ export const load: PageServerLoad = async () => {
 		return { courses: [] };
 	}
 };
+
+export const config = { isr: { expiration: 3600 } };
