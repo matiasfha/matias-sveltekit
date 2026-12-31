@@ -3,6 +3,7 @@ export const SIGNUP_TAGS = [
 	'home',
 	'post',
 	'post-inline',
+	'post-en',
 	'blog',
 	'footer',
 	'newsletter',
