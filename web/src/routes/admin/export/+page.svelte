@@ -40,7 +40,7 @@
 			<div>
 				<h3 class="font-bold text-sm">Sync Completed Successfully</h3>
 				<p class="text-xs text-emerald-700 dark:text-emerald-300 mt-0.5">
-					Exported {form.syncedCount} articles into <code>src/routes/blog/post/[slug]/+page.svx</code>.
+					Exported {form.syncedCount} articles into <code>content/posts/[slug].svx</code>.
 				</p>
 			</div>
 		</div>

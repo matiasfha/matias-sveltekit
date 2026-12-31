@@ -26,7 +26,7 @@ export const load: PageServerLoad = async () => {
 export const actions: Actions = {
 	syncToDisk: async () => {
 		const allArticles = await db.select().from(articles).orderBy(desc(articles.publishedAt));
-		const targetDir = path.resolve('src/routes/blog/post');
+		const targetDir = path.resolve('content/posts');
 
 		if (!fs.existsSync(targetDir)) {
 			fs.mkdirSync(targetDir, { recursive: true });
@@ -35,10 +35,6 @@ export const actions: Actions = {
 		let synced = 0;
 		for (const article of allArticles) {
 			const slug = String(article.slug);
-			const folder = path.join(targetDir, slug);
-			if (!fs.existsSync(folder)) {
-				fs.mkdirSync(folder, { recursive: true });
-			}
 
 			let tags = [];
 			try {
@@ -70,7 +66,7 @@ export const actions: Actions = {
 
 			const yamlStr = yaml.dump(fmData, { lineWidth: -1 });
 			const fileContent = `---\n${yamlStr}---\n\n${article.content}\n`;
-			const filePath = path.join(folder, '+page.svx');
+			const filePath = path.join(targetDir, `${slug}.svx`);
 			fs.writeFileSync(filePath, fileContent, 'utf8');
 			synced++;
 		}
