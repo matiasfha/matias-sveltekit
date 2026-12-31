@@ -22,7 +22,7 @@
 
 	const es = $derived(data.article.lang === 'es');
 	const canonical = $derived(canonicalFor(data.article.slug, data.article.canonical));
-	const showSignup = $derived(es && page.data.newsletterEnabled);
+	const showSignup = $derived(page.data.newsletterEnabled);
 	const body = $derived(showSignup ? splitForSignup(data.html) : { before: data.html, after: '' });
 	const minutes = $derived(data.article.readingTime?.match(/\d+/)?.[0] ?? null);
 	const versions = $derived(data.translation ? [data.article, data.translation] : []);
@@ -277,7 +277,7 @@
 			<article>
 				<div class="article-body">{@html body.before}</div>
 				{#if body.after}
-					<InlineSignup upcoming={data.series?.upcoming} />
+					<InlineSignup upcoming={data.series?.upcoming} lang={data.article.lang} />
 					<div class="article-body">{@html body.after}</div>
 				{/if}
 			</article>
@@ -315,7 +315,7 @@
 		</section>
 	{/if}
 
-	{#if showSignup}
+	{#if es && showSignup}
 		<div class="mt-16"><NewsletterBox tag="post" /></div>
 	{/if}
 
